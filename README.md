@@ -37,3 +37,4 @@ Once pushed to GitHub and GitHub Pages is enabled (**Settings → Pages → Sour
    python scripts/build_site.py
    ```
 3. Commit and push to `main`. The included GitHub Actions workflow (`.github/workflows/pages.yml`) also automatically rebuilds the HTML pages from `docs/*.md` and deploys to GitHub Pages.
+
