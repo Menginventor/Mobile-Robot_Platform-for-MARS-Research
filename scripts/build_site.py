@@ -86,12 +86,12 @@ DOCUMENTS = [
         "html_file": "system-architecture.html",
         "pdf_file": "pdf/04-system-architecture-rev0.1.pdf",
         "summary": (
-            "Defines ISO/IEC/IEEE 15288:2023 Clause 6.4.4 architecture concerns (AC-01–AC-08), "
-            "ISO 42010 viewpoints (VP-01–VP-07), 12 architectural entities (AE-01–AE-12), internal "
-            "interfaces (IIF-01–IIF-12), candidate architecture trade-offs (ARCH-1–ARCH-4, preferring "
-            "ARCH-2), Architecture Decision Records (ADR-01–ADR-08), and risks (AR-01–AR-06)."
+            "Defines the ISO/IEC/IEEE 15288:2023 Clause 6.4.4 three-tier architecture (ESP32 MCU, "
+            "Mobile/Web BLE App, High-Level Wi-Fi/BLE/ESP-NOW API) and 3+1 modular PCB stack "
+            "(Base PCB-01, Smart Power PCB-02 with parallel charging & OVP/UVP/OTP/OCP, Navigation "
+            "Hat PCB-03 for Projector/UWB/OptiTrack, and future AUX PCB-04)."
         ),
-        "highlights": ["VP-01–07", "AE-01–12", "ARCH-2 Preferred", "ADR-01–08"],
+        "highlights": ["3+1 PCB Stack", "Web BLE", "ESP32 Multi-Radio", "ADR-01–08"],
     },
 ]
 
