@@ -20,7 +20,7 @@ DOCS_DIR = ROOT / "docs"
 PDF_DIR = ROOT / "pdf"
 
 REVISION = "2.3"
-ASSET_VER = "2.3.5"
+ASSET_VER = "2.3.6"
 DOC_STATUS = "Working Draft"
 SYSTEM_NAME = "Mobile Robot Platform for Multi-Agent Robotic System Research"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
@@ -75,13 +75,32 @@ DOCUMENTS = [
         ),
         "highlights": ["SE-01–10", "SF-01–28", "176 SYS Req.", "CPP-01–10"],
     },
+    {
+        "slug": "system-architecture",
+        "code": "DOC-04 / SAD",
+        "short_nav": "04 System Arch.",
+        "title": "System Architecture Definition Process Worksheet",
+        "revision": "0.1",
+        "status": "Initial Draft",
+        "md_file": "system-architecture.md",
+        "html_file": "system-architecture.html",
+        "pdf_file": "pdf/04-system-architecture-rev0.1.pdf",
+        "summary": (
+            "Defines ISO/IEC/IEEE 15288:2023 Clause 6.4.4 architecture concerns (AC-01–AC-08), "
+            "ISO 42010 viewpoints (VP-01–VP-07), 12 architectural entities (AE-01–AE-12), internal "
+            "interfaces (IIF-01–IIF-12), candidate architecture trade-offs (ARCH-1–ARCH-4, preferring "
+            "ARCH-2), Architecture Decision Records (ADR-01–ADR-08), and risks (AR-01–AR-06)."
+        ),
+        "highlights": ["VP-01–07", "AE-01–12", "ARCH-2 Preferred", "ADR-01–08"],
+    },
 ]
 
 ID_TOKEN_RE = re.compile(
     r"^(?:BO\d+|BP\d+|FC\d+|OC\d+|LC\d+|SC\d+|SLC-\d+|ASC\d+|ST\d+|UI-\d+|"
     r"SN-ST\d+-\d+|DSN-\d+|SCN-\d+|STR-\d+|SC-\d+|CPM-\d+|SE-\d+|"
     r"EE-\d+|IF-\d+|SF-\d+|QC-\d+|CR-\d+|SRC-\d+|SYS-[A-Z]+-\d+|"
-    r"CPP-\d+|VC-[A-Z]+-\d+)$"
+    r"CPP-\d+|VC-[A-Z]+-\d+|AC-\d+|VP-\d+|AE-\d+|IIF-\d+|ARCH-\d+|"
+    r"AEC-\d+|ADR-\d+|AR-\d+)$"
 )
 
 
@@ -192,6 +211,8 @@ def build_nav_links(active_slug: str | None) -> str:
 
 
 def render_document_page(doc: dict) -> dict[str, int]:
+    doc_rev = doc.get("revision", REVISION)
+    doc_status = doc.get("status", DOC_STATUS)
     md_path = DOCS_DIR / doc["md_file"]
     md_text = md_path.read_text(encoding="utf-8")
     body_md = apply_strikethrough(strip_cover_header(md_text))
@@ -223,7 +244,7 @@ def render_document_page(doc: dict) -> dict[str, int]:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(doc["title"])} — Rev {REVISION} | MARS Research</title>
+  <title>{html.escape(doc["title"])} — Rev {doc_rev} | MARS Research</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -244,7 +265,7 @@ def render_document_page(doc: dict) -> dict[str, int]:
         vertical-align: bottom;
       }}
       @top-right {{
-        content: "Rev {REVISION} · MARS Research";
+        content: "Rev {doc_rev} · MARS Research";
         font-family: "Inter", "Segoe UI", Arial, sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -323,7 +344,7 @@ def render_document_page(doc: dict) -> dict[str, int]:
         <header class="doc-cover">
           <div class="doc-cover-eyebrow">
             <span class="doc-code">{html.escape(doc["code"])}</span>
-            <span class="rev-pill">Revision {REVISION} · {DOC_STATUS}</span>
+            <span class="rev-pill">Revision {doc_rev} · {doc_status}</span>
           </div>
           <h1>{html.escape(doc["title"])}</h1>
           <p class="doc-cover-subtitle">{html.escape(SYSTEM_NAME)}</p>
@@ -334,7 +355,7 @@ def render_document_page(doc: dict) -> dict[str, int]:
             </div>
             <div class="meta-item">
               <span class="meta-label">Document Revision</span>
-              <span class="meta-value">Revision {REVISION} ({DOC_STATUS})</span>
+              <span class="meta-value">Revision {doc_rev} ({doc_status})</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Updated</span>
@@ -388,7 +409,7 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
         <div>
           <div class="doc-card-top">
             <span class="doc-code">{html.escape(doc["code"])}</span>
-            <span class="rev-pill">Rev {REVISION}</span>
+            <span class="rev-pill">Rev {doc.get("revision", REVISION)}</span>
           </div>
           <h2>{html.escape(doc["title"])}</h2>
           <p>{html.escape(doc["summary"])}</p>
@@ -441,8 +462,8 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
       <h1>{html.escape(SYSTEM_NAME)}</h1>
       <p>
         Unified Systems Engineering documentation suite covering Business Analysis,
-        Stakeholder Needs &amp; Requirements (StRS), and System Requirements Specification (SyRS).
-        Every document is synchronized to Revision {REVISION}, searchable online, and formatted
+        Stakeholder Needs &amp; Requirements (StRS), System Requirements Specification (SyRS),
+        and System Architecture Definition (SAD). Every document is searchable online and formatted
         for publication-grade A4 PDF export.
       </p>
     </section>
@@ -498,6 +519,8 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
         <span class="trace-node">SF &amp; SYS (System Req.)</span>
         <span class="trace-arrow">→</span>
         <span class="trace-node">SE (System Elements)</span>
+        <span class="trace-arrow">→</span>
+        <span class="trace-node">AE, IIF &amp; ADR (Architecture)</span>
         <span class="trace-arrow">→</span>
         <span class="trace-node">VC &amp; CPP (Verification)</span>
       </div>

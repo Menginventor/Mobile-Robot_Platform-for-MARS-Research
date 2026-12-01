@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture Definition Process Worksheet — Rev 0.1 | MARS Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=2.3.6" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-04 / SAD — System Architecture Definition Process Worksheet";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 0.1 · MARS Research";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MARS</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="business-analysis.html">01 Business Analysis</a>
+          <a href="stakeholder-requirements.html">02 Stakeholder Req.</a>
+          <a href="system-requirements.html">03 System Req. (SyRS)</a>
+          <a href="system-architecture.html" class="active">04 System Arch.</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/system-architecture.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/04-system-architecture-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF with 20mm margins">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-general">1. General</a></li>
+          <li><a class="toc-level-3" href="#11-purpose">1.1 Purpose</a></li>
+          <li><a class="toc-level-3" href="#12-outcomes">1.2 Outcomes</a></li>
+          <li><a class="toc-level-3" href="#13-reference-documents">1.3 Reference Documents</a></li>
+          <li><a class="toc-level-2" href="#2-activities">2. Activities</a></li>
+          <li><a class="toc-level-3" href="#21-prepare-for-architecture-definition-clause-6443-a">2.1 Prepare for Architecture Definition (Clause 6.4.4.3 a)</a></li>
+          <li><a class="toc-level-4" href="#211-architecture-drivers-and-baseline-inputs">2.1.1 Architecture Drivers and Baseline Inputs</a></li>
+          <li><a class="toc-level-4" href="#212-stakeholder-architecture-concerns">2.1.2 Stakeholder Architecture Concerns</a></li>
+          <li><a class="toc-level-4" href="#213-architecture-definition-strategy-enabling-tools">2.1.3 Architecture Definition Strategy &amp; Enabling Tools</a></li>
+          <li><a class="toc-level-3" href="#22-develop-architecture-viewpoints-clause-6443-b">2.2 Develop Architecture Viewpoints (Clause 6.4.4.3 b)</a></li>
+          <li><a class="toc-level-3" href="#23-develop-models-and-views-of-candidate-architectures-clause-6443-c">2.3 Develop Models and Views of Candidate Architectures (Clause 6.4.4.3 c)</a></li>
+          <li><a class="toc-level-4" href="#231-system-context-external-interface-refinement-vp-01">2.3.1 System Context &amp; External Interface Refinement (VP-01)</a></li>
+          <li><a class="toc-level-4" href="#232-architectural-entities-decomposition-vp-02-vp-03">2.3.2 Architectural Entities Decomposition (VP-02 &amp; VP-03)</a></li>
+          <li><a class="toc-level-4" href="#233-internal-interfaces-definition-vp-05">2.3.3 Internal Interfaces Definition (VP-05)</a></li>
+          <li><a class="toc-level-4" href="#234-candidate-system-architectures-vp-03-vp-04-vp-05-vp-06">2.3.4 Candidate System Architectures (VP-03, VP-04, VP-05, VP-06)</a></li>
+          <li><a class="toc-level-4" href="#235-functional-requirement-allocation-vp-02">2.3.5 Functional &amp; Requirement Allocation (VP-02)</a></li>
+          <li><a class="toc-level-3" href="#24-relate-the-architecture-to-design-clause-6443-d">2.4 Relate the Architecture to Design (Clause 6.4.4.3 d)</a></li>
+          <li><a class="toc-level-3" href="#25-assess-architecture-candidates-clause-6443-e">2.5 Assess Architecture Candidates (Clause 6.4.4.3 e)</a></li>
+          <li><a class="toc-level-4" href="#251-architecture-evaluation-criteria">2.5.1 Architecture Evaluation Criteria</a></li>
+          <li><a class="toc-level-4" href="#252-candidate-architecture-trade-off-matrix-preliminary">2.5.2 Candidate Architecture Trade-Off Matrix (Preliminary)</a></li>
+          <li><a class="toc-level-4" href="#253-architecture-decision-records-adrs-open-proposed">2.5.3 Architecture Decision Records (ADRs) — Open &amp; Proposed</a></li>
+          <li><a class="toc-level-4" href="#254-key-architectural-risks-mitigations">2.5.4 Key Architectural Risks &amp; Mitigations</a></li>
+          <li><a class="toc-level-3" href="#26-manage-the-selected-architecture-clause-6443-f">2.6 Manage the Selected Architecture (Clause 6.4.4.3 f)</a></li>
+          <li><a class="toc-level-2" href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
+          <li><a class="toc-level-3" href="#a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</a></li>
+          <li><a class="toc-level-3" href="#a2-process-outcomes-conformance-check-clause-6442">A.2 Process Outcomes Conformance Check (Clause 6.4.4.2)</a></li>
+          <li><a class="toc-level-3" href="#a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-04 / SAD</span>
+            <span class="rev-pill">Revision 0.1 · Initial Draft</span>
+          </div>
+          <h1>System Architecture Definition Process Worksheet</h1>
+          <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 0.1 (Initial Draft)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-02</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/system-architecture.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-general">1. General</a></li>
+          <li class="toc-p-3"><a href="#11-purpose">1.1 Purpose</a></li>
+          <li class="toc-p-3"><a href="#12-outcomes">1.2 Outcomes</a></li>
+          <li class="toc-p-3"><a href="#13-reference-documents">1.3 Reference Documents</a></li>
+          <li class="toc-p-2"><a href="#2-activities">2. Activities</a></li>
+          <li class="toc-p-3"><a href="#21-prepare-for-architecture-definition-clause-6443-a">2.1 Prepare for Architecture Definition (Clause 6.4.4.3 a)</a></li>
+          <li class="toc-p-3"><a href="#22-develop-architecture-viewpoints-clause-6443-b">2.2 Develop Architecture Viewpoints (Clause 6.4.4.3 b)</a></li>
+          <li class="toc-p-3"><a href="#23-develop-models-and-views-of-candidate-architectures-clause-6443-c">2.3 Develop Models and Views of Candidate Architectures (Clause 6.4.4.3 c)</a></li>
+          <li class="toc-p-3"><a href="#24-relate-the-architecture-to-design-clause-6443-d">2.4 Relate the Architecture to Design (Clause 6.4.4.3 d)</a></li>
+          <li class="toc-p-3"><a href="#25-assess-architecture-candidates-clause-6443-e">2.5 Assess Architecture Candidates (Clause 6.4.4.3 e)</a></li>
+          <li class="toc-p-3"><a href="#26-manage-the-selected-architecture-clause-6443-f">2.6 Manage the Selected Architecture (Clause 6.4.4.3 f)</a></li>
+          <li class="toc-p-2"><a href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
+          <li class="toc-p-3"><a href="#a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</a></li>
+          <li class="toc-p-3"><a href="#a2-process-outcomes-conformance-check-clause-6442">A.2 Process Outcomes Conformance Check (Clause 6.4.4.2)</a></li>
+          <li class="toc-p-3"><a href="#a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-general">1. General</h2>
+<h3 id="11-purpose">1.1 Purpose</h3>
+<p>The purpose of the System Architecture Definition Process (ISO/IEC/IEEE 15288:2023, Clause 6.4.4) is to generate system architecture alternatives, select one or more alternatives that frame stakeholder concerns and meet system requirements, and express the selected architecture in a set of consistent views and models.</p>
+<p>This worksheet translates the <strong>System Requirements Specification (SyRS), Revision 2.3</strong>, <strong>Stakeholder Needs and Requirements Definition Process Worksheet (StRS), Revision 2.3</strong>, and <strong>Business Analysis Process Worksheet (BA), Revision 2.3</strong> (which selected <code>ASC3</code> — Modular and Extensible Robotic Architecture) into concrete architectural viewpoints, candidate architectures, architectural entities, internal/external interfaces, requirement allocations, and Architecture Decision Records (ADRs) for the Mobile Robot Platform for Multi-Agent Robotic System (MARS) Research.</p>
+<p>This document is an <strong>Initial Draft (Revision 0.1)</strong> intended to establish the architectural structure, identify candidate trade-offs, and guide engineering trade studies prior to Design Definition (Clause 6.4.5).</p>
+<h3 id="12-outcomes">1.2 Outcomes</h3>
+<p>In alignment with ISO/IEC/IEEE 15288:2023 Clause 6.4.4.2, the expected outcomes of this process are:</p>
+<ol>
+<li><strong>Stakeholder Concerns Addressed:</strong> Architecture-significant stakeholder concerns, constraints (<code>SC-01</code>–<code>SC-07</code>), quality characteristics (<code>QC-01</code>–<code>QC-11</code>), and performance targets (<code>CPP-01</code>–<code>CPP-10</code>) are framed by the architecture.</li>
+<li><strong>Architecture Viewpoints and Views Developed:</strong> Consistent viewpoints and architectural views/models are established to describe the system from functional, physical, software, communication, power/safety, and deployment perspectives.</li>
+<li><strong>Context, Boundaries, and External Interfaces Defined:</strong> System context, boundary, external entities (<code>EE-01</code>–<code>EE-11</code>), and external interfaces (<code>IF-01</code>–<code>IF-08</code>) are refined into architectural interface boundaries.</li>
+<li><strong>Architectural Entities and Relationships Defined:</strong> Logical and physical architectural entities (<code>AE-01</code>–<code>AE-12</code>) and internal interfaces (<code>IIF-01</code>–<code>IIF-12</code>) are defined.</li>
+<li><strong>Allocation Defined:</strong> System functions (<code>SF-01</code>–<code>SF-28</code>), system requirements (<code>SYS-*</code>), constraints, and quality characteristics are allocated to architectural entities.</li>
+<li><strong>Candidate Architectures Assessed and Rationale Recorded:</strong> Candidate architectures (<code>ARCH-1</code>–<code>ARCH-4</code>) are evaluated against defined criteria (<code>AEC-01</code>–<code>AEC-10</code>), and architectural decisions (<code>ADR-01</code>–<code>ADR-08</code>) with rationale and trade-offs are documented.</li>
+<li><strong>Enabling Systems Available:</strong> Lightweight engineering tools (CAD, PCB EDA, ROS 2/simulation, Git/Markdown) needed for architecture definition are identified and available.</li>
+<li><strong>Bidirectional Traceability Established:</strong> Traceability is maintained between stakeholder concerns, SyRS elements (<code>SE-01</code>–<code>SE-10</code>, <code>SF-01</code>–<code>SF-28</code>, <code>SYS-*</code>), architectural entities (<code>AE-*</code>), interfaces (<code>IF-*</code>, <code>IIF-*</code>), and decisions (<code>ADR-*</code>).</li>
+</ol>
+<h3 id="13-reference-documents">1.3 Reference Documents</h3>
+<ul>
+<li><strong>ISO/IEC/IEEE 15288:2023</strong> — <em>Systems and software engineering — System life cycle processes</em> (Clause 6.4.4 Architecture Definition, Clause 4.3 &amp; Annex A Tailoring).</li>
+<li><strong>ISO/IEC/IEEE 42010:2022</strong> — <em>Software, systems and enterprise — Architecture description</em> (viewpoints, views, concerns, and architecture rationale).</li>
+<li><strong>DOC-01 / BA:</strong> <em>Business Analysis Process Worksheet</em>, Revision 2.3 (Working Draft).</li>
+<li><strong>DOC-02 / StRS:</strong> <em>Stakeholder Needs and Requirements Definition Process Worksheet</em>, Revision 2.3 (Working Draft).</li>
+<li><strong>DOC-03 / SyRS:</strong> <em>System Requirements Specification (SyRS)</em>, Revision 2.3 (Working Draft).</li>
+</ul>
+<hr>
+<h2 id="2-activities">2. Activities</h2>
+<h3 id="21-prepare-for-architecture-definition-clause-6443-a">2.1 Prepare for Architecture Definition (Clause 6.4.4.3 a)</h3>
+<h4 id="211-architecture-drivers-and-baseline-inputs">2.1.1 Architecture Drivers and Baseline Inputs</h4>
+<p>The architecture is driven by the following authoritative inputs from upstream documents:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Driver Category</th>
+<th>Reference IDs</th>
+<th>Key Architectural Implications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">Preferred Solution Class</td>
+<td><code>ASC3</code> (BA §3.4.4)</td>
+<td>Modular and Extensible Robotic Architecture with standardized hardware, electrical, and software interfaces.</td>
+</tr>
+<tr>
+<td class="wrap-col">Initial Fleet Baseline</td>
+<td><code>STR-20</code>, <code>CPP-01</code>, <code>SYS-P-022</code></td>
+<td>Simultaneous network connection, monitoring, and coordination of <strong>≥ 10 active robots</strong>.</td>
+</tr>
+<tr>
+<td>Budget Cap</td>
+<td><code>SC-06</code>, <code>STR-06</code>, <code>SYS-C-001</code></td>
+<td>Total initial system development &amp; procurement cost <strong>≤ 100,000 THB</strong> (including ≥ 10 robots + shared charging, localization, and networking infrastructure → target BOM <strong>~7,000–8,000 THB/robot</strong> plus ~20,000–30,000 THB shared infrastructure).</td>
+</tr>
+<tr>
+<td class="wrap-col">Mobility &amp; Endurance</td>
+<td><code>CPP-02</code>, <code>CPP-03</code>, <code>CPP-04</code></td>
+<td>Maximum linear velocity <strong>≥ 0.5 m/s</strong>, waypoint positioning error <strong>≤ 10 cm</strong>, continuous operation <strong>≥ 30 minutes</strong>.</td>
+</tr>
+<tr>
+<td class="wrap-col">Battery Swap &amp; Uptime</td>
+<td><code>STR-13</code>, <code>CPP-05</code>, <code>SYS-D-023</code></td>
+<td>Manual battery swap in <strong>≤ 120 seconds</strong> without powering down onboard volatile storage (requires hold-up/backup power rail).</td>
+</tr>
+<tr>
+<td>Telemetry &amp; Comms</td>
+<td><code>CPP-06</code>, <code>CPP-07</code>, <code>CPP-08</code></td>
+<td><strong>≥ 10 Hz</strong> telemetry per robot across a <strong>30 m</strong> lab deployment area; reliable delivery + onboard non-volatile logging (<code>SYS-D-001</code>–<code>SYS-D-024</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col">Modularity &amp; Maintenance</td>
+<td><code>CPP-09</code>, <code>CPP-10</code>, <code>STR-05</code>, <code>STR-07</code></td>
+<td>New sensor payload integration in <strong>≤ 4 hours</strong>; hardware module replacement using standard hand tools in <strong>≤ 15 minutes</strong> without chassis redesign.</td>
+</tr>
+<tr>
+<td class="wrap-col">Safety &amp; Lab Fabrication</td>
+<td><code>SC-02</code>–<code>SC-05</code>, <code>SC-07</code>, <code>STR-10</code>, <code>STR-29</code></td>
+<td>Hardware E-stop + software trip cutting motor power in <strong>≤ 100 ms</strong>; indoor human-shared safety; manufacturable with in-house FDM/SLA 3D printers, CNC/laser cutters, and 2/4-layer commercial PCBs.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="212-stakeholder-architecture-concerns">2.1.2 Stakeholder Architecture Concerns</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Architecture Concern</th>
+<th>Primary Stakeholders</th>
+<th>Related SyRS / StRS Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">AC-01</span></td>
+<td><strong>Affordability at 10-Robot Fleet Scale:</strong> Balancing compute, sensing, actuation, and shared infrastructure costs so ≥ 10 robots remain within 100,000 THB.</td>
+<td><code>ST2</code> (Project Owner), <code>ST1</code> (Lab Advisor)</td>
+<td><code>SC-06</code>, <code>STR-06</code>, <code>SYS-C-001</code>, <code>CPP-01</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-02</span></td>
+<td><strong>Hardware &amp; Software Modularity:</strong> Supporting rapid sensor/actuator swaps, end-effector attachment, and algorithm reuse across student cohorts without chassis or core-firmware redesign.</td>
+<td><code>ST1</code>, <code>ST3</code> (Engineer), <code>ST5</code> (Collaborator)</td>
+<td><code>QC-08</code>, <code>STR-05</code>, <code>STR-07</code>, <code>CPP-09</code>, <code>CPP-10</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-03</span></td>
+<td><strong>Multi-Agent Coordination &amp; Communication Scalability:</strong> Supporting centralized, decentralized, and hybrid coordination across ≥ 10 robots without network congestion or single-point bottlenecks.</td>
+<td><code>ST1</code>, <code>ST3</code>, <code>ST4</code> (Operator)</td>
+<td><code>QC-04</code>, <code>QC-09</code>, <code>CR-03</code>, <code>CR-05</code>, <code>CPP-01</code>, <code>CPP-06</code>–<code>CPP-08</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-04</span></td>
+<td><strong>Real-Time Safety &amp; Lithium Battery Protection:</strong> Guaranteeing deterministic hardware E-stop (≤ 100 ms), electrical/thermal protection, and safe lithium battery handling/swapping in human-shared labs.</td>
+<td><code>ST4</code>, <code>ST3</code>, <code>ST2</code></td>
+<td><code>SC-07</code>, <code>QC-01</code>, <code>CR-02</code>, <code>CR-08</code>, <code>STR-10</code>, <code>STR-29</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-05</span></td>
+<td><strong>Continuous Operation &amp; Hot-Swap Energy Continuity:</strong> Enabling ≤ 2-minute battery swaps while keeping onboard compute/volatile storage alive, plus fleet-level charging coordination.</td>
+<td><code>ST4</code>, <code>ST2</code></td>
+<td><code>QC-03</code>, <code>QC-05</code>, <code>CR-02</code>, <code>CR-10</code>, <code>CPP-04</code>, <code>CPP-05</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-06</span></td>
+<td><strong>Research Data Integrity &amp; Reproducibility:</strong> Synchronized, time-stamped onboard telemetry logging (≥ 10 Hz), version-tagged firmware/software, and repeatable experiment configurations.</td>
+<td><code>ST1</code>, <code>ST3</code>, <code>ST5</code></td>
+<td><code>QC-06</code>, <code>QC-10</code>, <code>CR-06</code>, <code>CR-09</code>, <code>STR-15</code>, <code>STR-21</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-07</span></td>
+<td><strong>In-House Manufacturability &amp; Maintainability:</strong> Designing mechanical structures and PCBs for VISTEC lab fabrication (3D printing, laser cutting, 2/4-layer PCB, standard hand-tool assembly).</td>
+<td><code>ST3</code>, <code>ST4</code></td>
+<td><code>SC-02</code>–<code>SC-05</code>, <code>QC-07</code>, <code>CR-07</code>, <code>CPP-10</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">AC-08</span></td>
+<td><strong>Ease of Operation &amp; Multi-Operator Control:</strong> Intuitive GUI, fast startup self-diagnostics, and seamless mode switching between manual (1-to-1, 1-to-N, M-to-N) and autonomous modes.</td>
+<td><code>ST4</code>, <code>ST5</code></td>
+<td><code>QC-11</code>, <code>STR-08</code>, <code>STR-18</code>, <code>STR-19</code>, <code>STR-28</code>, <code>STR-32</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="213-architecture-definition-strategy-enabling-tools">2.1.3 Architecture Definition Strategy &amp; Enabling Tools</h4>
+<ul>
+<li><strong>Tailored Strategy (ISO 15288 Clause 4.3 &amp; Annex A):</strong> Apply a lightweight, view-based architecture approach tailored for an academic robotic prototype. Architecture models are maintained as version-controlled Markdown tables, interface specifications, and diagrams in Git alongside CAD/EDA/software repositories rather than in heavyweight enterprise MBSE suites.</li>
+<li><strong>Enabling Systems and Services:</strong></li>
+<li><em>Architecture &amp; Documentation:</em> Git/GitHub repository, Markdown + automated web/PDF publishing (<code>scripts/build_site.py</code>).</li>
+<li><em>Mechanical &amp; Electrical Architecture Modeling:</em> Laboratory CAD tools (e.g., SolidWorks/Fusion 360/FreeCAD) and PCB EDA (e.g., KiCad) for mechanical envelope and power/signal harness verification.</li>
+<li><em>Software &amp; Multi-Agent Prototyping:</em> Linux/ROS 2 (or compatible middleware) development workstations, simulation environment (e.g., Gazebo/Isaac/Webots), and laboratory Wi-Fi/motion-capture testbed.</li>
+</ul>
+<hr>
+<h3 id="22-develop-architecture-viewpoints-clause-6443-b">2.2 Develop Architecture Viewpoints (Clause 6.4.4.3 b)</h3>
+<p>Seven viewpoints (aligned with ISO/IEC/IEEE 42010) are selected to address <code>AC-01</code>–<code>AC-08</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Viewpoint ID</th>
+<th>Viewpoint Name</th>
+<th>Concerns Addressed</th>
+<th>Model Kinds / Representations</th>
+<th>Target Stakeholders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">VP-01</span></td>
+<td><strong>Context &amp; System Boundary Viewpoint</strong></td>
+<td><code>AC-03</code>, <code>AC-07</code>, <code>AC-08</code></td>
+<td>System context table, external entity &amp; interface map (<code>EE-*</code>, <code>IF-*</code>).</td>
+<td><code>ST1</code>, <code>ST2</code>, <code>ST3</code>, <code>ST4</code>, <code>ST5</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">VP-02</span></td>
+<td><strong>Functional &amp; Logical Decomposition Viewpoint</strong></td>
+<td><code>AC-02</code>, <code>AC-03</code>, <code>AC-06</code></td>
+<td>Logical entity breakdown (<code>AE-01</code>–<code>AE-12</code>), function-to-entity allocation (<code>SF-*</code> → <code>AE-*</code>).</td>
+<td><code>ST1</code>, <code>ST3</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">VP-03</span></td>
+<td><strong>Physical &amp; Hardware Architecture Viewpoint</strong></td>
+<td><code>AC-01</code>, <code>AC-02</code>, <code>AC-07</code></td>
+<td>Modular chassis/stack layout, compute/MCU split, mechanical &amp; electrical expansion interfaces, per-robot BOM envelope.</td>
+<td><code>ST2</code>, <code>ST3</code>, <code>ST4</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">VP-04</span></td>
+<td><strong>Software &amp; Control Architecture Viewpoint</strong></td>
+<td><code>AC-02</code>, <code>AC-03</code>, <code>AC-06</code>, <code>AC-08</code></td>
+<td>Layered onboard/offboard software stack, real-time control vs. high-level autonomy split, SDK/API &amp; version-control boundaries.</td>
+<td><code>ST1</code>, <code>ST3</code>, <code>ST5</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">VP-05</span></td>
+<td><strong>Communication, Data &amp; Interface Viewpoint</strong></td>
+<td><code>AC-03</code>, <code>AC-06</code></td>
+<td>Internal interface matrix (<code>IIF-01</code>–<code>IIF-12</code>), network topology, telemetry/logging data pipeline, time synchronization.</td>
+<td><code>ST3</code>, <code>ST4</code>, <code>ST5</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">VP-06</span></td>
+<td><strong>Power, Energy &amp; Safety Viewpoint</strong></td>
+<td><code>AC-04</code>, <code>AC-05</code></td>
+<td>Power distribution tree, hot-swap UPS/hold-up rail, hardware E-stop cutoff path (≤ 100 ms), BMS &amp; thermal protection.</td>
+<td><code>ST2</code>, <code>ST3</code>, <code>ST4</code></td>
+</tr>
+<tr>
+<td><span class="id-badge">VP-07</span></td>
+<td><strong>Deployment &amp; Fleet Operations Viewpoint</strong></td>
+<td><code>AC-01</code>, <code>AC-03</code>, <code>AC-05</code>, <code>AC-08</code></td>
+<td>Operational mode topology (Manual, Single-Agent, Full-Fleet ≥ 10 robots), charging/battery-swap workflow, operator station layout.</td>
+<td><code>ST2</code>, <code>ST4</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="23-develop-models-and-views-of-candidate-architectures-clause-6443-c">2.3 Develop Models and Views of Candidate Architectures (Clause 6.4.4.3 c)</h3>
+<h4 id="231-system-context-external-interface-refinement-vp-01">2.3.1 System Context &amp; External Interface Refinement (<code>VP-01</code>)</h4>
+<p>The architectural boundary aligns 1-to-1 with SyRS Section 2.2 (<code>EE-01</code>–<code>EE-11</code> and <code>IF-01</code>–<code>IF-08</code>) and refines each external interface into concrete architectural channels:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>External Interface</th>
+<th>External Entity</th>
+<th>Primary Architectural Endpoint(s)</th>
+<th>Architectural Channel / Medium (Baseline Concept)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col"><code>IF-01</code> User Interface</td>
+<td><code>EE-01</code>–<code>EE-05</code></td>
+<td><code>AE-09</code> (Operator Station &amp; GUI), <code>AE-06</code> (Safety &amp; E-Stop)</td>
+<td>Web/Desktop Fleet GUI + handheld/wireless teleop controllers + physical robot E-stop button &amp; status LEDs/buzzer.</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-02</code> Physical Interface</td>
+<td><code>EE-06</code> (Operating Env.)</td>
+<td><code>AE-01</code> (Mobility &amp; Chassis), <code>AE-07</code> (Modular Payload Bay)</td>
+<td>Wheel/floor contact, chassis bumpers/guards, onboard perception sensors, and modular end-effector mounts.</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-03</code> Communication Interface</td>
+<td><code>EE-07</code> (Comm. Infra.)</td>
+<td><code>AE-05</code> (Wireless Comm. Subsystem), <code>AE-08</code> (Fleet Coord. Server)</td>
+<td>Dedicated lab Wi-Fi 5/6 AP (5 GHz preferred to avoid 2.4 GHz congestion) + optional peer-to-peer/UWB/ESP-NOW link.</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-04</code> Power Interface</td>
+<td><code>EE-08</code> (Lab AC Power)</td>
+<td><code>AE-11</code> (Charging &amp; Energy Station)</td>
+<td>Standard 220 V AC lab mains feeding regulated multi-port DC battery chargers with overcurrent/thermal protection.</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-05</code> Charging Interface</td>
+<td><code>EE-09</code> (Charging/Swap)</td>
+<td><code>AE-03</code> (Power, BMS &amp; Hot-Swap)</td>
+<td>Keyed, polarity-protected quick-disconnect battery pack interface (e.g., XT30/XT60 + BMS balance/telemetry connector).</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-06</code> Dev &amp; Testing Interface</td>
+<td><code>EE-10</code> (Lab Facilities)</td>
+<td><code>AE-02</code> (Onboard Compute &amp; MCU), <code>AE-12</code> (DevOps &amp; Config Mgmt)</td>
+<td>USB-C/SWD debug &amp; flashing ports, SSH/Ethernet dev access, bench power test point, and 3D-printable/laser-cut mechanical datum.</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-07</code> Collaboration Interface</td>
+<td><code>EE-05</code> (Collaborator)</td>
+<td><code>AE-04</code> (Onboard Software Stack), <code>AE-12</code> (DevOps &amp; Config Mgmt)</td>
+<td>Documented ROS 2 topic/service/action APIs, Python/C++ SDK, containerized dev environment, and open lab Git repository.</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>IF-08</code> External Positioning Interface</td>
+<td><code>EE-11</code> (Positioning Infra.)</td>
+<td><code>AE-05</code> (Wireless Comm.), <code>AE-08</code> (Fleet Coord. Server)</td>
+<td>Low-latency UDP/VRPN/ROS 2 bridge ingesting external pose (e.g., OptiTrack/Vicon MoCap or UWB/fiducial anchors) into robot localization frame.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="232-architectural-entities-decomposition-vp-02-vp-03">2.3.2 Architectural Entities Decomposition (<code>VP-02</code> &amp; <code>VP-03</code>)</h4>
+<p>To bridge the 10 logical System Elements (<code>SE-01</code>–<code>SE-10</code>) in the SyRS to implementable hardware and software subsystems, the system is decomposed into <strong>12 Architectural Entities (<code>AE-01</code>–<code>AE-12</code>)</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entity ID</th>
+<th>Architectural Entity</th>
+<th style="text-align: center;">Domain</th>
+<th style="text-align: center;">Parent SyRS SE</th>
+<th>Architectural Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">AE-01</span></td>
+<td><strong>Modular Chassis &amp; Mobility Subsystem</strong></td>
+<td style="text-align: center;">Hardware (Onboard)</td>
+<td style="text-align: center;"><code>SE-01</code></td>
+<td>Structural frame (3D-printed/laser-cut/extrusion), drive train (motors, gearboxes, wheels, encoders), wheel-level odometry, physical safety guards, and standardized top/side mounting grid.</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-02</span></td>
+<td><strong>Dual-Tier Onboard Compute &amp; Embedded Control</strong></td>
+<td style="text-align: center;">Hardware (Onboard)</td>
+<td style="text-align: center;"><code>SE-01</code>, <code>SE-03</code></td>
+<td>Real-time MCU (low-level PID motor control, encoder/IMU reading, battery ADC/BMS polling, hardware safety watchdog) + High-level SBC or Wi-Fi SoC (autonomy, middleware, telemetry logging).</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-03</span></td>
+<td><strong>Power Distribution, BMS &amp; Hot-Swap Hold-Up</strong></td>
+<td style="text-align: center;">Hardware (Onboard)</td>
+<td style="text-align: center;"><code>SE-01</code>, <code>SE-09</code></td>
+<td>Swappable battery pack + BMS (voltage, current, temp, SoC), regulated logic/payload power rails (5 V / 3.3 V / 12 V), overcurrent/thermal fuses, and auxiliary hold-up cell/supercapacitor keeping compute/volatile storage alive during ≤ 2 min battery swap (<code>SYS-D-023</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-04</span></td>
+<td><strong>Onboard Software &amp; Autonomy Stack</strong></td>
+<td style="text-align: center;">Software (Onboard)</td>
+<td style="text-align: center;"><code>SE-02</code>, <code>SE-05</code></td>
+<td>Hardware abstraction layer (HAL), motor/kinematics controller, state estimation/localization fusion, navigation/obstacle avoidance, operating-mode state machine (Manual / Single-Agent / Full-Fleet), and plugin/SDK hooks.</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-05</span></td>
+<td><strong>Wireless Communication &amp; Networking Subsystem</strong></td>
+<td style="text-align: center;">HW/SW (Onboard)</td>
+<td style="text-align: center;"><code>SE-04</code></td>
+<td>Wireless transceiver, robot-to-robot and robot-to-server messaging, QoS/retransmission policy, heartbeat generation, link-quality monitoring, and communication-loss fail-safe trigger.</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-06</span></td>
+<td><strong>Safety, E-Stop &amp; Diagnostics Subsystem</strong></td>
+<td style="text-align: center;">HW/SW (Cross-cut)</td>
+<td style="text-align: center;"><code>SE-01</code>, <code>SE-09</code></td>
+<td>Hardware E-stop switch + software safety relay cutting motor power rail within <strong>≤ 100 ms</strong> (<code>STR-29</code>), power-on self-test (POST) diagnostics (<code>STR-18</code>), local visual/audible fault alerts (≤ 500 ms, <code>STR-25</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-07</span></td>
+<td><strong>Standardized Modular Payload &amp; Expansion Bay</strong></td>
+<td style="text-align: center;">HW/SW (Onboard)</td>
+<td style="text-align: center;"><code>SE-01</code>, <code>SE-03</code></td>
+<td>Standardized mechanical mounting grid + keyed electrical expansion connector (regulated power + UART/I2C/SPI/USB/CAN) + plug-and-play software driver template enabling ≤ 4 h sensor/actuator integration (<code>CPP-09</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-08</span></td>
+<td><strong>Fleet Coordination &amp; Mission Server</strong></td>
+<td style="text-align: center;">Software (Offboard)</td>
+<td style="text-align: center;"><code>SE-04</code>, <code>SE-05</code>, <code>SE-06</code></td>
+<td>Central/hybrid coordination node supporting ≥ 10 robots: fleet registry, task allocation/reassignment, external positioning (<code>IF-08</code>) relay, cooperative mission orchestration, and fleet availability/energy scheduling.</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-09</span></td>
+<td><strong>Operator Station &amp; Fleet GUI</strong></td>
+<td style="text-align: center;">Software (Offboard)</td>
+<td style="text-align: center;"><code>SE-08</code></td>
+<td>Graphical user interface displaying per-robot pose, battery SoC, link quality, mission state, and alerts (<code>STR-28</code>); parameter configuration (<code>STR-08</code>); remote mode switching (<code>STR-19</code>); multi-operator teleoperation routing (<code>STR-32</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-10</span></td>
+<td><strong>Research Data Acquisition &amp; Logging Subsystem</strong></td>
+<td style="text-align: center;">Software (Onboard + Offboard)</td>
+<td style="text-align: center;"><code>SE-07</code></td>
+<td>Time-synchronized (NTP/PTP/clock-offset) telemetry capture at ≥ 10 Hz (<code>CPP-06</code>), onboard non-volatile local log recording (<code>STR-15</code>), offboard aggregation, structured export (e.g., MCAP/ROS bag/CSV), and fleet utilization metrics (<code>STR-23</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-11</span></td>
+<td><strong>Shared Charging &amp; Battery-Swap Infrastructure</strong></td>
+<td style="text-align: center;">Hardware (Offboard)</td>
+<td style="text-align: center;"><code>SE-06</code>, <code>SE-09</code></td>
+<td>Shared multi-port laboratory charging rack, spare pre-charged battery pool, thermal/electrical safety enclosures, and battery health/inventory tracking supporting continuous 10-robot fleet operations.</td>
+</tr>
+<tr>
+<td><span class="id-badge">AE-12</span></td>
+<td><strong>Configuration, Version &amp; Maintenance Framework</strong></td>
+<td style="text-align: center;">Process / Software</td>
+<td style="text-align: center;"><code>SE-09</code>, <code>SE-10</code></td>
+<td>Git-based source/firmware repository (<code>STR-26</code>), version-tagged software &amp; parameter releases (<code>STR-21</code>), automated OTA/batch deployment scripts for ≥ 10 robots, complete BoM &amp; schematics (<code>STR-03</code>, <code>STR-27</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="233-internal-interfaces-definition-vp-05">2.3.3 Internal Interfaces Definition (<code>VP-05</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Interface ID</th>
+<th>Connected Entities</th>
+<th style="text-align: center;">Interface Type</th>
+<th>Signals / Data / Energy Exchanged</th>
+<th>Key Architectural Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">IIF-01</span></td>
+<td><code>AE-01</code> ↔ <code>AE-02</code></td>
+<td style="text-align: center;">Electrical / Mechanical</td>
+<td>Motor PWM/direction commands, quadrature encoder pulses, IMU I2C/SPI data, chassis mounting.</td>
+<td>Deterministic control loop ≥ 50–100 Hz; tool-accessible connectors (<code>CPP-10</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-02</span></td>
+<td><code>AE-03</code> → <code>AE-01</code>, <code>AE-02</code>, <code>AE-07</code></td>
+<td style="text-align: center;">Electrical (Power)</td>
+<td>Switched motor power bus (via <code>AE-06</code> cutoff), regulated logic bus (5 V/3.3 V with hot-swap hold-up), fused payload power bus.</td>
+<td>Isolated logic rail must survive 120 s main-battery removal (<code>SYS-D-023</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-03</span></td>
+<td><code>AE-03</code> ↔ <code>AE-02</code></td>
+<td style="text-align: center;">Electrical (Data)</td>
+<td>Battery voltage, current, temperature, SoC, BMS fault flags (I2C/SMBus/UART/ADC).</td>
+<td>Sampled ≥ 1–10 Hz for low-battery alerts (<code>STR-17</code>, <code>STR-25</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-04</span></td>
+<td><code>AE-06</code> → <code>AE-01</code>, <code>AE-03</code></td>
+<td style="text-align: center;">Electrical (Safety)</td>
+<td>Hardware E-stop loop &amp; MCU safety-enable signal driving high-side MOSFET/relay on motor power bus.</td>
+<td>Motor power disconnected in <strong>≤ 100 ms</strong> (<code>STR-29</code>); logic power stays alive for diagnostics/logging.</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-05</span></td>
+<td><code>AE-02</code> ↔ <code>AE-04</code></td>
+<td style="text-align: center;">Software / Serial</td>
+<td>High-level velocity/trajectory commands down; odometry, IMU, current, voltage, fault status up (e.g., micro-ROS / UART binary protocol / SPI).</td>
+<td>Low-latency (&lt; 20 ms), checksum-protected, deterministic watchdog timeout.</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-06</span></td>
+<td><code>AE-07</code> ↔ <code>AE-02</code>, <code>AE-04</code></td>
+<td style="text-align: center;">Mech / Elec / SW</td>
+<td>Standardized bolt pattern, keyed expansion header (5 V/12 V + USB/UART/I2C/CAN), standardized sensor/actuator driver API.</td>
+<td>Integration of compatible payload in <strong>≤ 4 hours</strong> (<code>CPP-09</code>); no chassis cutting (<code>STR-05</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-07</span></td>
+<td><code>AE-04</code> ↔ <code>AE-05</code></td>
+<td style="text-align: center;">Software (Network)</td>
+<td>ROS 2 DDS topics/services (or lightweight MQTT/UDP/Zenoh), heartbeats, peer-to-peer coordination messages, mode commands.</td>
+<td>Supports ≥ 10 robots at ≥ 10 Hz telemetry (<code>CPP-01</code>, <code>CPP-06</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-08</span></td>
+<td><code>AE-05</code> ↔ <code>AE-08</code></td>
+<td style="text-align: center;">Wireless Network</td>
+<td>Fleet telemetry uplink, mission/task assignments, external pose (<code>IF-08</code>) downlink, fleet E-stop broadcast.</td>
+<td>Operates over 30 m lab area (<code>CPP-08</code>); graceful degradation &amp; local safe-stop on link loss.</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-09</span></td>
+<td><code>AE-08</code> ↔ <code>AE-09</code></td>
+<td style="text-align: center;">Software (Local API)</td>
+<td>Fleet state stream, operator teleop commands (multi-operator), mission configuration, fault/battery alerts.</td>
+<td>Alert latency ≤ 500 ms (<code>STR-25</code>); supports simultaneous multi-operator control (<code>STR-32</code>).</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-10</span></td>
+<td><code>AE-04</code>, <code>AE-08</code> → <code>AE-10</code></td>
+<td style="text-align: center;">Software (Data)</td>
+<td>Time-stamped electrical, motor, IMU, encoder, pose, health, and fleet utilization records.</td>
+<td>Onboard non-volatile log guarantees zero research data loss even during transient RF drops.</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-11</span></td>
+<td><code>AE-11</code> ↔ <code>AE-03</code></td>
+<td style="text-align: center;">Physical / Electrical</td>
+<td>Swappable battery pack mechanical transfer &amp; charging dock electrical connection.</td>
+<td>Manual swap ≤ 120 s (<code>CPP-05</code>); keyed connectors prevent reverse polarity.</td>
+</tr>
+<tr>
+<td><span class="id-badge">IIF-12</span></td>
+<td><code>AE-12</code> → <code>AE-02</code>, <code>AE-04</code>, <code>AE-08</code></td>
+<td style="text-align: center;">Software (DevOps)</td>
+<td>Version-tagged firmware images, robot software containers/packages, per-robot calibration/config YAML files.</td>
+<td>Every experiment log embeds exact software/config version tag (<code>STR-21</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="234-candidate-system-architectures-vp-03-vp-04-vp-05-vp-06">2.3.4 Candidate System Architectures (<code>VP-03</code>, <code>VP-04</code>, <code>VP-05</code>, <code>VP-06</code>)</h4>
+<p>Four distinct candidate architectures are formulated under the selected <code>ASC3</code> (Modular &amp; Extensible) paradigm to explore the primary engineering trade-space (compute tier, drive kinematics, coordination middleware, and the 100,000 THB / 10-robot budget cap):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Candidate ID</th>
+<th>Architecture Name</th>
+<th>Onboard Compute &amp; Control (AE-02)</th>
+<th>Mobility &amp; Kinematics (AE-01)</th>
+<th>Middleware &amp; Coordination (AE-04, AE-05, AE-08)</th>
+<th style="text-align: center;">Est. Unit BOM (THB)</th>
+<th style="text-align: center;">Est. 10-Robot + Infra Total (THB)</th>
+<th>Key Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ARCH-1</span></td>
+<td><strong>MCU-Centric Thin-Robot Architecture</strong></td>
+<td>Single Wi-Fi MCU (e.g., ESP32-S3) handling motor PID, sensors, SD logging, and wireless comms; heavy autonomy offloaded to lab server.</td>
+<td>2-wheel differential drive + caster (low-cost geared DC motors w/ encoders).</td>
+<td>Custom UDP/MQTT/micro-ROS to central lab server (centralized autonomy &amp; coordination).</td>
+<td style="text-align: center;">~3,500–4,500</td>
+<td style="text-align: center;">~55,000–65,000</td>
+<td>Lowest cost &amp; power; easily meets 100k THB budget; <strong>limited onboard autonomy/extensibility</strong> for heavy sensors (LiDAR/vision) and weak decentralized MARs research support.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ARCH-2</span></td>
+<td><strong>Hybrid SBC + RT-MCU Modular Architecture (Recommended Baseline)</strong></td>
+<td><strong>Dual-tier:</strong> Real-time MCU (STM32 / RP2040 / ESP32) for deterministic motor PID, BMS, E-stop watchdog + Compact Linux SBC (e.g., Raspberry Pi Zero 2 W / Orange Pi / RPi 4-class) for ROS 2, local logging, and modular payloads.</td>
+<td>Modular drive base supporting <strong>2WD differential</strong> default with <strong>interchangeable 4WD / mecanum / omni</strong> wheel-pod option on the same chassis frame.</td>
+<td><strong>ROS 2 + Zenoh/DDS</strong> (configurable centralized, decentralized, or hybrid coordination over 5 GHz Wi-Fi).</td>
+<td style="text-align: center;">~6,500–7,800</td>
+<td style="text-align: center;">~85,000–98,000</td>
+<td>Best balance of real-time determinism, full ROS 2/Linux extensibility (<code>CPP-09</code>), decentralized multi-agent capability, and 100k THB budget discipline (requires strict BOM control).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ARCH-3</span></td>
+<td><strong>High-Compute Edge-AI Autonomous Architecture</strong></td>
+<td>High-performance AI SBC (e.g., Jetson Orin Nano / RPi 5) + dedicated RT-MCU + onboard 2D LiDAR &amp; RGB-D camera per robot.</td>
+<td>4-wheel holonomic (mecanum/omni) with high-torque brushless/BLDC motors.</td>
+<td>Full onboard SLAM + decentralized ROS 2 DDS mesh.</td>
+<td style="text-align: center;">~18,000–30,000</td>
+<td style="text-align: center;">~200,000–320,000</td>
+<td>Maximum onboard autonomy and perception; <strong>severely violates <code>SC-06</code> / <code>STR-06</code> (100,000 THB cap)</strong> for 10 robots by 2–3×.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ARCH-4</span></td>
+<td><strong>Commercial Base + Custom Modular Deck</strong></td>
+<td>Commercial educational robot base (e.g., TurtleBot3 / Yahboom / Pololu 3pi+) + custom lab expansion PCB/SBC deck.</td>
+<td>Fixed vendor chassis and drivetrain.</td>
+<td>Vendor firmware + ROS 2 wrapper.</td>
+<td style="text-align: center;">~10,000–25,000</td>
+<td style="text-align: center;">~120,000–270,000</td>
+<td>Fast initial bring-up; <strong>violates <code>SC-06</code> budget cap</strong> at 10 units and restricts low-level hardware ownership/BoM control (<code>DSN-03</code>, <code>STR-03</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Architectural Feasibility Note (SyRS Rev 2.3 Action Item):</strong><br>
+<code>ARCH-2</code> demonstrates that a 10-robot modular fleet with Linux/ROS 2 capability can fit within the <strong>100,000 THB</strong> cap (<code>SC-06</code>, <code>SYS-C-001</code>) <em>only if</em> base-robot sensors rely on affordable onboard sensing (wheel encoders + 6/9-DOF IMU + voltage/current sensors) combined with shared lab localization (<code>IF-08</code>, e.g., overhead camera/fiducials or existing lab MoCap) rather than putting an expensive LiDAR/RGB-D camera on all 10 base units. High-cost sensors are instead mounted selectively via the modular payload bay (<code>AE-07</code>) when required by a specific experiment.</p>
+</blockquote>
+<h4 id="235-functional-requirement-allocation-vp-02">2.3.5 Functional &amp; Requirement Allocation (<code>VP-02</code>)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Architectural Entity</th>
+<th>Allocated SyRS System Functions (SF-*)</th>
+<th>Allocated SyRS Requirement Categories (SYS-*)</th>
+<th>Related CPP Targets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col"><code>AE-01</code> Modular Chassis &amp; Mobility</td>
+<td><code>SF-03</code>, <code>SF-07</code>, <code>SF-15</code>, <code>SF-22</code></td>
+<td><code>SYS-F-006</code>, <code>SYS-P-006</code>–<code>SYS-P-011</code>, <code>SYS-PE-*</code>, <code>SYS-M-001</code>–<code>SYS-M-011</code></td>
+<td><code>CPP-02</code>, <code>CPP-03</code>, <code>CPP-10</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-02</code> Dual-Tier Compute &amp; MCU</td>
+<td><code>SF-07</code>, <code>SF-16</code>, <code>SF-18</code>, <code>SF-23</code></td>
+<td><code>SYS-F-006</code>, <code>SYS-IF-001</code>–<code>SYS-IF-006</code>, <code>SYS-P-001</code>–<code>SYS-P-002</code></td>
+<td><code>CPP-02</code>, <code>CPP-06</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-03</code> Power, BMS &amp; Hot-Swap</td>
+<td><code>SF-13</code>, <code>SF-18</code>, <code>SF-22</code></td>
+<td><code>SYS-P-003</code>, <code>SYS-P-028</code>, <code>SYS-D-023</code>, <code>SYS-S-005</code>–<code>SYS-S-010</code>, <code>SYS-M-006</code>, <code>SYS-M-010</code></td>
+<td><code>CPP-04</code>, <code>CPP-05</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-04</code> Onboard Software &amp; Autonomy</td>
+<td><code>SF-01</code>, <code>SF-04</code>–<code>SF-07</code>, <code>SF-11</code>, <code>SF-27</code>, <code>SF-28</code></td>
+<td><code>SYS-F-001</code>–<code>SYS-F-006</code>, <code>SYS-F-011</code>, <code>SYS-F-025</code>, <code>SYS-IF-010</code>–<code>SYS-IF-015</code></td>
+<td><code>CPP-02</code>, <code>CPP-03</code>, <code>CPP-09</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-05</code> Wireless Comm. Subsystem</td>
+<td><code>SF-08</code>, <code>SF-20</code>, <code>SF-21</code></td>
+<td><code>SYS-F-007</code>, <code>SYS-P-022</code>–<code>SYS-P-025</code>, <code>SYS-IF-007</code>–<code>SYS-IF-009</code></td>
+<td><code>CPP-01</code>, <code>CPP-06</code>, <code>CPP-07</code>, <code>CPP-08</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-06</code> Safety, E-Stop &amp; Diagnostics</td>
+<td><code>SF-21</code>, <code>SF-23</code>, <code>SF-26</code></td>
+<td><code>SYS-S-001</code>–<code>SYS-S-018</code>, <code>SYS-P-018</code>–<code>SYS-P-021</code></td>
+<td>— (<code>STR-29</code> ≤ 100 ms, <code>STR-25</code> ≤ 500 ms)</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-07</code> Modular Payload Bay</td>
+<td><code>SF-03</code>, <code>SF-15</code>, <code>SF-16</code>, <code>SF-17</code></td>
+<td><code>SYS-IF-012</code>–<code>SYS-IF-014</code>, <code>SYS-M-012</code>, <code>SYS-P-026</code>, <code>SYS-TR-*</code></td>
+<td><code>CPP-09</code>, <code>CPP-10</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-08</code> Fleet Coord. &amp; Mission Server</td>
+<td><code>SF-09</code>, <code>SF-10</code>, <code>SF-11</code>, <code>SF-12</code>, <code>SF-13</code>, <code>SF-14</code></td>
+<td><code>SYS-F-008</code>–<code>SYS-F-014</code>, <code>SYS-P-022</code></td>
+<td><code>CPP-01</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-09</code> Operator Station &amp; GUI</td>
+<td><code>SF-01</code>, <code>SF-02</code>, <code>SF-12</code>, <code>SF-20</code>, <code>SF-27</code></td>
+<td><code>SYS-UI-001</code>–<code>SYS-UI-014</code>, <code>SYS-F-001</code>, <code>SYS-F-002</code></td>
+<td><code>CPP-01</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-10</code> Research Data &amp; Logging</td>
+<td><code>SF-18</code>, <code>SF-19</code>, <code>SF-25</code></td>
+<td><code>SYS-D-001</code>–<code>SYS-D-024</code>, <code>SYS-P-024</code></td>
+<td><code>CPP-06</code>, <code>CPP-07</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-11</code> Shared Charging &amp; Swap Infra.</td>
+<td><code>SF-13</code>, <code>SF-22</code></td>
+<td><code>SYS-S-008</code>–<code>SYS-S-010</code>, <code>SYS-C-001</code>, <code>SYS-M-010</code></td>
+<td><code>CPP-05</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><code>AE-12</code> Config, Version &amp; Maintenance</td>
+<td><code>SF-15</code>, <code>SF-17</code>, <code>SF-22</code>, <code>SF-24</code>, <code>SF-28</code></td>
+<td><code>SYS-CM-*</code>, <code>SYS-DOC-*</code>, <code>SYS-TR-*</code>, <code>SYS-C-001</code></td>
+<td><code>CPP-09</code>, <code>CPP-10</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="24-relate-the-architecture-to-design-clause-6443-d">2.4 Relate the Architecture to Design (Clause 6.4.4.3 d)</h3>
+<p>To ensure a clean handoff to the <strong>Design Definition Process (Clause 6.4.5)</strong>, the architecture establishes the following design enablers and mandatory interface baselines:</p>
+<ol>
+<li><strong>Mechanical Standard (<code>ICD-MECH</code>, Owned by <code>AE-01</code> &amp; <code>AE-07</code>):</strong> Define a fixed M3 mounting-hole grid (e.g., 20 mm pitch) on the top deck, a standardized quick-release battery compartment, and tool-accessible fastener clearances so any module can be replaced in ≤ 15 min (<code>CPP-10</code>) using standard hex keys/screwdrivers.</li>
+<li><strong>Electrical Power &amp; Safety Standard (<code>ICD-ELEC</code>, Owned by <code>AE-03</code> &amp; <code>AE-06</code>):</strong> Separate the <strong>Motor Power Bus</strong> (switched by hardware E-stop MOSFET/relay, ≤ 100 ms cutoff) from the <strong>Logic Power Bus</strong> (backed by a small hot-swap Li-ion/LiFePO4 hold-up cell or supercapacitor circuit with ideal-diode OR-ing) and a fused <strong>Payload Expansion Bus</strong> (5 V / VBAT).</li>
+<li><strong>Embedded-to-SBC Protocol (<code>ICD-HAL</code>, Owned by <code>AE-02</code> &amp; <code>AE-04</code>):</strong> Define a versioned serial/micro-ROS message contract between the RT-MCU and SBC carrying velocity setpoints, encoder ticks, IMU readings, bus voltage/current, BMS telemetry, E-stop state, and heartbeat watchdogs.</li>
+<li><strong>Fleet &amp; Research API Standard (<code>ICD-SW</code>, Owned by <code>AE-04</code>, <code>AE-08</code>, <code>AE-10</code>):</strong> Standardize ROS 2 namespaces (<code>/robot_&lt;id&gt;/cmd_vel</code>, <code>/robot_&lt;id&gt;/odom</code>, <code>/robot_&lt;id&gt;/telemetry</code>, <code>/robot_&lt;id&gt;/status</code>, <code>/fleet/estop</code>) and MCAP/CSV log schemas so external collaborators (<code>ST5</code>) and student cohorts (<code>ST1</code>) can plug in new algorithms without modifying core drivers.</li>
+</ol>
+<hr>
+<h3 id="25-assess-architecture-candidates-clause-6443-e">2.5 Assess Architecture Candidates (Clause 6.4.4.3 e)</h3>
+<h4 id="251-architecture-evaluation-criteria">2.5.1 Architecture Evaluation Criteria</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Criterion ID</th>
+<th>Evaluation Criterion</th>
+<th style="text-align: center;">Weight</th>
+<th>Aligned Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-01</span></td>
+<td><strong>Total Cost Feasibility (≤ 100,000 THB for ≥ 10 Robots + Infra)</strong></td>
+<td style="text-align: center;">20%</td>
+<td><code>AC-01</code>, <code>SC-06</code>, <code>SYS-C-001</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-02</span></td>
+<td><strong>Hardware &amp; Software Modularity / Extensibility</strong></td>
+<td style="text-align: center;">15%</td>
+<td><code>AC-02</code>, <code>QC-08</code>, <code>CPP-09</code>, <code>CPP-10</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-03</span></td>
+<td><strong>Multi-Agent Scalability &amp; Coordination Flexibility</strong></td>
+<td style="text-align: center;">15%</td>
+<td><code>AC-03</code>, <code>QC-04</code>, <code>CPP-01</code>, <code>CPP-06</code>–<code>CPP-08</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-04</span></td>
+<td><strong>Operational Safety &amp; Deterministic E-Stop</strong></td>
+<td style="text-align: center;">15%</td>
+<td><code>AC-04</code>, <code>SC-07</code>, <code>QC-01</code>, <code>STR-29</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-05</span></td>
+<td><strong>Power Endurance &amp; Hot-Swap Feasibility</strong></td>
+<td style="text-align: center;">10%</td>
+<td><code>AC-05</code>, <code>QC-05</code>, <code>CPP-04</code>, <code>CPP-05</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-06</span></td>
+<td><strong>Research Data Integrity &amp; Reproducibility</strong></td>
+<td style="text-align: center;">10%</td>
+<td><code>AC-06</code>, <code>QC-06</code>, <code>QC-10</code>, <code>STR-15</code>, <code>STR-21</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-07</span></td>
+<td><strong>In-House Manufacturability &amp; Lab Maintainability</strong></td>
+<td style="text-align: center;">10%</td>
+<td><code>AC-07</code>, <code>SC-02</code>–<code>SC-05</code>, <code>QC-07</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AEC-08</span></td>
+<td><strong>Usability &amp; External Collaborator Adoption</strong></td>
+<td style="text-align: center;">5%</td>
+<td><code>AC-08</code>, <code>QC-11</code>, <code>STR-11</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="252-candidate-architecture-trade-off-matrix-preliminary">2.5.2 Candidate Architecture Trade-Off Matrix (Preliminary)</h4>
+<p><em>Scoring scale: </em><em>1</em><em> = Does Not Meet / Unacceptable, </em><em>2</em><em> = Marginal, </em><em>3</em><em> = Acceptable, </em><em>4</em><em> = Good, </em><em>5</em><em> = Strong. Weighted Score = Σ (Weight × Score).</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Criterion ID</th>
+<th style="text-align: center;">Weight</th>
+<th style="text-align: center;">ARCH-1 (MCU-Centric)</th>
+<th style="text-align: center;">ARCH-2 (Hybrid SBC + RT-MCU)</th>
+<th style="text-align: center;">ARCH-3 (Edge-AI)</th>
+<th style="text-align: center;">ARCH-4 (Commercial Base)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-01</code> Cost Feasibility (≤ 100k THB)</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1 <em>(Fail)</em></td>
+<td style="text-align: center;">1 <em>(Fail)</em></td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-02</code> Modularity &amp; Extensibility</td>
+<td style="text-align: center;">15%</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-03</code> Multi-Agent Scalability</td>
+<td style="text-align: center;">15%</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-04</code> Safety &amp; Deterministic E-Stop</td>
+<td style="text-align: center;">15%</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-05</code> Endurance &amp; Hot-Swap</td>
+<td style="text-align: center;">10%</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-06</code> Data Integrity &amp; Reproducibility</td>
+<td style="text-align: center;">10%</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-07</code> Lab Manufacturability</td>
+<td style="text-align: center;">10%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><code>AEC-08</code> Usability &amp; Collaborator SDK</td>
+<td style="text-align: center;">5%</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;" class="wrap-col"><strong>Weighted Score (Max 5.00)</strong></td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: center;"><strong>3.65</strong></td>
+<td style="text-align: center;"><strong>4.60 (Preferred)</strong></td>
+<td style="text-align: center;"><strong>3.55</strong> <em>(Budget Fail)</em></td>
+<td style="text-align: center;"><strong>2.30</strong> <em>(Budget Fail)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Preliminary Selection:</strong> <strong><code>ARCH-2</code> (Hybrid SBC + RT-MCU Modular Architecture)</strong> is selected as the <strong>Preferred Candidate Architecture</strong> for detailed design trade studies, subject to closing the open Architecture Decision Records (<code>ADR-01</code>–<code>ADR-08</code>) and confirming a detailed per-robot BOM ≤ 7,500 THB.</p>
+<h4 id="253-architecture-decision-records-adrs-open-proposed">2.5.3 Architecture Decision Records (ADRs) — Open &amp; Proposed</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">ADR ID</th>
+<th>Decision Topic</th>
+<th>Proposed Direction</th>
+<th>Alternatives Considered</th>
+<th style="text-align: center;">Status</th>
+<th>Linked Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-01</span></td>
+<td><strong>Onboard Compute Tier (<code>AE-02</code>)</strong></td>
+<td>Dual-tier: STM32/ESP32 RT-MCU + compact Linux SBC (e.g., RPi Zero 2 W / Orange Pi Zero 3 / RPi 4).</td>
+<td>Single ESP32-S3 MCU (<code>ARCH-1</code>); Jetson Orin Nano (<code>ARCH-3</code>).</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Verify CPU/RAM load with ROS 2 &amp; BOM cost</td>
+<td><code>AC-01</code>, <code>AC-02</code>, <code>CPP-06</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-02</span></td>
+<td><strong>Base Locomotion Kinematics (<code>AE-01</code>)</strong></td>
+<td>Modular drive mount defaulting to 2WD differential drive; optional 4WD/mecanum pod for holonomic experiments.</td>
+<td>Mandatory 4WD mecanum on all 10 units (higher motor/driver/battery cost).</td>
+<td style="text-align: center;"><strong>Open — Trade Study</strong> (Confirm SyRS holonomic &amp; 15° incline feasibility vs. 100k THB cap)</td>
+<td><code>AC-01</code>, <code>CPP-02</code>, <code>CPP-03</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-03</span></td>
+<td><strong>Battery Chemistry &amp; Hot-Swap Hold-Up (<code>AE-03</code>)</strong></td>
+<td>Swappable 3S/4S LiFePO4 or protected Li-ion pack + dedicated 5 V logic hold-up circuit (small backup cell + ideal-diode OR-ing) keeping SBC alive during ≤ 120 s swap.</td>
+<td>Supercapacitor-only hold-up (limited 120 s capacity at 5 V/1 A); dual full-size hot-swap batteries (heavy/costly).</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Bench-test 120 s hold-up &amp; thermal safety</td>
+<td><code>AC-04</code>, <code>AC-05</code>, <code>CPP-04</code>, <code>CPP-05</code>, <code>SYS-D-023</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-04</span></td>
+<td><strong>Communication &amp; Middleware Stack (<code>AE-05</code>)</strong></td>
+<td>ROS 2 over 5 GHz lab Wi-Fi using <strong>Zenoh</strong> (or tuned CycloneDDS with discovery server) to prevent multicast storms at ≥ 10 robots.</td>
+<td>Default ROS 2 UDP multicast DDS; custom raw UDP/MQTT protocol.</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Benchmark 10-robot 10 Hz load &amp; PDR</td>
+<td><code>AC-03</code>, <code>CPP-01</code>, <code>CPP-06</code>–<code>CPP-08</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-05</span></td>
+<td><strong>Hardware E-Stop Architecture (<code>AE-06</code>)</strong></td>
+<td>Dual-input safety latch (physical mushroom/pushbutton on chassis + wireless/software watchdog trip) opening high-side motor power MOSFET/relay in ≤ 100 ms while preserving logic power.</td>
+<td>Software-only motor disable (non-compliant with <code>STR-29</code>); full main-power kill switch (loses diagnostic telemetry/logs).</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Verify ≤ 100 ms cutoff on oscilloscope</td>
+<td><code>AC-04</code>, <code>STR-29</code>, <code>QC-01</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-06</span></td>
+<td><strong>Localization Strategy (<code>AE-04</code>, <code>IF-08</code>)</strong></td>
+<td>Wheel odometry + IMU fusion onboard, corrected by shared external positioning (<code>IF-08</code>: lab MoCap or overhead AprilTag/UWB) for ≤ 10 cm accuracy (<code>CPP-03</code>); optional onboard LiDAR via <code>AE-07</code>.</td>
+<td>Onboard 2D LiDAR SLAM on all 10 robots (exceeds 100k THB budget).</td>
+<td style="text-align: center;"><strong>Open — Trade Study</strong> (Confirm lab MoCap/camera availability)</td>
+<td><code>AC-01</code>, <code>CPP-03</code>, <code>IF-08</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-07</span></td>
+<td><strong>Research Data Logging &amp; Packet Loss (<code>AE-10</code>)</strong></td>
+<td>Dual-path logging: 100% lossless local non-volatile recording (onboard SD/eMMC) + live ≥ 10 Hz wireless telemetry stream with NTP/chrony clock sync.</td>
+<td>Wireless-only logging (vulnerable to RF drops; cannot guarantee <code>CPP-07</code> 100% delivery).</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Align <code>CPP-07</code> wording with stakeholders</td>
+<td><code>AC-06</code>, <code>CPP-06</code>, <code>CPP-07</code>, <code>STR-15</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-08</span></td>
+<td><strong>Shared Charging &amp; Fleet Energy Topology (<code>AE-11</code>)</strong></td>
+<td>10 robots + 5–10 spare battery packs + shared 4-to-6-port lab charging rack (manual swap ≤ 120 s) with software battery-cycle tracking.</td>
+<td>10 autonomous docking stations (complex &amp; costly); 10 dedicated individual chargers.</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Size spare pack count for continuous lab sessions</td>
+<td><code>AC-01</code>, <code>AC-05</code>, <code>CPP-05</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="254-key-architectural-risks-mitigations">2.5.4 Key Architectural Risks &amp; Mitigations</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Risk ID</th>
+<th>Architectural Risk</th>
+<th style="text-align: center;">Likelihood / Impact</th>
+<th>Mitigation Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AR-01</span></td>
+<td><strong>100,000 THB Budget Overrun at 10-Robot Scale (<code>SC-06</code>):</strong> SBC + 4-motor holonomic drive + BMS + hot-swap + shared infra could exceed 100k THB.</td>
+<td style="text-align: center;">High / High</td>
+<td>Enforce target BOM budget of ≤ 7,500 THB/robot; default to 2WD differential (<code>ADR-02</code>), compact SBC (<code>ADR-01</code>), and shared external localization (<code>ADR-06</code>); validate BOM before procuring full 10-unit batch (build 2-unit prototype first).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AR-02</span></td>
+<td><strong>Wi-Fi Multicast Congestion &amp; Packet Drops (<code>CPP-07</code>):</strong> Standard ROS 2 DDS multicast degrades rapidly with ≥ 10 robots on lab Wi-Fi.</td>
+<td style="text-align: center;">High / Medium</td>
+<td>Adopt Zenoh router or DDS Discovery Server (<code>ADR-04</code>), dedicate a 5 GHz lab AP, and guarantee 100% research data capture via onboard non-volatile logging (<code>ADR-07</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AR-03</span></td>
+<td><strong>Hot-Swap Voltage Brownout (<code>SYS-D-023</code>):</strong> Switching from main battery to hold-up rail can cause SBC reboot if transient droop occurs.</td>
+<td style="text-align: center;">Medium / High</td>
+<td>Use an ideal-diode OR-ing controller with bulk capacitance and dedicated 5 V boost/buck hold-up rail (<code>ADR-03</code>); verify on bench with oscilloscope during 50 consecutive swaps.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AR-04</span></td>
+<td><strong>Lithium Battery Thermal/Electrical Hazard (<code>SC-07</code>):</strong> High-rate charging, reverse polarity, or mechanical impact in shared indoor lab.</td>
+<td style="text-align: center;">Low / Critical</td>
+<td>Require protected battery packs (or LiFePO4 chemistry), keyed connectors (<code>IF-05</code>), inline fuses, thermal cutoffs, and fire-safe LiPo charging bags/enclosures (<code>AE-11</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AR-05</span></td>
+<td><strong>SBC-to-MCU Control Latency or Desync:</strong> Linux OS jitter affecting motor control stability.</td>
+<td style="text-align: center;">Medium / Medium</td>
+<td>Isolate all hard real-time PID loops, encoder counting, and E-stop watchdogs on the dedicated RT-MCU (<code>AE-02</code>); SBC sends only high-level velocity/pose commands (<code>IIF-05</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AR-06</span></td>
+<td><strong>Fleet Software Drift Across 10 Robots (<code>STR-21</code>):</strong> Manual updates leading to inconsistent firmware/configs across units.</td>
+<td style="text-align: center;">Medium / Medium</td>
+<td>Implement automated Ansible/SSH or container-based deployment scripts and Git release tags (<code>AE-12</code>), logging exact Git SHA in every experiment file.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="26-manage-the-selected-architecture-clause-6443-f">2.6 Manage the Selected Architecture (Clause 6.4.4.3 f)</h3>
+<ul>
+<li><strong>Baseline Control:</strong> This worksheet and its associated interface control definitions (<code>ICD-MECH</code>, <code>ICD-ELEC</code>, <code>ICD-HAL</code>, <code>ICD-SW</code>) are maintained under Git version control in this repository. Once <code>ADR-01</code>–<code>ADR-08</code> are resolved and a 2-unit engineering prototype validates the BOM, hot-swap rail, and E-stop timing, the architecture will be promoted from <strong>Initial Draft (Rev 0.1)</strong> to <strong>Baselined (Rev 1.0)</strong> via stakeholder review (<code>ST1</code>–<code>ST4</code>) and Git tag.</li>
+<li><strong>Change Management:</strong> Any change affecting <code>AE-01</code>–<code>AE-12</code>, external interfaces <code>IF-01</code>–<code>IF-08</code>, internal interfaces <code>IIF-01</code>–<code>IIF-12</code>, or <code>SC-06</code> (budget) / <code>SC-07</code> (safety) requires updating the corresponding ADR and verifying bidirectional traceability back to <code>SyRS</code> (<code>SYS-*</code>) and <code>StRS</code> (<code>STR-*</code>).</li>
+</ul>
+<hr>
+<h2 id="appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</h2>
+<h3 id="a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</h3>
+<p>In accordance with <strong>ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)</strong> and <strong>Annex A (Tailoring process, A.2.3)</strong>, the Architecture Definition Process (Clause 6.4.4) is tailored for a <strong>university research laboratory robotic prototype</strong> (BRAIN Robotics Laboratory, IST, VISTEC):</p>
+<ul>
+<li><strong>Circumstances influencing tailoring (A.2.3 a):</strong> Academic prototype scale (≥ 10 robots), strict 100,000 THB budget (<code>SC-06</code>), small student/researcher engineering team, and iterative prototype-driven validation (2-robot pilot before 10-robot batch).</li>
+<li><strong>Critical properties preserved without reduction (A.2.3 b):</strong> Hardware safety cutoff (<code>ADR-05</code>, ≤ 100 ms), lithium battery protection (<code>AR-04</code>), modular expansion interfaces (<code>AE-07</code>, <code>IIF-06</code>), and full traceability to <code>SyRS</code> (<code>SE-*</code>, <code>SF-*</code>, <code>SYS-*</code>, <code>CPP-*</code>).</li>
+<li><strong>Tailored simplifications (A.2.3 d–e):</strong> Formal enterprise MBSE tooling (SysML/DoDAF/UPDM repositories) is replaced by structured Markdown architecture views, interface tables, ADRs, and native CAD/KiCad/ROS 2 artifacts stored in Git.</li>
+</ul>
+<h3 id="a2-process-outcomes-conformance-check-clause-6442">A.2 Process Outcomes Conformance Check (Clause 6.4.4.2)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Outcome ID</th>
+<th>ISO/IEC/IEEE 15288:2023 Clause 6.4.4.2 Outcome</th>
+<th style="text-align: center;">Status</th>
+<th>Evidence &amp; Tailoring Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">6.4.4.2 a)</td>
+<td>Stakeholder concerns are addressed by the architecture.</td>
+<td style="text-align: center;"><strong>Conformant (Draft)</strong></td>
+<td>Section 2.1.2 defines <code>AC-01</code>–<code>AC-08</code> mapped to <code>ST1</code>–<code>ST5</code>, <code>SC-*</code>, <code>QC-*</code>, and <code>CPP-*</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 b)</td>
+<td>Architecture viewpoints, views, and models of the system are developed.</td>
+<td style="text-align: center;"><strong>In Progress</strong></td>
+<td>Section 2.2 defines 7 ISO 42010 viewpoints (<code>VP-01</code>–<code>VP-07</code>); tabular views are drafted in Section 2.3; visual block/schematic/deployment diagrams remain to be added prior to Rev 1.0 baseline.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 c)</td>
+<td>Context, boundaries, and external interfaces of the system are defined.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Section 2.3.1 refines <code>EE-01</code>–<code>EE-11</code> and <code>IF-01</code>–<code>IF-08</code> into architectural channels aligned with SyRS §2.2.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 d)</td>
+<td>Architecture entities and relationships between entities are defined.</td>
+<td style="text-align: center;"><strong>Conformant (Draft)</strong></td>
+<td>Sections 2.3.2–2.3.3 define <code>AE-01</code>–<code>AE-12</code> and internal interfaces <code>IIF-01</code>–<code>IIF-12</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 e)</td>
+<td>Allocation of concepts, properties, characteristics, behaviors, functions, or constraints to architectural entities is defined.</td>
+<td style="text-align: center;"><strong>Conformant (Draft)</strong></td>
+<td>Section 2.3.5 allocates <code>SF-01</code>–<code>SF-28</code>, <code>SYS-*</code> categories, and <code>CPP-01</code>–<code>CPP-10</code> to <code>AE-01</code>–<code>AE-12</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 f)</td>
+<td>Rationale for architecture decisions and selection of the architecture is recorded.</td>
+<td style="text-align: center;"><strong>In Progress</strong></td>
+<td>Section 2.5 evaluates <code>ARCH-1</code>–<code>ARCH-4</code> and logs <code>ADR-01</code>–<code>ADR-08</code>; open trade studies (<code>ADR-02</code>, <code>ADR-06</code>, BOM check) must be closed before baseline.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 g)</td>
+<td>Enabling systems or services needed for architecture definition are available.</td>
+<td style="text-align: center;"><strong>Tailored Conformant</strong></td>
+<td>Section 2.1.3 identifies lab CAD, KiCad, ROS 2/simulation, and Git/Markdown web/PDF tooling.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.4.2 h)</td>
+<td>Traceability of the architecture to stakeholder concerns and system requirements is established.</td>
+<td style="text-align: center;"><strong>Conformant (Draft)</strong></td>
+<td>Bidirectional traceability established across <code>BA (ASC3)</code> → <code>StRS (ST, STR, CPM)</code> → <code>SyRS (SE, SF, SYS, CPP)</code> → <code>SAD (AC, AE, IIF, ADR)</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</h3>
+<ul>
+<li><strong>Overall Status:</strong> <strong>Initial Draft (Rev 0.1) — Structurally Aligned with ISO/IEC/IEEE 15288:2023 Clause 6.4.4; Pending Trade Studies, Visual View Diagrams, and Baseline Sign-off.</strong></li>
+</ul>
+<p><strong>Remaining actions to reach Revision 1.0 Baseline:</strong></p>
+<ol>
+<li>Complete the <strong>2-robot pilot BOM &amp; cost trade study</strong> (<code>ADR-01</code>, <code>ADR-02</code>, <code>ADR-06</code>, <code>AR-01</code>) to verify that 10 robots + shared infrastructure fit within the 100,000 THB cap (<code>SC-06</code>).</li>
+<li>Add visual architecture diagrams (Context Diagram, Hardware/Power Block Diagram, Software/ROS 2 Node Graph, and Fleet Deployment Diagram) to complete <code>VP-01</code>–<code>VP-07</code>.</li>
+<li>Bench-verify critical architectural risk items: ≤ 100 ms hardware E-stop cutoff (<code>ADR-05</code>), 120 s hot-swap hold-up rail (<code>ADR-03</code>), and 10-robot 10 Hz wireless telemetry load (<code>ADR-04</code>).</li>
+<li>Draft detailed Interface Control Documents (<code>ICD-MECH</code>, <code>ICD-ELEC</code>, <code>ICD-HAL</code>, <code>ICD-SW</code>) and obtain formal review/sign-off from <code>ST1</code>–<code>ST4</code>.</li>
+</ol>
+<hr>
+<p><strong>End of System Architecture Definition Process Worksheet — Revision 0.1 (Initial Draft)</strong></p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=2.3.6"></script>
+</body>
+</html>

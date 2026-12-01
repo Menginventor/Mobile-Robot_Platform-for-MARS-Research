@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=2.3.5" />
+  <link rel="stylesheet" href="assets/style.css?v=2.3.6" />
 </head>
 <body>
   <header class="topbar">
@@ -20,6 +20,7 @@
           <a href="business-analysis.html">01 Business Analysis</a>
           <a href="stakeholder-requirements.html">02 Stakeholder Req.</a>
           <a href="system-requirements.html">03 System Req. (SyRS)</a>
+          <a href="system-architecture.html">04 System Arch.</a>
       </nav>
     </div>
     <div class="topbar-right">
@@ -37,8 +38,8 @@
       <h1>Mobile Robot Platform for Multi-Agent Robotic System Research</h1>
       <p>
         Unified Systems Engineering documentation suite covering Business Analysis,
-        Stakeholder Needs &amp; Requirements (StRS), and System Requirements Specification (SyRS).
-        Every document is synchronized to Revision 2.3, searchable online, and formatted
+        Stakeholder Needs &amp; Requirements (StRS), System Requirements Specification (SyRS),
+        and System Architecture Definition (SAD). Every document is searchable online and formatted
         for publication-grade A4 PDF export.
       </p>
     </section>
@@ -124,6 +125,22 @@
           <a class="btn" href="docs/system-requirements.md" target="_blank" rel="noopener">Raw .md</a>
         </div>
       </article>
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-04 / SAD</span>
+            <span class="rev-pill">Rev 0.1</span>
+          </div>
+          <h2>System Architecture Definition Process Worksheet</h2>
+          <p>Defines ISO/IEC/IEEE 15288:2023 Clause 6.4.4 architecture concerns (AC-01–AC-08), ISO 42010 viewpoints (VP-01–VP-07), 12 architectural entities (AE-01–AE-12), internal interfaces (IIF-01–IIF-12), candidate architecture trade-offs (ARCH-1–ARCH-4, preferring ARCH-2), Architecture Decision Records (ADR-01–ADR-08), and risks (AR-01–AR-06).</p>
+          <div class="doc-stats"><span class="stat-chip">VP-01–07</span><span class="stat-chip">AE-01–12</span><span class="stat-chip">ARCH-2 Preferred</span><span class="stat-chip">ADR-01–08</span><span class="stat-chip">15 sections</span><span class="stat-chip">13 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="system-architecture.html">Open Web View</a>
+          <a class="btn" href="pdf/04-system-architecture-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/system-architecture.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
     </section>
 
     <section class="trace-card">
@@ -142,6 +159,8 @@
         <span class="trace-arrow">→</span>
         <span class="trace-node">SE (System Elements)</span>
         <span class="trace-arrow">→</span>
+        <span class="trace-node">AE, IIF &amp; ADR (Architecture)</span>
+        <span class="trace-arrow">→</span>
         <span class="trace-node">VC &amp; CPP (Verification)</span>
       </div>
     </section>
@@ -152,6 +171,6 @@
     </footer>
   </main>
 
-  <script src="assets/doc-viewer.js?v=2.3.5"></script>
+  <script src="assets/doc-viewer.js?v=2.3.6"></script>
 </body>
 </html>

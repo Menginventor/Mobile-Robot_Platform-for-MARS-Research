@@ -5,13 +5,14 @@
 
 This repository hosts the three synchronized Systems Engineering documents (Revision 2.3) as Markdown source files and as a GitHub Pages web documentation suite with publication-grade A4 PDF export. Previous revisions are archived under `docs/archive/` (e.g., `docs/archive/rev-2.2/`).
 
-## Documents (Revision 2.3)
+## Documents
 
-| # | Document | Markdown Source | Web View (GitHub Pages) |
-| --- | --- | --- | --- |
-| 01 | **Business Analysis Process Worksheet** | [docs/business-analysis.md](docs/business-analysis.md) | `business-analysis.html` |
-| 02 | **Stakeholder Needs and Requirements Definition Process Worksheet (StRS)** | [docs/stakeholder-requirements.md](docs/stakeholder-requirements.md) | `stakeholder-requirements.html` |
-| 03 | **System Requirements Specification (SyRS)** | [docs/system-requirements.md](docs/system-requirements.md) | `system-requirements.html` |
+| # | Document | Revision | Markdown Source | Web View (GitHub Pages) | PDF |
+| --- | --- | :---: | --- | --- | --- |
+| 01 | **Business Analysis Process Worksheet** | Rev 2.3 | [docs/business-analysis.md](docs/business-analysis.md) | `business-analysis.html` | [PDF](pdf/01-business-analysis-rev2.3.pdf) |
+| 02 | **Stakeholder Needs and Requirements Definition Process Worksheet (StRS)** | Rev 2.3 | [docs/stakeholder-requirements.md](docs/stakeholder-requirements.md) | `stakeholder-requirements.html` | [PDF](pdf/02-stakeholder-requirements-rev2.3.pdf) |
+| 03 | **System Requirements Specification (SyRS)** | Rev 2.3 | [docs/system-requirements.md](docs/system-requirements.md) | `system-requirements.html` | [PDF](pdf/03-system-requirements-rev2.3.pdf) |
+| 04 | **System Architecture Definition Process Worksheet (SAD)** | Rev 0.1 *(Draft)* | [docs/system-architecture.md](docs/system-architecture.md) | `system-architecture.html` | [PDF](pdf/04-system-architecture-rev0.1.pdf) |
 
 ## Web Portal & GitHub Pages
 

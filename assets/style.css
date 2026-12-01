@@ -524,6 +524,11 @@ a:hover {
   border-radius: 4px;
 }
 
+.doc-content thead th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
 /* ---------- Tables ---------- */
 .table-wrap {
   width: 100%;
