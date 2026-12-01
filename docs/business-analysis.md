@@ -3,7 +3,7 @@
 **System:** Mobile Robot Platform for Multi-Agent Robotic System Research  
 **Organization:** BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC  
 **Document Status:** Working Draft  
-**Revision:** 2.2
+**Revision:** 2.3
 
 ---
 
@@ -254,15 +254,15 @@ The solution space can be characterized through three complementary capability a
 
 | Solution Class | Description | Main Focus |
 | ----- | ----- | ----- |
-| SC1: Modular Robotic Hardware Platform | Reusable and configurable hardware modules that can support different robotic applications. | Hardware modularity and reusability (primarily BP1). |
-| SC2: Multi-Agent Robotic Framework | Reusable software and communication capabilities that simplify the development, deployment, monitoring, and maintenance of multi-agent systems. This capability area may include fleet-level status reporting, robot availability management, coordination of shared resources such as charging stations, and research-oriented operational data acquisition and management. | Distributed coordination, fleet management, and scalability (primarily BP2). |
-| SC3: Integrated Robotic Development Ecosystem | An integrated development approach connecting modular hardware, reusable software, standardized interfaces, research data acquisition and management, and fleet-level capabilities to facilitate system integration, technology adoption, deployment, and operation. | System integration and interoperability across BP1, BP2, and BP3. |
+| SLC-1: Modular Robotic Hardware Platform | Reusable and configurable hardware modules that can support different robotic applications. | Hardware modularity and reusability (primarily BP1). |
+| SLC-2: Multi-Agent Robotic Framework | Reusable software and communication capabilities that simplify the development, deployment, monitoring, and maintenance of multi-agent systems. This capability area may include fleet-level status reporting, robot availability management, coordination of shared resources such as charging stations, and research-oriented operational data acquisition and management. | Distributed coordination, fleet management, and scalability (primarily BP2). |
+| SLC-3: Integrated Robotic Development Ecosystem | An integrated development approach connecting modular hardware, reusable software, standardized interfaces, research data acquisition and management, and fleet-level capabilities to facilitate system integration, technology adoption, deployment, and operation. | System integration and interoperability across BP1, BP2, and BP3. |
 
 #### 3.3.5 Preliminary Solution Characteristics
 
 The three capability areas can be qualitatively characterized as follows. These ratings indicate the expected contribution of each area when considered independently; they are not a comparative evaluation of complete alternative solutions.
 
-| Characteristic | SC1: Modular Hardware | SC2: Multi-Agent Framework | SC3: Integrated Ecosystem |
+| Characteristic | SLC-1: Modular Hardware | SLC-2: Multi-Agent Framework | SLC-3: Integrated Ecosystem |
 | ----- | :---: | :---: | :---: |
 | Hardware Modularity | High | Low | High |
 | Software Reusability | Medium | High | High |
@@ -282,13 +282,13 @@ The three capability areas can be qualitatively characterized as follows. These 
 
 The following matrix indicates the primary relationship between the solution-space capability areas and the organizational problems.
 
-| Organizational Problem | SC1: Modular Hardware | SC2: Multi-Agent Framework | SC3: Integrated Ecosystem |
+| Organizational Problem | SLC-1: Modular Hardware | SLC-2: Multi-Agent Framework | SLC-3: Integrated Ecosystem |
 | ----- | :---: | :---: | :---: |
 | BP1: Project-Specific Hardware Architecture | ✓ | — | ✓ |
 | BP2: Complexity of Multi-Agent Robotic Systems | — | ✓ | ✓ |
 | BP3: Difficulty in Technology Integration | ✓ | ✓ | ✓ |
 
-The integrated ecosystem (SC3) is intended to connect the hardware and multi-agent capability areas through common interfaces and integration mechanisms. The three capability areas therefore provide a way to characterize what a solution may need to include; the alternative solution classes in the next activity describe different approaches the organization could adopt.
+The integrated ecosystem (SLC-3) is intended to connect the hardware and multi-agent capability areas through common interfaces and integration mechanisms. The three capability areas therefore provide a way to characterize what a solution may need to include; the alternative solution classes in the next activity describe different approaches the organization could adopt.
 
 ### 3.4 Evaluate Alternative Solution Classes
 
@@ -522,5 +522,5 @@ The specific deployment procedures, infrastructure configuration, and operationa
 
 ---
 
-**End of Business Analysis Process Worksheet — Revision 2.2**
+**End of Business Analysis Process Worksheet — Revision 2.3**
 

@@ -1,11 +1,11 @@
-# Mobile Robot Platform for Multi-Agent Robotic System Research — Documentation Suite (Rev 2.2)
+# Mobile Robot Platform for Multi-Agent Robotic System Research — Documentation Suite (Rev 2.3)
 
 **Organization:** BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC  
-**Revision:** 2.2 (Working Draft)
+**Revision:** 2.3 (Working Draft)
 
-This repository hosts the three synchronized Systems Engineering documents (Revision 2.2) as Markdown source files and as a GitHub Pages web documentation suite with publication-grade A4 PDF export.
+This repository hosts the three synchronized Systems Engineering documents (Revision 2.3) as Markdown source files and as a GitHub Pages web documentation suite with publication-grade A4 PDF export. Previous revisions are archived under `docs/archive/` (e.g., `docs/archive/rev-2.2/`).
 
-## Documents (Revision 2.2)
+## Documents (Revision 2.3)
 
 | # | Document | Markdown Source | Web View (GitHub Pages) |
 | --- | --- | --- | --- |

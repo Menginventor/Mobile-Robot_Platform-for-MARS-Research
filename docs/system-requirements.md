@@ -3,7 +3,7 @@
 **System:** Mobile Robot Platform for Multi-Agent Robotic System Research  
 **Organization:** BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC  
 **Document Status:** Working Draft  
-**Revision:** 2.2
+**Revision:** 2.3
 
 ---
 
@@ -67,11 +67,11 @@ The specification is developed with consideration of the following references:
 
 The primary stakeholder requirements source is:
 
-* Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.2.
+* Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.3.
 
 The preliminary business analysis source is:
 
-* Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.2.
+* Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.3.
 
 Applicable editions and specific clauses shall be confirmed when the document is baselined.
 
@@ -313,12 +313,13 @@ The following constraints are identified based on the available project resource
 
 | ID | Constraint | Description | Source |
 | ----- | ----- | ----- | ----- |
-| SC-01 | Development Facility and Equipment Availability | System development, prototyping, and maintenance shall account for the available laboratory facilities and equipment, including FDM 3D printers, laser cutters, soldering stations, crimping tools, and associated assembly equipment. | Laboratory resources |
-| SC-02 | Mechanical Fabrication Capabilities | Custom mechanical components should be designed with consideration for the laboratory's available FDM 3D printing and laser-cutting capabilities, including the use of heat-set inserts and conventional fastening methods where appropriate. | Mechanical fabrication resources |
-| SC-03 | Electronics Fabrication and Procurement | Custom printed circuit boards shall be designed for fabrication through available commercial PCB manufacturing services, such as JLCPCB. PCB design choices shall consider the manufacturing capabilities and specifications of the selected fabrication provider. | Electronics fabrication resources |
-| SC-04 | Electrical Assembly and Integration | Electrical designs shall account for the available laboratory assembly capabilities, including soldering, wire termination, crimping, and electrical interconnection. | Electronics assembly resources |
-| SC-05 | Total System Development Budget | The total development cost of the initial operational system, comprising at least 10 robotic platforms and all infrastructure and supporting equipment required for operation, shall not exceed 100,000 THB. This budget shall include shared infrastructure such as charging stations, localization modules, communication equipment, and other necessary system components. | Project budget |
-| SC-06 | Operational Risk Assessment | System development, integration, and experimental operation shall consider hazards identified through project risk assessments. Particular attention shall be given to electrical, thermal, mechanical, and lithium battery-related hazards. | Project risk assessment |
+| SC-01 | Organizational Governance | System design, development, and operational maintenance shall adhere to the administrative oversight and reporting frameworks of BRAIN Robotics Laboratory, IST, VISTEC. | Organizational context |
+| SC-02 | Development Facility and Equipment Availability | System development, prototyping, and maintenance shall account for the available laboratory facilities and equipment, including bench power supplies, workbenches, computing infrastructure, FDM/SLA 3D printers, laser cutters, soldering stations, crimping tools, and associated assembly equipment. | Laboratory resources |
+| SC-03 | Mechanical Fabrication Capabilities | Custom mechanical and structural components shall be designed for manufacturability using the laboratory's available in-house FDM/SLA 3D printers and CNC/laser cutters, including heat-set inserts and conventional fastening methods where appropriate, without requiring specialized external tooling. | Mechanical fabrication resources |
+| SC-04 | Electronics Fabrication and Procurement | Custom printed circuit boards (PCBs) shall utilize standard 2-layer or 4-layer specifications compatible with rapid commercial PCB manufacturing services (e.g., JLCPCB), considering the manufacturing capabilities and lead times of the selected provider. | Electronics fabrication resources |
+| SC-05 | Electrical Assembly and Integration | Electrical designs shall account for the available laboratory assembly capabilities, including soldering, wire termination, crimping, and electrical interconnection. | Electronics assembly resources |
+| SC-06 | Total System Development Budget | The total development and procurement cost of the initial operational system, comprising at least 10 robotic platforms and all infrastructure and supporting equipment required for operation (such as charging stations, localization modules, and communication equipment), shall not exceed 100,000 THB. | Project budget |
+| SC-07 | Operational Safety and Risk Assessment | Platform testing, integration, and multi-robot operations shall strictly comply with indoor laboratory safety guidelines (battery handling, RF spectrum usage, and personnel separation) and address electrical, thermal, mechanical, and lithium battery-related hazards identified through project risk assessments. | Laboratory safety & project risk assessment |
 
 These constraints shall be considered during system architecture selection, component selection, mechanical and electrical design, fabrication, integration, and experimental planning.
 
@@ -873,7 +874,7 @@ Business Objectives and Future Capabilities → Stakeholder Needs → Derived St
 
 The Stakeholder Needs and Requirements Definition Process Worksheet is the authoritative source for stakeholder needs and stakeholder requirements.
 
-This SyRS uses the stakeholder requirements defined in the Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.2, as inputs for deriving system requirements.
+This SyRS uses the stakeholder requirements defined in the Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.3, as inputs for deriving system requirements.
 
 The relationship between original stakeholder needs, consolidated stakeholder needs, and stakeholder requirements is maintained in the StRS and shall not be duplicated in this specification.
 
@@ -883,7 +884,7 @@ The current system-level traceability is preliminary because stakeholder review,
 
 #### 5.5.2 Stakeholder Requirements to System Requirements
 
-The following matrix provides traceability between stakeholder requirements defined in the Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.2, and the corresponding system requirements.
+The following matrix provides traceability between stakeholder requirements defined in the Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.3, and the corresponding system requirements.
 
 A stakeholder requirement may be decomposed into multiple system requirements when different system-level capabilities or characteristics are necessary to satisfy it.
 
@@ -893,52 +894,64 @@ A system requirement may also contribute to the satisfaction of multiple stakeho
 | ----- | ----- |
 | STR-01 | SYS-F-003 to SYS-F-010, SYS-F-025, SYS-P-004 to SYS-P-014 |
 | STR-02 | SYS-F-015, SYS-F-016, SYS-P-015, SYS-M-004, SYS-M-005 |
-| STR-03 | SYS-DOC-003 |
-| STR-04 | SYS-TR-001, SYS-TR-002, SYS-M-001 to SYS-M-005 |
-| STR-05 | SYS-P-019, SYS-IF-008, SYS-IF-009, SYS-M-001, SYS-M-011 |
-| STR-06 | Removed from StRS |
+| STR-03 | SYS-DOC-003, SYS-TR-003 |
+| STR-04 | SYS-F-014, SYS-TR-001, SYS-TR-002, SYS-TR-004, SYS-TR-005, SYS-M-001 to SYS-M-005, SYS-M-007 |
+| STR-05 | SYS-P-019, SYS-IF-008, SYS-IF-009, SYS-M-001, SYS-M-007, SYS-M-011 |
+| STR-06 | SYS-C-001 |
 | STR-07 | SYS-IF-002, SYS-IF-008, SYS-IF-014, SYS-P-026, SYS-M-004, SYS-M-012 |
-| STR-08 | SYS-UI-002, SYS-UI-011 |
-| STR-09 | SYS-P-027, SYS-M-001, SYS-M-003, SYS-M-011 |
-| STR-10 | SYS-S-009, SYS-S-010, SYS-S-012, SYS-S-016, SYS-IF-005 |
+| STR-08 | SYS-F-013, SYS-F-014, SYS-UI-002, SYS-UI-011 |
+| STR-09 | SYS-F-021, SYS-P-027, SYS-M-001, SYS-M-003, SYS-M-007, SYS-M-011 |
+| STR-10 | SYS-S-006 to SYS-S-012, SYS-S-016, SYS-S-017, SYS-S-018, SYS-IF-005 |
 | STR-11 | SYS-F-032, SYS-IF-003, SYS-IF-004, SYS-IF-015, SYS-IF-016, SYS-DOC-006, SYS-DOC-011 |
-| STR-12 | SYS-F-007, SYS-F-029, SYS-P-022, SYS-P-023, SYS-P-024, SYS-P-025, SYS-IF-001 |
-| STR-13 | SYS-P-028, SYS-D-018, SYS-D-023, SYS-IF-017, SYS-M-006, SYS-M-010 |
-| STR-14 | SYS-F-004, SYS-F-017, SYS-F-022, SYS-F-023, SYS-F-026, SYS-D-001, SYS-D-009, SYS-D-012, SYS-D-013, SYS-D-016, SYS-D-017, SYS-D-022 |
-| STR-15 | SYS-F-018, SYS-D-005, SYS-D-006, SYS-D-018 |
-| STR-16 | SYS-F-011, SYS-F-019, SYS-F-029, SYS-D-019, SYS-UI-003, SYS-UI-004 |
-| STR-17 | SYS-F-012, SYS-F-022, SYS-F-030, SYS-D-009, SYS-D-010, SYS-D-011, SYS-UI-010 |
-| STR-18 | SYS-F-027, SYS-S-015 |
-| STR-19 | SYS-F-028, SYS-UI-015 |
-| STR-20 | SYS-P-022, SYS-F-008, SYS-F-011 |
-| STR-21 | SYS-CM-001, SYS-CM-002, SYS-CM-004, SYS-CM-005, SYS-D-008, SYS-D-021 |
+| STR-12 | SYS-F-007, SYS-F-029, SYS-P-017, SYS-P-022, SYS-P-023, SYS-P-024, SYS-P-025, SYS-IF-001, SYS-S-006 |
+| STR-13 | SYS-P-028, SYS-D-018, SYS-D-023, SYS-IF-017, SYS-M-006, SYS-M-010, SYS-S-011 |
+| STR-14 | SYS-F-004, SYS-F-017, SYS-F-022, SYS-F-023, SYS-F-026, SYS-P-016, SYS-P-020, SYS-P-021, SYS-D-001 to SYS-D-004, SYS-D-009, SYS-D-012 to SYS-D-017, SYS-D-022, SYS-IF-018, SYS-UI-006 |
+| STR-15 | SYS-F-018, SYS-P-016, SYS-D-005, SYS-D-006, SYS-D-007, SYS-D-018, SYS-UI-006 |
+| STR-16 | SYS-F-011, SYS-F-019, SYS-F-029, SYS-P-018, SYS-D-019, SYS-UI-003, SYS-UI-004 |
+| STR-17 | SYS-F-012, SYS-F-022, SYS-F-030, SYS-D-009, SYS-D-010, SYS-D-011, SYS-IF-018, SYS-UI-010 |
+| STR-18 | SYS-F-027, SYS-S-008, SYS-S-015 |
+| STR-19 | SYS-F-001, SYS-F-028, SYS-UI-001, SYS-UI-015 |
+| STR-20 | SYS-F-008, SYS-F-011, SYS-F-013, SYS-P-022 |
+| STR-21 | SYS-CM-001, SYS-CM-002, SYS-CM-004, SYS-CM-005, SYS-CM-006, SYS-D-008, SYS-D-021 |
 | STR-22 | SYS-IF-008, SYS-IF-014, SYS-IF-015, SYS-M-001, SYS-M-004, SYS-M-005 |
 | STR-23 | SYS-F-033, SYS-D-020, SYS-UI-014 |
 | STR-24 | SYS-F-031, SYS-IF-003, SYS-IF-004, SYS-IF-015 |
-| STR-25 | SYS-P-029, SYS-F-020, SYS-F-030, SYS-UI-005, SYS-UI-013, SYS-S-014 |
-| STR-26 | SYS-CM-003, SYS-DOC-004, SYS-DOC-009 |
-| STR-27 | SYS-DOC-002, SYS-DOC-003, SYS-DOC-005, SYS-DOC-007, SYS-DOC-008, SYS-DOC-010 |
+| STR-25 | SYS-P-018, SYS-P-029, SYS-F-020, SYS-F-030, SYS-UI-005, SYS-UI-013, SYS-S-007, SYS-S-014 |
+| STR-26 | SYS-CM-003, SYS-DOC-004, SYS-DOC-009, SYS-TR-003 |
+| STR-27 | SYS-DOC-001, SYS-DOC-002, SYS-DOC-003, SYS-DOC-005, SYS-DOC-007, SYS-DOC-008, SYS-DOC-010, SYS-TR-003 |
 | STR-28 | SYS-UI-003, SYS-UI-004, SYS-UI-012 |
-| STR-29 | SYS-F-034, SYS-S-001, SYS-S-002, SYS-S-004, SYS-S-013, SYS-P-030 |
+| STR-29 | SYS-F-034, SYS-IF-006, SYS-UI-007, SYS-S-001 to SYS-S-005, SYS-S-013, SYS-P-030 |
 | STR-30 | SYS-F-006, SYS-P-006, SYS-P-008 |
 | STR-31 | SYS-P-003 |
-| STR-32 | SYS-F-002 |
+| STR-32 | SYS-F-001, SYS-F-002, SYS-UI-001 |
+
+##### 5.5.2.1 Derived System Requirements
+
+Per ISO/IEC/IEEE 15288:2023 Clause 6.4.3.3 d) 3) (Note 23), the following system requirements are explicitly documented as engineering-derived requirements arising from operational scenarios, system constraints, physical operating conditions, or architectural considerations rather than direct one-to-one decompositions of a single stakeholder requirement.
+
+| Derived Requirement ID | Derivation Source | Engineering Rationale |
+| ----- | ----- | ----- |
+| SYS-P-001, SYS-P-002 | SC-02, OC6 | Deployment and storage physical envelopes derived from laboratory workspace and storage constraints. |
+| SYS-F-024, SYS-IF-010, SYS-IF-011, SYS-M-008 | SCN-11, OC7 | Task-specific end-effector interfaces and interchangeability derived to support cooperative object transportation and manipulation experiments. |
+| SYS-IF-012, SYS-IF-013, SYS-M-009 | SCN-12, SYS-F-025 | Mechanical coupling and release interfaces derived to support physically coupled cooperative robot mobility. |
+| SYS-IF-007 | CR-04, SYS-F-023 | Defined IMU mounting reference and coordinate frame derived to ensure consistent multi-robot motion and orientation estimation. |
+| SYS-UI-008, SYS-UI-009 | OC8, QC-11 | Local multi-colour LED status indicators and documented state mapping derived to aid rapid laboratory troubleshooting and safe fleet observation. |
+| SYS-ENV-001, SYS-ENV-002, SYS-ENV-003 | OC6, OC7, IF-08 | Ground surface characteristics, 15° inclination limit, and external positioning-infrastructure support derived from the intended indoor laboratory operational environment. |
 
 **Traceability notes:**
 
 1. STR-01 is decomposed into autonomous navigation, localization, path planning, motion control, robot communication, multi-agent coordination, task allocation, and cooperative mission execution requirements. SYS-F-025 addresses physically coupled robot operation as a derived capability supporting cooperative mobility; this specific implementation capability is not explicitly stated in STR-01.
-2. STR-06 has been removed from StRS.
+2. STR-06 was restored in Revision 2.3 to establish direct stakeholder-level traceability to the 100,000 THB total system development budget constraint (SC-06 and SYS-C-001).
 3. STR-07 is decomposed into hardware interface, modularity, and sensor integration requirements. Specific actuator-module integration and compatibility criteria shall be confirmed during interface definition.
-4. STR-10 is decomposed into electrical, thermal, and mechanical safety requirements. Detailed protective-device specifications and applicable safety criteria remain to be defined.
-5. STR-12 is decomposed into fleet capacity, robot communication, communication coverage, telemetry sampling, packet delivery, and communication interface requirements.
-6. STR-13 is decomposed into battery replacement performance, compatibility, and preservation of recorded operational information. SYS-D-018 addresses non-volatile operational logging, whereas SYS-D-023 separately addresses preservation of volatile storage data during battery replacement. These capabilities shall be verified separately.
-7. STR-14 supports the acquisition of electrical, motor, encoder, and IMU measurements. SYS-F-004 and derived orientation information provide additional capabilities for navigation and motion research.
-8. STR-21 is decomposed into software release identification, configuration management, and experimental configuration traceability.
-9. STR-29 distinguishes emergency-stop initiation and motor power disconnection from the separate mechanical stopping performance.
+4. STR-10 is decomposed into electrical, thermal, mechanical, and operational safety requirements, including human-shared speed limits (SYS-S-017) and battery risk-control measures (SYS-S-018). Detailed protective-device specifications and applicable safety criteria remain to be defined.
+5. STR-12 is decomposed into fleet capacity, robot communication, communication coverage, interruption handling, telemetry sampling, packet delivery, and communication interface requirements.
+6. STR-13 is decomposed into battery replacement performance, compatibility, safe motion prevention during replacement (SYS-S-011), and preservation of recorded operational information. SYS-D-018 addresses non-volatile operational logging, whereas SYS-D-023 separately addresses preservation of volatile storage data during battery replacement. These capabilities shall be verified separately.
+7. STR-14 supports the acquisition of electrical, motor, encoder, and IMU measurements, including robot/motor identity, timestamps, synchronization, and sampling/accuracy requirements. SYS-F-004 and derived orientation information provide additional capabilities for navigation and motion research.
+8. STR-21 is decomposed into software release identification, configuration management, fleet version identification (SYS-CM-006), and experimental configuration traceability.
+9. STR-29 distinguishes emergency-stop initiation, confirmation, remote interface, comms-loss failsafe, and motor power disconnection from separate mechanical stopping performance.
 10. STR-30 is decomposed into linear velocity, waypoint positioning accuracy, and associated motion-control capabilities.
-11. STR-32 is directly addressed by SYS-F-002 through the multiple-operator teleoperation configuration.
-12. Some system requirements are derived from operational concepts and engineering considerations rather than directly from individual stakeholder requirements. These relationships shall be maintained as derived traceability rather than represented as direct stakeholder commitments.
-13. SYS-ENV-001 to SYS-ENV-003 are derived from engineering considerations concerning the operating environment and positioning infrastructure required to support the intended robotic research activities. These requirements support stakeholder objectives addressed by STR-01 and STR-30 but are not direct decompositions of these stakeholder requirements.
+11. STR-32 is addressed by SYS-F-001, SYS-F-002, and SYS-UI-001 through single- and multiple-operator wireless teleoperation configurations.
+12. Engineering-derived system requirements are explicitly accounted for in Section 5.5.2.1 so that 100% of active system requirements (SYS-*) maintain bidirectional traceability.
 
 #### 5.5.3 System Functions to System Requirements
 
@@ -988,12 +1001,13 @@ The following matrix identifies the system requirements that shall consider the 
 
 | System Constraint | Related System Requirements | Traceability Interpretation |
 | ----- | ----- | ----- |
-| SC-01 Development Facility and Equipment Availability | No direct system requirement | Development resource consideration. |
-| SC-02 Mechanical Fabrication Capabilities | SYS-P-019, SYS-IF-008, SYS-IF-009, SYS-M-001, SYS-M-003, SYS-M-011 | Influences mechanical design and modularity. |
-| SC-03 Electronics Fabrication and Procurement | SYS-IF-002, SYS-IF-005, SYS-IF-014, SYS-IF-017 | Influences electrical interface and PCB design. |
-| SC-04 Electrical Assembly and Integration | SYS-IF-002, SYS-IF-005, SYS-IF-010, SYS-IF-014, SYS-IF-017 | Influences electrical integration. |
-| SC-05 Total System Development Budget | SYS-C-001 | Direct budget compliance for the complete operational system. |
-| SC-06 Operational Risk Assessment | SYS-S-001 to SYS-S-018, SYS-P-009 to SYS-P-014, SYS-P-030 | Safety-related engineering requirements and performance considerations. |
+| SC-01 Organizational Governance | No direct system requirement | Organizational oversight and reporting framework. |
+| SC-02 Development Facility and Equipment Availability | SYS-P-001, SYS-P-002 | Laboratory workspace, storage, and development resource consideration. |
+| SC-03 Mechanical Fabrication Capabilities | SYS-P-019, SYS-IF-008, SYS-IF-009, SYS-M-001, SYS-M-003, SYS-M-011 | Influences mechanical design and modularity. |
+| SC-04 Electronics Fabrication and Procurement | SYS-IF-002, SYS-IF-005, SYS-IF-014, SYS-IF-017 | Influences electrical interface and PCB design. |
+| SC-05 Electrical Assembly and Integration | SYS-IF-002, SYS-IF-005, SYS-IF-010, SYS-IF-014, SYS-IF-017 | Influences electrical integration. |
+| SC-06 Total System Development Budget | SYS-C-001 | Direct budget compliance for the complete operational system (≤ 100,000 THB). |
+| SC-07 Operational Safety and Risk Assessment | SYS-S-001 to SYS-S-018, SYS-P-009 to SYS-P-014, SYS-P-030 | Safety-related engineering requirements and performance considerations. |
 
 These relationships identify requirements that must consider the relevant constraints. They do not imply that every constraint can be fully satisfied by a single system requirement.
 
@@ -1049,16 +1063,16 @@ The allocation is preliminary and shall be refined during system architecture de
 
 | System Element | Related System Requirements |
 | ----- | ----- |
-| SE-01 Robotic Hardware Platform | SYS-F-001, SYS-F-003, SYS-F-004, SYS-F-006, SYS-F-017, SYS-F-022 to SYS-F-027, SYS-F-034, SYS-P-001 to SYS-P-014, SYS-P-019 to SYS-P-021, SYS-P-027, SYS-P-028, SYS-P-030, SYS-D-009, SYS-D-012, SYS-D-013, SYS-D-016, SYS-D-017, SYS-D-023, SYS-IF-002, SYS-IF-005 to SYS-IF-014, SYS-IF-017, SYS-IF-018, SYS-S-001, SYS-S-008 to SYS-S-013, SYS-S-016 to SYS-S-018, SYS-M-001, SYS-M-003, SYS-M-006 to SYS-M-012, SYS-ENV-001 to SYS-ENV-003 |
+| SE-01 Robotic Hardware Platform | SYS-F-001, SYS-F-003, SYS-F-004, SYS-F-006, SYS-F-017, SYS-F-022 to SYS-F-027, SYS-F-034, SYS-P-001 to SYS-P-014, SYS-P-019 to SYS-P-021, SYS-P-026, SYS-P-027, SYS-P-028, SYS-P-030, SYS-D-009, SYS-D-012, SYS-D-013, SYS-D-016, SYS-D-017, SYS-D-023, SYS-IF-002, SYS-IF-005 to SYS-IF-014, SYS-IF-017, SYS-IF-018, SYS-S-001, SYS-S-008 to SYS-S-013, SYS-S-016 to SYS-S-018, SYS-M-001, SYS-M-003, SYS-M-006 to SYS-M-012, SYS-ENV-001 to SYS-ENV-003 |
 | SE-02 Software Platform | SYS-F-001 to SYS-F-023, SYS-F-026 to SYS-F-033, SYS-P-006 to SYS-P-018, SYS-P-020 to SYS-P-025, SYS-P-029, SYS-D-001 to SYS-D-023, SYS-S-002 to SYS-S-008, SYS-S-014, SYS-S-015, SYS-M-002, SYS-M-005, SYS-CM-001 to SYS-CM-006 |
-| SE-03 Hardware and Software Integration | SYS-F-014 to SYS-F-016, SYS-F-024 to SYS-F-026, SYS-F-027, SYS-IF-002 to SYS-IF-004, SYS-IF-008 to SYS-IF-018, SYS-M-001 to SYS-M-005, SYS-M-007 to SYS-M-012, SYS-D-023, SYS-S-018 |
+| SE-03 Hardware and Software Integration | SYS-F-014 to SYS-F-016, SYS-F-024 to SYS-F-026, SYS-F-027, SYS-P-026, SYS-IF-002 to SYS-IF-004, SYS-IF-008 to SYS-IF-018, SYS-M-001 to SYS-M-005, SYS-M-007 to SYS-M-012, SYS-D-023, SYS-S-018, SYS-DOC-006, SYS-DOC-011 |
 | SE-04 Robot Communication and Coordination | SYS-F-007 to SYS-F-010, SYS-F-029, SYS-P-011 to SYS-P-014, SYS-P-017, SYS-P-022 to SYS-P-025, SYS-IF-001, SYS-S-005, SYS-S-006 |
 | SE-05 Mission Execution | SYS-F-003 to SYS-F-010, SYS-F-024, SYS-F-025, SYS-P-004 to SYS-P-014 |
 | SE-06 Fleet Management | SYS-F-009 to SYS-F-013, SYS-F-029, SYS-F-030, SYS-F-033, SYS-P-022 to SYS-P-025, SYS-D-009 to SYS-D-011, SYS-D-019, SYS-D-020, SYS-M-006, SYS-P-028 |
 | SE-07 Research Data Management | SYS-F-017, SYS-F-018, SYS-F-022, SYS-F-023, SYS-F-026, SYS-D-001 to SYS-D-023, SYS-P-016, SYS-P-020, SYS-P-021, SYS-CM-005 |
 | SE-08 Operational Interaction | SYS-F-001, SYS-F-002, SYS-F-019, SYS-F-028, SYS-F-029, SYS-F-030, SYS-F-034, SYS-UI-001 to SYS-UI-015, SYS-DOC-001 |
 | SE-09 Maintenance and Fault Management | SYS-F-020, SYS-F-021, SYS-F-027, SYS-F-034, SYS-S-007 to SYS-S-018, SYS-M-001 to SYS-M-012, SYS-P-027 to SYS-P-030, SYS-DOC-010 |
-| SE-10 Configuration and Evolution | SYS-F-014 to SYS-F-016, SYS-F-031, SYS-F-032, SYS-P-015, SYS-P-019, SYS-M-001 to SYS-M-005, SYS-M-011, SYS-M-012, SYS-TR-001 to SYS-TR-005, SYS-CM-001 to SYS-CM-006 |
+| SE-10 Configuration and Evolution | SYS-F-014 to SYS-F-016, SYS-F-031, SYS-F-032, SYS-P-015, SYS-P-019, SYS-P-026, SYS-M-001 to SYS-M-005, SYS-M-011, SYS-M-012, SYS-TR-001 to SYS-TR-005, SYS-CM-001 to SYS-CM-006, SYS-DOC-002 to SYS-DOC-009, SYS-DOC-011 |
 
 **Allocation notes:**
 
@@ -1181,7 +1195,7 @@ This section identifies the critical performance parameters that enable assessme
 
 Critical Performance Parameters (CPPs) represent measurable system characteristics used to evaluate whether the system achieves its intended operational capabilities and stakeholder performance expectations.
 
-The parameters in this section are aligned with the seven Critical Performance Measures (CPM-01 to CPM-07) established in the Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.2.
+The parameters in this section are aligned with the seven Critical Performance Measures (CPM-01 to CPM-07) established in the Stakeholder Needs and Requirements Definition Process Worksheet, Revision 2.3.
 
 ### 6.2 Critical Performance Parameters
 
@@ -1250,5 +1264,5 @@ CPP values shall be measured under defined operating conditions. The verificatio
 
 ---
 
-**End of System Requirements Specification — Revision 2.2 (Working Draft)**
+**End of System Requirements Specification — Revision 2.3 (Working Draft)**
 

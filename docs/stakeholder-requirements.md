@@ -3,7 +3,7 @@
 **System:** Mobile Robot Platform for Multi-Agent Robotic System Research  
 **Organization:** BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC  
 **Document Status:** Working Draft  
-**Revision:** 2.2
+**Revision:** 2.3
 
 ---
 
@@ -36,11 +36,11 @@ The expected outcomes of this process are:
 7. **Stakeholder agreement established:** Stakeholders have reviewed and formally validated the baseline requirements, system constraints, and performance measures.
 8. **Traceability established:** Traceability between stakeholder needs, stakeholder requirements, operational concepts, scenarios, system constraints, and critical performance measures is documented to support requirements verification and change-impact analysis.
 
-**Current worksheet status:** Stakeholder identification, operational context, preliminary stakeholder needs, prioritization, consolidated stakeholder needs (DSN-01 to DSN-24), representative scenarios, stakeholder requirements (STR-01 to STR-32), system constraints (SC-01 to SC-05), and critical performance measures (CPM-01 to CPM-07) have been documented. Stakeholder review, validation, and formal baseline agreement remain pending.
+**Current worksheet status:** Stakeholder identification, operational context, preliminary stakeholder needs, prioritization, consolidated stakeholder needs (DSN-01 to DSN-24), representative scenarios, stakeholder requirements (STR-01 to STR-32), system constraints (SC-01 to SC-07), and critical performance measures (CPM-01 to CPM-07) have been documented. Stakeholder review, validation, and formal baseline agreement remain pending.
 
 ### 1.3 Preliminary Information
 
-Refer to *Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.2* for the preliminary Business Analysis information used as the basis for this worksheet.
+Refer to *Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.3* for the preliminary Business Analysis information used as the basis for this worksheet.
 
 #### 1.3.1 Preliminary Life-Cycle Concepts
 
@@ -415,7 +415,7 @@ The following are capabilities to consider identifying from the scenarios. Cost-
 | STR-03 | The robotic platform shall provide access to its complete bill of materials (BoM) including component specifications and supplier details. | DSN-03 | P1 |
 | STR-04 | The robotic platform shall support the reuse of existing hardware and software components across different research projects. | DSN-04 | P1 |
 | STR-05 | The robotic platform shall support modular hardware swap-outs without requiring structural modifications to the chassis. | DSN-05 | P1 |
-| STR-06 | Removed — ~~The robotic platform shall utilize off-the-shelf commercial components for non-custom parts to maintain per-unit replication costs within allocated project budget limits.~~ | DSN-06 | P1 |
+| STR-06 | The total development and procurement cost of the initial operational system, including at least 10 robotic platforms and all required shared infrastructure and supporting equipment, shall not exceed 100,000 THB. | DSN-06 | P1 |
 | STR-07 | The robotic platform shall provide standardized physical and electrical expansion interfaces for attaching additional sensor and actuator modules. Integration of a compatible sensor payload using these interfaces shall be achievable within 4 hours. | DSN-07 | P1 |
 | STR-08 | The robotic platform shall provide a graphical user interface (GUI) to configure operational parameters of individual robots and fleet deployments. | DSN-08 | P1 |
 | STR-09 | The robotic platform shall incorporate modular component mountings that allow hardware replacement using standard hand tools within 15 minutes. | DSN-08 | P1 |
@@ -448,10 +448,12 @@ The following are capabilities to consider identifying from the scenarios. Cost-
 | ID | Constraint | Description | Source |
 | ----- | ----- | ----- | ----- |
 | SC-01 | Organizational Governance | System design, development, and operational maintenance shall adhere to the administrative oversight and reporting frameworks of BRAIN Robotics Laboratory, IST, VISTEC. | Organizational context |
-| SC-02 | Development Facility Limits | System hardware and software design choices shall be constrained by the existing laboratory bench power supplies, workbench dimensions, and computing infrastructure. | Laboratory resources |
-| SC-03 | Mechanical Fabrication Boundaries | Custom structural elements shall be manufacturable using the laboratory's in-house FDM/SLA 3D printers and CNC/laser cutters without requiring specialized external tooling. | Fabrication environment |
-| SC-04 | Electronics Fabrication Turnaround | Custom printed circuit board (PCB) designs shall utilize standard 2-layer or 4-layer specifications compatible with rapid commercial fabrication lead times. | Manufacturing environment |
-| SC-05 | Operational Safety Protocols | Platform testing and multi-robot operations shall strictly comply with indoor laboratory safety guidelines regarding battery handling, RF spectrum usage, and personnel separation. | Laboratory safety |
+| SC-02 | Development Facility and Equipment Availability | System development, prototyping, and maintenance shall account for the available laboratory facilities and equipment, including bench power supplies, workbenches, computing infrastructure, FDM/SLA 3D printers, laser cutters, soldering stations, crimping tools, and associated assembly equipment. | Laboratory resources |
+| SC-03 | Mechanical Fabrication Capabilities | Custom mechanical and structural components shall be designed for manufacturability using the laboratory's available in-house FDM/SLA 3D printers and CNC/laser cutters, including heat-set inserts and conventional fastening methods where appropriate, without requiring specialized external tooling. | Mechanical fabrication resources |
+| SC-04 | Electronics Fabrication and Procurement | Custom printed circuit boards (PCBs) shall utilize standard 2-layer or 4-layer specifications compatible with rapid commercial PCB manufacturing services (e.g., JLCPCB), considering the manufacturing capabilities and lead times of the selected provider. | Electronics fabrication resources |
+| SC-05 | Electrical Assembly and Integration | Electrical designs shall account for the available laboratory assembly capabilities, including soldering, wire termination, crimping, and electrical interconnection. | Electronics assembly resources |
+| SC-06 | Total System Development Budget | The total development and procurement cost of the initial operational system, comprising at least 10 robotic platforms and all infrastructure and supporting equipment required for operation (such as charging stations, localization modules, and communication equipment), shall not exceed 100,000 THB. | Project budget |
+| SC-07 | Operational Safety and Risk Assessment | Platform testing, integration, and multi-robot operations shall strictly comply with indoor laboratory safety guidelines (battery handling, RF spectrum usage, and personnel separation) and address electrical, thermal, mechanical, and lithium battery-related hazards identified through project risk assessments. | Laboratory safety & project risk assessment |
 
 ### 2.5 Critical Performance Measures
 
@@ -471,5 +473,5 @@ The target values establish the performance levels expected of the robotic platf
 
 ---
 
-**End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.2**
+**End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.3**
 

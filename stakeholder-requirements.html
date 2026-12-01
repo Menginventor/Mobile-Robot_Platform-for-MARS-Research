@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stakeholder Needs and Requirements Definition Process Worksheet — Rev 2.2 | MARS Research</title>
+  <title>Stakeholder Needs and Requirements Definition Process Worksheet — Rev 2.3 | MARS Research</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -70,7 +70,7 @@
         <header class="doc-cover">
           <div class="doc-cover-eyebrow">
             <span class="doc-code">DOC-02 / StRS</span>
-            <span class="rev-pill">Revision 2.2 · Working Draft</span>
+            <span class="rev-pill">Revision 2.3 · Working Draft</span>
           </div>
           <h1>Stakeholder Needs and Requirements Definition Process Worksheet</h1>
           <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
@@ -81,7 +81,7 @@
             </div>
             <div class="meta-item">
               <span class="meta-label">Document Revision</span>
-              <span class="meta-value">Revision 2.2 (Working Draft)</span>
+              <span class="meta-value">Revision 2.3 (Working Draft)</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Updated</span>
@@ -135,9 +135,9 @@
 <li><strong>Stakeholder agreement established:</strong> Stakeholders have reviewed and formally validated the baseline requirements, system constraints, and performance measures.</li>
 <li><strong>Traceability established:</strong> Traceability between stakeholder needs, stakeholder requirements, operational concepts, scenarios, system constraints, and critical performance measures is documented to support requirements verification and change-impact analysis.</li>
 </ol>
-<p><strong>Current worksheet status:</strong> Stakeholder identification, operational context, preliminary stakeholder needs, prioritization, consolidated stakeholder needs (DSN-01 to DSN-24), representative scenarios, stakeholder requirements (STR-01 to STR-32), system constraints (SC-01 to SC-05), and critical performance measures (CPM-01 to CPM-07) have been documented. Stakeholder review, validation, and formal baseline agreement remain pending.</p>
+<p><strong>Current worksheet status:</strong> Stakeholder identification, operational context, preliminary stakeholder needs, prioritization, consolidated stakeholder needs (DSN-01 to DSN-24), representative scenarios, stakeholder requirements (STR-01 to STR-32), system constraints (SC-01 to SC-07), and critical performance measures (CPM-01 to CPM-07) have been documented. Stakeholder review, validation, and formal baseline agreement remain pending.</p>
 <h3 id="13-preliminary-information">1.3 Preliminary Information</h3>
-<p>Refer to <em>Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.2</em> for the preliminary Business Analysis information used as the basis for this worksheet.</p>
+<p>Refer to <em>Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.3</em> for the preliminary Business Analysis information used as the basis for this worksheet.</p>
 <h4 id="131-preliminary-life-cycle-concepts">1.3.1 Preliminary Life-Cycle Concepts</h4>
 <div class="table-wrap"><table>
 <thead>
@@ -1587,7 +1587,7 @@
 </tr>
 <tr>
 <td><span class="id-badge">STR-06</span></td>
-<td>Removed — <del>The robotic platform shall utilize off-the-shelf commercial components for non-custom parts to maintain per-unit replication costs within allocated project budget limits.</del></td>
+<td>The total development and procurement cost of the initial operational system, including at least 10 robotic platforms and all required shared infrastructure and supporting equipment, shall not exceed 100,000 THB.</td>
 <td>DSN-06</td>
 <td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
 </tr>
@@ -1768,27 +1768,39 @@
 </tr>
 <tr>
 <td><span class="id-badge">SC-02</span></td>
-<td>Development Facility Limits</td>
-<td>System hardware and software design choices shall be constrained by the existing laboratory bench power supplies, workbench dimensions, and computing infrastructure.</td>
+<td>Development Facility and Equipment Availability</td>
+<td>System development, prototyping, and maintenance shall account for the available laboratory facilities and equipment, including bench power supplies, workbenches, computing infrastructure, FDM/SLA 3D printers, laser cutters, soldering stations, crimping tools, and associated assembly equipment.</td>
 <td>Laboratory resources</td>
 </tr>
 <tr>
 <td><span class="id-badge">SC-03</span></td>
-<td>Mechanical Fabrication Boundaries</td>
-<td>Custom structural elements shall be manufacturable using the laboratory's in-house FDM/SLA 3D printers and CNC/laser cutters without requiring specialized external tooling.</td>
-<td>Fabrication environment</td>
+<td>Mechanical Fabrication Capabilities</td>
+<td>Custom mechanical and structural components shall be designed for manufacturability using the laboratory's available in-house FDM/SLA 3D printers and CNC/laser cutters, including heat-set inserts and conventional fastening methods where appropriate, without requiring specialized external tooling.</td>
+<td>Mechanical fabrication resources</td>
 </tr>
 <tr>
 <td><span class="id-badge">SC-04</span></td>
-<td>Electronics Fabrication Turnaround</td>
-<td>Custom printed circuit board (PCB) designs shall utilize standard 2-layer or 4-layer specifications compatible with rapid commercial fabrication lead times.</td>
-<td>Manufacturing environment</td>
+<td>Electronics Fabrication and Procurement</td>
+<td>Custom printed circuit boards (PCBs) shall utilize standard 2-layer or 4-layer specifications compatible with rapid commercial PCB manufacturing services (e.g., JLCPCB), considering the manufacturing capabilities and lead times of the selected provider.</td>
+<td>Electronics fabrication resources</td>
 </tr>
 <tr>
 <td><span class="id-badge">SC-05</span></td>
-<td>Operational Safety Protocols</td>
-<td>Platform testing and multi-robot operations shall strictly comply with indoor laboratory safety guidelines regarding battery handling, RF spectrum usage, and personnel separation.</td>
-<td>Laboratory safety</td>
+<td>Electrical Assembly and Integration</td>
+<td>Electrical designs shall account for the available laboratory assembly capabilities, including soldering, wire termination, crimping, and electrical interconnection.</td>
+<td>Electronics assembly resources</td>
+</tr>
+<tr>
+<td><span class="id-badge">SC-06</span></td>
+<td>Total System Development Budget</td>
+<td>The total development and procurement cost of the initial operational system, comprising at least 10 robotic platforms and all infrastructure and supporting equipment required for operation (such as charging stations, localization modules, and communication equipment), shall not exceed 100,000 THB.</td>
+<td>Project budget</td>
+</tr>
+<tr>
+<td><span class="id-badge">SC-07</span></td>
+<td>Operational Safety and Risk Assessment</td>
+<td>Platform testing, integration, and multi-robot operations shall strictly comply with indoor laboratory safety guidelines (battery handling, RF spectrum usage, and personnel separation) and address electrical, thermal, mechanical, and lithium battery-related hazards identified through project risk assessments.</td>
+<td>Laboratory safety &amp; project risk assessment</td>
 </tr>
 </tbody>
 </table></div>
@@ -1858,7 +1870,7 @@
 </tbody>
 </table></div>
 <hr>
-<p><strong>End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.2</strong></p>
+<p><strong>End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.3</strong></p>
         </div>
       </article>
     </main>

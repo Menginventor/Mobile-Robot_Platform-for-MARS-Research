@@ -15,7 +15,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs"
 
-REVISION = "2.2"
+REVISION = "2.3"
 DOC_STATUS = "Working Draft"
 SYSTEM_NAME = "Mobile Robot Platform for Multi-Agent Robotic System Research"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
@@ -62,15 +62,15 @@ DOCUMENTS = [
         "summary": (
             "Transforms stakeholder requirements into technical system elements (SE-01–SE-10), "
             "system functions (SF-01–SF-28), constraints & quality characteristics (SC, QC, CR), "
-            "177 categorized system requirements (SYS-*), full traceability matrices, verification "
+            "176 categorized system requirements (SYS-*), full traceability matrices, verification "
             "cases (VC-*), and Critical Performance Parameters (CPP-01–CPP-10)."
         ),
-        "highlights": ["SE-01–10", "SF-01–28", "177 SYS Req.", "CPP-01–10"],
+        "highlights": ["SE-01–10", "SF-01–28", "176 SYS Req.", "CPP-01–10"],
     },
 ]
 
 ID_TOKEN_RE = re.compile(
-    r"^(?:BO\d+|BP\d+|FC\d+|OC\d+|LC\d+|SC\d+|ASC\d+|ST\d+|UI-\d+|"
+    r"^(?:BO\d+|BP\d+|FC\d+|OC\d+|LC\d+|SC\d+|SLC-\d+|ASC\d+|ST\d+|UI-\d+|"
     r"SN-ST\d+-\d+|DSN-\d+|SCN-\d+|STR-\d+|SC-\d+|CPM-\d+|SE-\d+|"
     r"EE-\d+|IF-\d+|SF-\d+|QC-\d+|CR-\d+|SRC-\d+|SYS-[A-Z]+-\d+|"
     r"CPP-\d+|VC-[A-Z]+-\d+)$"
