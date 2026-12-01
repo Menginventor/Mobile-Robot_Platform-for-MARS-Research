@@ -473,5 +473,38 @@ The target values establish the performance levels expected of the robotic platf
 
 ---
 
+## Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment
+
+### A.1 Tailoring Context (Clause 4.3 & Annex A)
+
+In accordance with **ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)** and **Annex A (Tailoring process, A.2.3)**, the Stakeholder Needs and Requirements Definition Process (Clause 6.4.2) is tailored for a **university research laboratory robotic prototype** (BRAIN Robotics Laboratory, IST, VISTEC):
+
+* **Project scale & resources (A.2.3 a) 3, 7):** Small academic team operating under a 100,000 THB initial system budget (`SC-06`, `STR-06`) in an indoor research laboratory environment.
+* **Critical properties (A.2.3 b):** Human-shared indoor safety and lithium battery handling (`SC-07`, `STR-10`, `STR-29`), multi-agent fleet capacity (`STR-20`), and modular extensibility (`STR-05`, `STR-07`, `STR-22`).
+* **Tailoring decisions (A.2.3 d–e):** Formal requirements-management ALM software is replaced by version-controlled Markdown + GitHub Pages (`6.4.2.3 a) 3–4`); system-wide Critical Quality Characteristics (`QC-01`–`QC-11`) are consolidated in the SyRS (Section 4.2) to avoid cross-document duplication while retaining `CPM-01`–`CPM-07` in this worksheet.
+
+### A.2 Process Outcomes Conformance Check (Clause 6.4.2.2)
+
+| Outcome ID | ISO/IEC/IEEE 15288:2023 Clause 6.4.2.2 Outcome | Status | Evidence & Tailoring Notes |
+| :---: | ----- | :---: | ----- |
+| 6.4.2.2 a) | Stakeholders of the system are identified. | **Conformant** | Sections 2.1–2.2 identify `ST1`–`ST5`, life-cycle involvement, influence, and concerns. |
+| 6.4.2.2 b) | Required characteristics, context of use of capabilities, operational concepts, and other life cycle concepts are defined. | **Conformant** | Sections 1.3.1, 2.3.1, and 2.3.6 define `OC1`–`OC12`, `LC1`–`LC9`, operating environments, `UI-01`–`UI-09`, and scenarios `SCN-01`–`SCN-13`. |
+| 6.4.2.2 c) | Constraints on a system are identified. | **Conformant** | Section 2.4 defines unified `SC-01`–`SC-07`, synchronized identically with SyRS Section 4.1. |
+| 6.4.2.2 d) | Stakeholder needs are defined. | **Conformant** | Sections 2.3.2–2.3.5 elicit raw `SN-*`, prioritize them, and consolidate `DSN-01`–`DSN-24` with rationale. |
+| 6.4.2.2 e) | Prioritised stakeholder needs are transformed into stakeholder requirements. | **Conformant** | Section 2.3.7 defines `STR-01`–`STR-32` (`P1`/`P2`), including restored budget requirement `STR-06` (Rev 2.3). |
+| 6.4.2.2 f) | Critical performance measures and quality characteristics are defined. | **Tailored Conformant** | `CPM-01`–`CPM-07` are defined in Section 2.5; detailed `QC-01`–`QC-11` are maintained in SyRS Section 4.2 to avoid duplication. *(Review note: verify `CPM-05` 0% wireless packet-loss target during stakeholder review.)* |
+| 6.4.2.2 g) | Stakeholder agreement that their needs and expectations are reflected adequately in the requirements is achieved. | **Pending** | Document is currently a **Working Draft**; formal stakeholder review and baseline sign-off (`ST1`–`ST4`) remain pending. |
+| 6.4.2.2 h) | Enabling systems or services needed for stakeholder needs and requirements are available. | **Tailored Conformant** | Lightweight Git/Markdown repository and GitHub Pages web/PDF suite serve as enabling tools. |
+| 6.4.2.2 i) | Traceability of stakeholder requirements to stakeholders and their needs is established. | **Conformant** | Complete traceability maintained from `BA` → `SN-*` → `DSN-01`–`DSN-24` → `STR-01`–`STR-32` → `CPM-01`–`CPM-07`. |
+
+### A.3 Conformance Summary & Remaining Actions
+
+* **Overall Status:** **Tailored Conformant on Technical Outcomes (a–f, h–i); Pending Outcome (g) Stakeholder Agreement.**
+* **Remaining actions to baseline:**
+  1. Conduct stakeholder review with `ST1`–`ST4` to confirm prioritization/down-selection (Section 2.3.3) and approve `STR-01`–`STR-32`.
+  2. Confirm whether `CPM-05` (`0% packet loss`) should be relaxed to a realistic RF target (e.g., ≥ 99% live telemetry delivery with 100% onboard non-volatile log retention).
+
+---
+
 **End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.3**
 

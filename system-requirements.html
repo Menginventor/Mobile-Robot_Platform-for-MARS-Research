@@ -112,6 +112,10 @@
           <li><a class="toc-level-4" href="#626-system-integration">6.2.6 System Integration</a></li>
           <li><a class="toc-level-4" href="#627-maintainability">6.2.7 Maintainability</a></li>
           <li><a class="toc-level-3" href="#63-relationship-between-cpps-and-cpms">6.3 Relationship Between CPPs and CPMs</a></li>
+          <li><a class="toc-level-2" href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
+          <li><a class="toc-level-3" href="#a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</a></li>
+          <li><a class="toc-level-3" href="#a2-process-outcomes-conformance-check-clause-6432">A.2 Process Outcomes Conformance Check (Clause 6.4.3.2)</a></li>
+          <li><a class="toc-level-3" href="#a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</a></li>
       </ul>
     </aside>
 
@@ -176,6 +180,10 @@
           <li class="toc-p-3"><a href="#61-objective">6.1 Objective</a></li>
           <li class="toc-p-3"><a href="#62-critical-performance-parameters">6.2 Critical Performance Parameters</a></li>
           <li class="toc-p-3"><a href="#63-relationship-between-cpps-and-cpms">6.3 Relationship Between CPPs and CPMs</a></li>
+          <li class="toc-p-2"><a href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
+          <li class="toc-p-3"><a href="#a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</a></li>
+          <li class="toc-p-3"><a href="#a2-process-outcomes-conformance-check-clause-6432">A.2 Process Outcomes Conformance Check (Clause 6.4.3.2)</a></li>
+          <li class="toc-p-3"><a href="#a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</a></li>
           </ul>
         </nav>
 
@@ -3447,6 +3455,75 @@
 </table></div>
 <p>The stakeholder-level CPMs establish the performance objectives. The corresponding CPPs provide the system-level measurements used for verification and technical performance assessment.</p>
 <p>CPP values shall be measured under defined operating conditions. The verification plan shall establish the test setup, measurement methods, operating profiles, and acceptance criteria for each parameter.</p>
+<hr>
+<h2 id="appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</h2>
+<h3 id="a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</h3>
+<p>In accordance with <strong>ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)</strong> and <strong>Annex A (Tailoring process, A.2.3)</strong>, the System Requirements Definition Process (Clause 6.4.3) and supporting management processes are tailored for a <strong>university research laboratory robotic prototype</strong> (BRAIN Robotics Laboratory, IST, VISTEC):</p>
+<ul>
+<li><strong>Circumstances influencing tailoring (A.2.3 a):</strong> Academic prototype scale (≥ 10 robots), strict 100,000 THB total budget (<code>SC-06</code>, <code>SYS-C-001</code>), small student/researcher engineering team, and iterative laboratory experimentation.</li>
+<li><strong>Critical properties preserved without reduction (A.2.3 b):</strong> Operational safety and lithium-battery risk controls (<code>SC-07</code>, <code>SYS-S-001</code>–<code>SYS-S-018</code>), standardized modular interfaces (<code>SYS-IF-*</code>), budget compliance (<code>SYS-C-001</code>), and <code>CPP-01</code>–<code>CPP-10</code>.</li>
+<li><strong>Tailored simplifications (A.2.3 d–e):</strong></li>
+<li><em>Configuration Management (Clause 6.3.5):</em> Managed via Git version control, GitHub tags/releases, and pull-request review rather than a formal Configuration Control Board (CCB) or formal FCA/PCA audits.</li>
+<li><em>Verification Planning (Clause 6.4.9):</em> While <code>VC-*</code> IDs preserve 1-to-1 traceability (Section 5.5.7), execution may group requirements into integrated laboratory verification scenarios (e.g., Multi-Agent Mission Test, Bench Electrical/Safety Test) rather than 176 standalone test documents.</li>
+<li><em>Requirement Attributes (Section 5.4.2):</em> For prototype iterations, active tracking prioritizes ID, Statement, Traceability, Priority, Allocation, Verification Method, and Status; remaining attributes are populated as verification matures.</li>
+</ul>
+<h3 id="a2-process-outcomes-conformance-check-clause-6432">A.2 Process Outcomes Conformance Check (Clause 6.4.3.2)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Outcome ID</th>
+<th>ISO/IEC/IEEE 15288:2023 Clause 6.4.3.2 Outcome</th>
+<th style="text-align: center;">Status</th>
+<th>Evidence &amp; Tailoring Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">6.4.3.2 a)</td>
+<td>The system description, including system external interfaces, functions, and boundaries, for a system solution is defined.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 2–3 define <code>SE-01</code>–<code>SE-10</code>, <code>EE-01</code>–<code>EE-11</code>, <code>IF-01</code>–<code>IF-08</code>, boundary statement, 3 operational modes, and <code>SF-01</code>–<code>SF-28</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.3.2 b)</td>
+<td>System requirements (functional, performance, process, quality, and interface) and design constraints are defined.</td>
+<td style="text-align: center;"><strong>Conformant (Working Draft)</strong></td>
+<td>Sections 4–5 define unified <code>SC-01</code>–<code>SC-07</code>, <code>QC-01</code>–<code>QC-11</code>, <code>CR-01</code>–<code>CR-10</code>, and 176 <code>SYS-*</code> requirements across 12 categories. Working-draft TBD tolerances in Section 5.3.2 are explicitly flagged for closure prior to baseline.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.3.2 c)</td>
+<td>Critical performance measures are defined.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 5.5.8 &amp; 6 map <code>CPM-01</code>–<code>CPM-07</code> to measurable <code>CPP-01</code>–<code>CPP-10</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.3.2 d)</td>
+<td>The system requirements are analysed.</td>
+<td style="text-align: center;"><strong>Partially Conformant</strong></td>
+<td>Consistency, completeness, and 100% traceability/allocation were verified in Rev 2.3. Quantitative feasibility &amp; affordability analysis (Clause 6.4.3.3 c) 1) Note 15–16 — validating holonomic drive, 15° incline, hot-swap UPS (<code>SYS-D-023</code>), and 10 robots within 100,000 THB, plus <code>SYS-P-025</code> 100% wireless PDR realism) remains open prior to baseline.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.3.2 e)</td>
+<td>Enabling systems or services needed for system requirements definition are available.</td>
+<td style="text-align: center;"><strong>Tailored Conformant</strong></td>
+<td>Git/Markdown repository, static site generator (<code>scripts/build_site.py</code>), and GitHub Pages web/PDF suite serve as enabling tools.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.3.2 f)</td>
+<td>Traceability of system requirements to stakeholder requirements is developed.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Rev 2.3 achieves 100% bidirectional traceability across all 176 <code>SYS-*</code> requirements via Section 5.5.2 (<code>STR → SYS</code>), Section 5.5.2.1 (Derived Requirements), and Section 5.5.6 (100% <code>SE</code> allocation, with system-wide <code>SYS-C-001</code> documented in Note 12).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</h3>
+<ul>
+<li><strong>Overall Status:</strong> <strong>Tailored Conformant on Definition &amp; Traceability Outcomes (a, b, c, e, f); Outcome (d) Partially Conformant Pending Feasibility Analysis &amp; Baseline Sign-off.</strong></li>
+<li><strong>Remaining actions to baseline:</strong>
+  1. Perform a lightweight <strong>System Analysis (Clause 6.4.6)</strong> BOM/power/mobility check to confirm affordability of all P1 requirements within the 100,000 THB cap (<code>SYS-C-001</code>).
+  2. Resolve working-draft TBDs in Section 5.3.2 (<code>SYS-P-001</code>, <code>SYS-P-002</code>, <code>SYS-P-007</code>, <code>SYS-P-009</code>, <code>SYS-P-020</code>, <code>SYS-P-021</code>) and review <code>SYS-P-025</code> (100% wireless packet delivery rate).
+  3. Obtain stakeholder agreement (Clause 6.4.3.3 d) 1) and tag the approved baseline in Git.</li>
+</ul>
 <hr>
 <p><strong>End of System Requirements Specification — Revision 2.3 (Working Draft)</strong></p>
         </div>

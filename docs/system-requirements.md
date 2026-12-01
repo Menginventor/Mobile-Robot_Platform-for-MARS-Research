@@ -1264,5 +1264,39 @@ CPP values shall be measured under defined operating conditions. The verificatio
 
 ---
 
+## Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment
+
+### A.1 Tailoring Context & Lab Prototype Profile (Clause 4.3 & Annex A)
+
+In accordance with **ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)** and **Annex A (Tailoring process, A.2.3)**, the System Requirements Definition Process (Clause 6.4.3) and supporting management processes are tailored for a **university research laboratory robotic prototype** (BRAIN Robotics Laboratory, IST, VISTEC):
+
+* **Circumstances influencing tailoring (A.2.3 a):** Academic prototype scale (≥ 10 robots), strict 100,000 THB total budget (`SC-06`, `SYS-C-001`), small student/researcher engineering team, and iterative laboratory experimentation.
+* **Critical properties preserved without reduction (A.2.3 b):** Operational safety and lithium-battery risk controls (`SC-07`, `SYS-S-001`–`SYS-S-018`), standardized modular interfaces (`SYS-IF-*`), budget compliance (`SYS-C-001`), and `CPP-01`–`CPP-10`.
+* **Tailored simplifications (A.2.3 d–e):**
+  * *Configuration Management (Clause 6.3.5):* Managed via Git version control, GitHub tags/releases, and pull-request review rather than a formal Configuration Control Board (CCB) or formal FCA/PCA audits.
+  * *Verification Planning (Clause 6.4.9):* While `VC-*` IDs preserve 1-to-1 traceability (Section 5.5.7), execution may group requirements into integrated laboratory verification scenarios (e.g., Multi-Agent Mission Test, Bench Electrical/Safety Test) rather than 176 standalone test documents.
+  * *Requirement Attributes (Section 5.4.2):* For prototype iterations, active tracking prioritizes ID, Statement, Traceability, Priority, Allocation, Verification Method, and Status; remaining attributes are populated as verification matures.
+
+### A.2 Process Outcomes Conformance Check (Clause 6.4.3.2)
+
+| Outcome ID | ISO/IEC/IEEE 15288:2023 Clause 6.4.3.2 Outcome | Status | Evidence & Tailoring Notes |
+| :---: | ----- | :---: | ----- |
+| 6.4.3.2 a) | The system description, including system external interfaces, functions, and boundaries, for a system solution is defined. | **Conformant** | Sections 2–3 define `SE-01`–`SE-10`, `EE-01`–`EE-11`, `IF-01`–`IF-08`, boundary statement, 3 operational modes, and `SF-01`–`SF-28`. |
+| 6.4.3.2 b) | System requirements (functional, performance, process, quality, and interface) and design constraints are defined. | **Conformant (Working Draft)** | Sections 4–5 define unified `SC-01`–`SC-07`, `QC-01`–`QC-11`, `CR-01`–`CR-10`, and 176 `SYS-*` requirements across 12 categories. Working-draft TBD tolerances in Section 5.3.2 are explicitly flagged for closure prior to baseline. |
+| 6.4.3.2 c) | Critical performance measures are defined. | **Conformant** | Sections 5.5.8 & 6 map `CPM-01`–`CPM-07` to measurable `CPP-01`–`CPP-10`. |
+| 6.4.3.2 d) | The system requirements are analysed. | **Partially Conformant** | Consistency, completeness, and 100% traceability/allocation were verified in Rev 2.3. Quantitative feasibility & affordability analysis (Clause 6.4.3.3 c) 1) Note 15–16 — validating holonomic drive, 15° incline, hot-swap UPS (`SYS-D-023`), and 10 robots within 100,000 THB, plus `SYS-P-025` 100% wireless PDR realism) remains open prior to baseline. |
+| 6.4.3.2 e) | Enabling systems or services needed for system requirements definition are available. | **Tailored Conformant** | Git/Markdown repository, static site generator (`scripts/build_site.py`), and GitHub Pages web/PDF suite serve as enabling tools. |
+| 6.4.3.2 f) | Traceability of system requirements to stakeholder requirements is developed. | **Conformant** | Rev 2.3 achieves 100% bidirectional traceability across all 176 `SYS-*` requirements via Section 5.5.2 (`STR → SYS`), Section 5.5.2.1 (Derived Requirements), and Section 5.5.6 (100% `SE` allocation, with system-wide `SYS-C-001` documented in Note 12). |
+
+### A.3 Conformance Summary & Remaining Actions
+
+* **Overall Status:** **Tailored Conformant on Definition & Traceability Outcomes (a, b, c, e, f); Outcome (d) Partially Conformant Pending Feasibility Analysis & Baseline Sign-off.**
+* **Remaining actions to baseline:**
+  1. Perform a lightweight **System Analysis (Clause 6.4.6)** BOM/power/mobility check to confirm affordability of all P1 requirements within the 100,000 THB cap (`SYS-C-001`).
+  2. Resolve working-draft TBDs in Section 5.3.2 (`SYS-P-001`, `SYS-P-002`, `SYS-P-007`, `SYS-P-009`, `SYS-P-020`, `SYS-P-021`) and review `SYS-P-025` (100% wireless packet delivery rate).
+  3. Obtain stakeholder agreement (Clause 6.4.3.3 d) 1) and tag the approved baseline in Git.
+
+---
+
 **End of System Requirements Specification — Revision 2.3 (Working Draft)**
 

@@ -522,5 +522,34 @@ The specific deployment procedures, infrastructure configuration, and operationa
 
 ---
 
+## Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment
+
+### A.1 Tailoring Context (Clause 4.3 & Annex A)
+
+In accordance with **ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)** and **Annex A (Tailoring process, A.2.3)**, the Business or Mission Analysis Process (Clause 6.4.1) is tailored for a **university research laboratory robotic prototype** (BRAIN Robotics Laboratory, IST, VISTEC) based on the following circumstances:
+
+* **Project scale & budget (A.2.3 a) 3, 7):** Academic R&D prototype with a 100,000 THB initial system budget and a small cross-functional lab team (Advisor, Project Owner, Engineers, Operators).
+* **Critical properties (A.2.3 b):** Modularity/reusability across student cohorts (`FC1`–`FC2`), multi-agent research capability (`BO2`), and indoor laboratory safety.
+* **Tailoring decisions (A.2.3 d–e):** Alternative solution classes (`ASC1`–`ASC4`) are evaluated qualitatively rather than via formal enterprise cost-benefit modeling; formal organizational portfolio-management gates and enabling-system acquisition procedures are simplified to lightweight lab governance and Git/Markdown documentation tooling.
+
+### A.2 Process Outcomes Conformance Check (Clause 6.4.1.2)
+
+| Outcome ID | ISO/IEC/IEEE 15288:2023 Clause 6.4.1.2 Outcome | Status | Evidence & Tailoring Notes |
+| :---: | ----- | :---: | ----- |
+| 6.4.1.2 a) | The problem or opportunity space is defined. | **Conformant** | Sections 3.1–3.2 define `BO1`–`BO2`, `BP1`–`BP3`, capability gaps, `FC1`–`FC10`, and the Opportunity Statement (Section 3.2.4). |
+| 6.4.1.2 b) | The solution space is characterized. | **Conformant** | Sections 3.3.4–3.3.6 characterize `SLC-1`–`SLC-3`, qualitative attributes, and problem mappings. |
+| 6.4.1.2 c) | Preliminary operational concepts and other concepts in the life cycle stages are defined. | **Conformant** | Sections 3.3.1–3.3.3 & Section 4 define `OC1`–`OC12`, operational scenario, `LC1`–`LC9`, Operational, Acquisition, and Deployment Concepts. |
+| 6.4.1.2 d) | Alternative solution classes are analysed. | **Tailored Conformant** | Sections 3.4.1–3.4.3 compare `ASC1`–`ASC4` across 11 factors with trade-offs. Tailored from formal quantitative modeling (6.4.1.3 d) Note 16) to qualitative expert assessment appropriate for lab R&D. |
+| 6.4.1.2 e) | The preferred alternative solution class(es) are selected. | **Conformant** | Sections 3.4.4–3.4.5 select `ASC3` (Modular and Extensible Robotic Architecture) with explicit rationale. |
+| 6.4.1.2 f) | Enabling systems or services needed for business or mission analysis are available. | **Tailored Conformant** | Standard laboratory computing and Git/Markdown documentation tooling are used without formal enabling-system acquisition plans (6.4.1.3 a) 3–4). |
+| 6.4.1.2 g) | Traceability of strategic problems and opportunities and the preferred alternative solution classes is established. | **Conformant** | Sections 3.2.2–3.2.3, 3.3.6, and 3.4.6 maintain traceability across `BO` → `BP` → `FC` → `SLC` → `ASC3`. |
+
+### A.3 Conformance Summary & Remaining Actions
+
+* **Overall Status:** **Tailored Conformant (Working Draft)** to ISO/IEC/IEEE 15288:2023 Clause 6.4.1.
+* **Remaining action to baseline:** Obtain formal review and sign-off from the Lab Advisor (`ST1`) and Project Owner (`ST2`) to transition from Working Draft to Baselined (Clause 6.4.1.3 e) 3).
+
+---
+
 **End of Business Analysis Process Worksheet — Revision 2.3**
 

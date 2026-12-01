@@ -71,6 +71,10 @@
           <li><a class="toc-level-3" href="#41-operational-concept">4.1 Operational Concept</a></li>
           <li><a class="toc-level-3" href="#42-acquisition-concept">4.2 Acquisition Concept</a></li>
           <li><a class="toc-level-3" href="#43-deployment-concept">4.3 Deployment Concept</a></li>
+          <li><a class="toc-level-2" href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
+          <li><a class="toc-level-3" href="#a1-tailoring-context-clause-43-annex-a">A.1 Tailoring Context (Clause 4.3 &amp; Annex A)</a></li>
+          <li><a class="toc-level-3" href="#a2-process-outcomes-conformance-check-clause-6412">A.2 Process Outcomes Conformance Check (Clause 6.4.1.2)</a></li>
+          <li><a class="toc-level-3" href="#a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</a></li>
       </ul>
     </aside>
 
@@ -117,6 +121,10 @@
           <li class="toc-p-3"><a href="#41-operational-concept">4.1 Operational Concept</a></li>
           <li class="toc-p-3"><a href="#42-acquisition-concept">4.2 Acquisition Concept</a></li>
           <li class="toc-p-3"><a href="#43-deployment-concept">4.3 Deployment Concept</a></li>
+          <li class="toc-p-2"><a href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
+          <li class="toc-p-3"><a href="#a1-tailoring-context-clause-43-annex-a">A.1 Tailoring Context (Clause 4.3 &amp; Annex A)</a></li>
+          <li class="toc-p-3"><a href="#a2-process-outcomes-conformance-check-clause-6412">A.2 Process Outcomes Conformance Check (Clause 6.4.1.2)</a></li>
+          <li class="toc-p-3"><a href="#a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</a></li>
           </ul>
         </nav>
 
@@ -1119,6 +1127,75 @@
 <p>For multi-agent operations, deployment planning should consider the number of available robots, mission requirements, communication coverage, energy availability, and shared infrastructure.</p>
 <p>Charging infrastructure may use individual chargers, multi-port charging stations, scheduled shared chargers, or battery-swapping arrangements, depending on operational requirements and resource availability.</p>
 <p>The specific deployment procedures, infrastructure configuration, and operational arrangements will be defined during subsequent system definition and deployment planning.</p>
+<hr>
+<h2 id="appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</h2>
+<h3 id="a1-tailoring-context-clause-43-annex-a">A.1 Tailoring Context (Clause 4.3 &amp; Annex A)</h3>
+<p>In accordance with <strong>ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)</strong> and <strong>Annex A (Tailoring process, A.2.3)</strong>, the Business or Mission Analysis Process (Clause 6.4.1) is tailored for a <strong>university research laboratory robotic prototype</strong> (BRAIN Robotics Laboratory, IST, VISTEC) based on the following circumstances:</p>
+<ul>
+<li><strong>Project scale &amp; budget (A.2.3 a) 3, 7):</strong> Academic R&amp;D prototype with a 100,000 THB initial system budget and a small cross-functional lab team (Advisor, Project Owner, Engineers, Operators).</li>
+<li><strong>Critical properties (A.2.3 b):</strong> Modularity/reusability across student cohorts (<code>FC1</code>–<code>FC2</code>), multi-agent research capability (<code>BO2</code>), and indoor laboratory safety.</li>
+<li><strong>Tailoring decisions (A.2.3 d–e):</strong> Alternative solution classes (<code>ASC1</code>–<code>ASC4</code>) are evaluated qualitatively rather than via formal enterprise cost-benefit modeling; formal organizational portfolio-management gates and enabling-system acquisition procedures are simplified to lightweight lab governance and Git/Markdown documentation tooling.</li>
+</ul>
+<h3 id="a2-process-outcomes-conformance-check-clause-6412">A.2 Process Outcomes Conformance Check (Clause 6.4.1.2)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Outcome ID</th>
+<th>ISO/IEC/IEEE 15288:2023 Clause 6.4.1.2 Outcome</th>
+<th style="text-align: center;">Status</th>
+<th>Evidence &amp; Tailoring Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">6.4.1.2 a)</td>
+<td>The problem or opportunity space is defined.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 3.1–3.2 define <code>BO1</code>–<code>BO2</code>, <code>BP1</code>–<code>BP3</code>, capability gaps, <code>FC1</code>–<code>FC10</code>, and the Opportunity Statement (Section 3.2.4).</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.1.2 b)</td>
+<td>The solution space is characterized.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 3.3.4–3.3.6 characterize <code>SLC-1</code>–<code>SLC-3</code>, qualitative attributes, and problem mappings.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.1.2 c)</td>
+<td>Preliminary operational concepts and other concepts in the life cycle stages are defined.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 3.3.1–3.3.3 &amp; Section 4 define <code>OC1</code>–<code>OC12</code>, operational scenario, <code>LC1</code>–<code>LC9</code>, Operational, Acquisition, and Deployment Concepts.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.1.2 d)</td>
+<td>Alternative solution classes are analysed.</td>
+<td style="text-align: center;"><strong>Tailored Conformant</strong></td>
+<td>Sections 3.4.1–3.4.3 compare <code>ASC1</code>–<code>ASC4</code> across 11 factors with trade-offs. Tailored from formal quantitative modeling (6.4.1.3 d) Note 16) to qualitative expert assessment appropriate for lab R&amp;D.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.1.2 e)</td>
+<td>The preferred alternative solution class(es) are selected.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 3.4.4–3.4.5 select <code>ASC3</code> (Modular and Extensible Robotic Architecture) with explicit rationale.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.1.2 f)</td>
+<td>Enabling systems or services needed for business or mission analysis are available.</td>
+<td style="text-align: center;"><strong>Tailored Conformant</strong></td>
+<td>Standard laboratory computing and Git/Markdown documentation tooling are used without formal enabling-system acquisition plans (6.4.1.3 a) 3–4).</td>
+</tr>
+<tr>
+<td style="text-align: center;">6.4.1.2 g)</td>
+<td>Traceability of strategic problems and opportunities and the preferred alternative solution classes is established.</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+<td>Sections 3.2.2–3.2.3, 3.3.6, and 3.4.6 maintain traceability across <code>BO</code> → <code>BP</code> → <code>FC</code> → <code>SLC</code> → <code>ASC3</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</h3>
+<ul>
+<li><strong>Overall Status:</strong> <strong>Tailored Conformant (Working Draft)</strong> to ISO/IEC/IEEE 15288:2023 Clause 6.4.1.</li>
+<li><strong>Remaining action to baseline:</strong> Obtain formal review and sign-off from the Lab Advisor (<code>ST1</code>) and Project Owner (<code>ST2</code>) to transition from Working Draft to Baselined (Clause 6.4.1.3 e) 3).</li>
+</ul>
 <hr>
 <p><strong>End of Business Analysis Process Worksheet — Revision 2.3</strong></p>
         </div>
