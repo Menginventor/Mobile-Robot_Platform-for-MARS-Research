@@ -100,7 +100,7 @@ ID_TOKEN_RE = re.compile(
     r"SN-ST\d+-\d+|DSN-\d+|SCN-\d+|STR-\d+|SC-\d+|CPM-\d+|SE-\d+|"
     r"EE-\d+|IF-\d+|SF-\d+|QC-\d+|CR-\d+|SRC-\d+|SYS-[A-Z]+-\d+|"
     r"CPP-\d+|VC-[A-Z]+-\d+|AC-\d+|VP-\d+|AE-\d+|IIF-\d+|ARCH-\d+|"
-    r"AEC-\d+|ADR-\d+|AR-\d+)$"
+    r"AEC-\d+|ADR-\d+|AR-\d+|MS-\d+)$"
 )
 
 
