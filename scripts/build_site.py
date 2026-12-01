@@ -20,7 +20,7 @@ DOCS_DIR = ROOT / "docs"
 PDF_DIR = ROOT / "pdf"
 
 REVISION = "2.3"
-ASSET_VER = "2.3.3"
+ASSET_VER = "2.3.4"
 DOC_STATUS = "Working Draft"
 SYSTEM_NAME = "Mobile Robot Platform for Multi-Agent Robotic System Research"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
