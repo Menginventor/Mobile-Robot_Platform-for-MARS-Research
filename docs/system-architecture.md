@@ -266,58 +266,62 @@ To ensure a clean handoff into **PCB & Firmware Design Definition (Clause 6.4.5)
 
 ## 3. Development Milestones & System Requirement Allocation
 
-To execute the 3-tier and 3+1 PCB architecture incrementally, all **176 System Requirements (`SYS-*`)** from *System Requirements Specification (SyRS), Revision 2.3* are partitioned across **five sequential engineering milestones (`MS-1`–`MS-5`)**. Every requirement is assigned to **one primary milestone** (100% coverage: `44 + 58 + 16 + 11 + 47 = 176`), ensuring zero untraced requirements and clear verification exit gates.
+To keep hardware, firmware, and software engineering milestones focused on buildable and testable deliverables, all **176 System Requirements (`SYS-*`)** from *System Requirements Specification (SyRS), Revision 2.3* are cleanly separated into:
+
+1. **Five Engineering Development Milestones (`MS-1`–`MS-5`):** **151 technical development requirements** (`35 + 47 + 16 + 11 + 42 = 151`).
+2. **Cross-Cutting Documentation & Information Management Track (`DOC-INFO`):** **25 documentation, specification, configuration-management, and information-access requirements** maintained continuously alongside the milestones.
+
+Every requirement is assigned to **one primary bucket** (`151 + 25 = 176`, 100% exact coverage with zero gaps or duplicates).
 
 ### 3.1 Milestone Roadmap Overview
 
-| Milestone ID | Milestone Name | Primary Scope & Deliverables | Mapped Entities | Key Exit Gate / Verification | Req. Count |
+| Milestone ID | Milestone Name | Primary Engineering Scope & Deliverables | Mapped Entities | Key Exit Gate / Verification | Req. Count |
 | :---: | ----- | ----- | :---: | ----- | :---: |
-| MS-1 | **Base Module Electronics** | `PCB-01` schematic, 2/4-layer layout & assembly (ESP32-S3, IMU, motor driver + current-sense torque circuit, input V/I sense, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, `ICD-STACK` headers for `PCB-02`/`03`/`04`) + modular chassis/drivetrain. | `AE-01`, `AE-05`, `AE-06` | Bench bring-up on regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, motor current, input V/I, 2× DC & 2× servo verified; BOM within per-unit target. | **44** |
-| MS-2 | **Base Module Firmware** | ESP32 main firmware on `PCB-01`: closed-loop motor PID & motion limits, motor-current torque prediction, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, LED mapping, and Git release/config management. | `AE-02`, `AE-06`, `AE-10`, `AE-12` | Closed-loop velocity/torque test; POST & fault-alert latency ≤ 500 ms; lossless onboard log verified; version-tagged firmware build reproducible from Git. | **58** |
+| MS-1 | **Base Module Electronics** | `PCB-01` hardware (ESP32-S3, IMU, motor driver + current-sense torque circuit, input V/I sense, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, `ICD-STACK` headers for `PCB-02`/`03`/`04`) + modular chassis/drivetrain. | `AE-01`, `AE-05`, `AE-06` | Bench bring-up on regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, motor current, input V/I, 2× DC & 2× servo verified; BOM within per-unit target. | **35** |
+| MS-2 | **Base Module Firmware** | ESP32 main firmware on `PCB-01`: closed-loop motor PID & motion limits, motor-current torque prediction, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, and local fault alerts. | `AE-02`, `AE-06`, `AE-10` | Closed-loop velocity/torque test; POST & fault-alert latency ≤ 500 ms; lossless onboard log verified; safe stop on comms/E-stop loss. | **47** |
 | MS-3 | **Power Module Electronics + Firmware** | `PCB-02` Smart Power Module hardware & BMS firmware: swappable battery pack, regulated DC-DC output rail, integrated current-controlled charger for **parallel DC bus charging**, series-cell balancer, hardware OVP/UVP/OTP/OCP protection, volatile-state hot-swap hold-up, and BMS telemetry to `PCB-01`. | `AE-03`, `AE-06`, `AE-11` | Continuous ≥ 30 min runtime (`CPP-04`); ≤ 120 s manual battery swap without volatile-storage power-down (`CPP-05`, `SYS-D-023`); parallel charging of ≥ 2 modules from one DC supply; OVP/UVP/OTP/OCP trip tests pass. | **16** |
 | MS-4 | **Manual Software** | Tier 2 zero-install **Mobile Phone & Web App over Web BLE**: single-robot & multi-operator teleoperation (1-to-1, 1-to-N, M-to-N), 2× DC & 2× servo toggles, parameter configuration, mode switching, remote E-stop with execution confirmation, and live battery/motor/torque/fault alerts. | `AE-08` | Mobile phone & laptop browser connect via Web BLE; smooth manual drive & actuator control; remote E-stop confirmed; fault/low-battery notifications displayed. | **11** |
-| MS-5 | **Research API** | Tier 3 **High-Level Control API over ESP32 Wi-Fi, BLE & ESP-NOW** + `PCB-03` Navigation Hat (Overhead Projector / UWB / OptiTrack) + Offboard Fleet Host: autonomous navigation, ≤ 10 cm waypoint accuracy, obstacle/reciprocal collision avoidance, ≥ 10-robot fleet coordination & energy/utilization tracking, time-synced research data export, and external collaborator SDK. | `AE-04`, `AE-07`, `AE-09`, `AE-10`, `AE-12` | ≥ 10 robots connected & coordinated at ≥ 10 Hz across 30 m lab (`CPP-01`, `CPP-06`–`CPP-08`); Nav Hat swapped in ≤ 4 h (`CPP-09`); cooperative mission & collaborator API demo pass. | **47** |
-| — | **Total Coverage** | **Complete SyRS Rev 2.3 Allocation (Zero Untraced Requirements)** | `AE-01`–`AE-12` | **Full System Verification & Baseline** | **176** |
+| MS-5 | **Research API** | Tier 3 **High-Level Control API over ESP32 Wi-Fi, BLE & ESP-NOW** + `PCB-03` Navigation Hat (Overhead Projector / UWB / OptiTrack) + Offboard Fleet Host: autonomous navigation, ≤ 10 cm waypoint accuracy, obstacle/reciprocal collision avoidance, ≥ 10-robot fleet coordination & energy/utilization tracking, time-synced data export, and collaborator SDK. | `AE-04`, `AE-07`, `AE-09`, `AE-10` | ≥ 10 robots connected & coordinated at ≥ 10 Hz across 30 m lab (`CPP-01`, `CPP-06`–`CPP-08`); Nav Hat swapped in ≤ 4 h (`CPP-09`); cooperative mission & collaborator API demo pass. | **42** |
+| — | **Engineering Subtotal (`MS-1`–`MS-5`)** | **Hardware, Firmware, Manual App & Research API Deliverables** | `AE-01`–`AE-11` | **Technical System Verification** | **151** |
+| DOC-INFO | **Documentation & Information Management** *(Cross-Cutting Track)* | Schematics, BoM, assembly/maintenance guides, ICD/API/SDK docs, LED/mounting/coupling specs, data-format & retention policies, Git version control, and release/config traceability (see §3.3). | `AE-12` | All required design docs, BoM, Git tags, and user/API guides published & synchronized with each milestone release. | **25** |
+| — | **Total SyRS Coverage** | **Complete SyRS Rev 2.3 Allocation (Zero Untraced Requirements)** | `AE-01`–`AE-12` | **Full System & Documentation Baseline** | **176** |
 
 > **Cross-Milestone Note:** System-wide budget cap `SYS-C-001` (≤ 100,000 THB for ≥ 10 robots + shared infrastructure) is assigned primarily to `MS-1` as the initial hardware BOM gate, re-verified at `MS-3` (power & charging BOM), and closed at `MS-5` (full 10-robot + Navigation Hat procurement).
 
 ---
 
-### 3.2 System Requirements Categorized by Milestone
+### 3.2 Development Requirements Categorized by Milestone (151 Requirements)
 
-#### 3.2.1 MS-1: Base Module Electronics (44 Requirements)
+#### 3.2.1 MS-1: Base Module Electronics (35 Requirements)
 
-| Category | Allocated SYS-* IDs | Architectural Focus in MS-1 |
+| Category | Allocated SYS-* IDs | Engineering Focus in MS-1 |
 | ----- | ----- | ----- |
 | **Functional (2)** | `SYS-F-015`, `SYS-F-024` | Hardware module & task-specific end-effector integration (`PCB-01` bus, 2× DC on/off, 2× RC servo). |
 | **Performance (9)** | `SYS-P-001`, `SYS-P-002`, `SYS-P-004`, `SYS-P-005`, `SYS-P-008`, `SYS-P-015`, `SYS-P-019`, `SYS-P-027`, `SYS-P-030` | Physical deployment/storage envelope, drivetrain velocity (≥ 0.5 m/s) & holonomic option, standardized mounting, ≤ 15 min module swap, and ≤ 100 ms hardware motor-power E-stop cutoff. |
 | **User Interface (1)** | `SYS-UI-008` | Onboard multi-colour status LEDs on `PCB-01`. |
-| **Documentation (5)** | `SYS-DOC-002`, `SYS-DOC-003`, `SYS-DOC-007`, `SYS-DOC-008`, `SYS-DOC-010` | Hardware architecture/interface docs, BoM, KiCad schematics, mechanical assembly guides, and maintenance procedures. |
-| **Interfaces (9)** | `SYS-IF-002`, `SYS-IF-007`, `SYS-IF-008`, `SYS-IF-009`, `SYS-IF-010`, `SYS-IF-011`, `SYS-IF-012`, `SYS-IF-013`, `SYS-IF-014` | Sensor/actuator headers, IMU coordinate frame, standardized mechanical mounts, end-effector power/signal specs, robot-to-robot mechanical coupling, and `PCB-03`/`PCB-04` expansion headers. |
+| **Interfaces (6)** | `SYS-IF-002`, `SYS-IF-007`, `SYS-IF-008`, `SYS-IF-010`, `SYS-IF-012`, `SYS-IF-014` | Physical/electrical sensor & actuator headers, IMU mounting/frame, standardized mechanical mounts, end-effector connector, robot-to-robot mechanical coupling, and `PCB-03`/`PCB-04` expansion headers. |
 | **Safety (4)** | `SYS-S-001`, `SYS-S-012`, `SYS-S-013`, `SYS-S-016` | Independent hardware E-stop button & cutoff circuit, overcurrent/thermal protection, physical guards, and safe mechanical handling. |
 | **Maintainability (8)** | `SYS-M-001`, `SYS-M-003`, `SYS-M-004`, `SYS-M-007`, `SYS-M-008`, `SYS-M-009`, `SYS-M-011`, `SYS-M-012` | Tool-accessible modular boards, motor/actuator upgrades, interchangeable end-effectors, physical coupling, and sensor payload expansion without chassis redesign. |
-| **Transition (3)** | `SYS-TR-001`, `SYS-TR-003`, `SYS-TR-005` | Reuse of compatible lab hardware, open access to BoM/schematics, and gradual fleet adoption. |
+| **Transition (2)** | `SYS-TR-001`, `SYS-TR-005` | Reuse of compatible lab hardware and gradual fleet adoption. |
 | **Environment (2)** | `SYS-ENV-001`, `SYS-ENV-002` | Indoor flat/rigid floor mobility and up to 15° incline drivetrain capability. |
 | **Constraint (1)** | `SYS-C-001` | Initial 10-robot + infrastructure ≤ 100,000 THB BOM cost gate (tracked through `MS-3` and `MS-5`). |
 
-#### 3.2.2 MS-2: Base Module Firmware (58 Requirements)
+#### 3.2.2 MS-2: Base Module Firmware (47 Requirements)
 
-| Category | Allocated SYS-* IDs | Architectural Focus in MS-2 |
+| Category | Allocated SYS-* IDs | Engineering Focus in MS-2 |
 | ----- | ----- | ----- |
 | **Functional (13)** | `SYS-F-006`, `SYS-F-014`, `SYS-F-016`, `SYS-F-017`, `SYS-F-018`, `SYS-F-020`, `SYS-F-021`, `SYS-F-023`, `SYS-F-026`, `SYS-F-027`, `SYS-F-028`, `SYS-F-029`, `SYS-F-034` | Closed-loop motion control, robot configuration, IMU & motor-current sensing (torque prediction), operational measurement acquisition & onboard logging, POST self-diagnostics, fault diagnosis, remote mode switching, heartbeat telemetry, and E-stop firmware trip. |
 | **Performance (8)** | `SYS-P-009`, `SYS-P-016`, `SYS-P-017`, `SYS-P-018`, `SYS-P-020`, `SYS-P-021`, `SYS-P-024`, `SYS-P-029` | Motion acceleration/velocity limits, data integrity, comms-loss safe response, abnormal-condition detection, motor-current/electrical sampling accuracy, ≥ 10 Hz telemetry rate, and ≤ 500 ms fault alert generation. |
-| **Data (13)** | `SYS-D-001`, `SYS-D-002`, `SYS-D-003`, `SYS-D-005`, `SYS-D-006`, `SYS-D-012`, `SYS-D-013`, `SYS-D-014`, `SYS-D-015`, `SYS-D-016`, `SYS-D-017`, `SYS-D-018`, `SYS-D-019` | Structured, robot-ID-tagged, machine-readable acquisition & onboard non-volatile logging of input bus voltage, motor current/torque, IMU orientation, wheel encoders, and heartbeats. |
-| **User Interface (2)** | `SYS-UI-009`, `SYS-UI-013` | Documented LED state mapping and local visual/audible critical-fault & low-battery alerts. |
-| **Documentation (4)** | `SYS-DOC-001`, `SYS-DOC-004`, `SYS-DOC-005`, `SYS-DOC-009` | Operating modes/procedures, firmware source code & docs, configuration/revision tracking, and reproducible build instructions. |
+| **Data (12)** | `SYS-D-001`, `SYS-D-002`, `SYS-D-003`, `SYS-D-005`, `SYS-D-012`, `SYS-D-013`, `SYS-D-014`, `SYS-D-015`, `SYS-D-016`, `SYS-D-017`, `SYS-D-018`, `SYS-D-019` | Structured, robot-ID-tagged acquisition & onboard non-volatile logging of input bus voltage, motor current/torque, IMU orientation, wheel encoders, and heartbeats. |
+| **User Interface (1)** | `SYS-UI-013` | Local visual/audible critical-fault & low-battery alerts. |
 | **Interfaces (2)** | `SYS-IF-006`, `SYS-IF-015` | Remote E-stop software interface and clean HAL/driver-to-control-algorithm firmware boundaries. |
 | **Safety (8)** | `SYS-S-002`, `SYS-S-004`, `SYS-S-005`, `SYS-S-007`, `SYS-S-008`, `SYS-S-010`, `SYS-S-015`, `SYS-S-017` | E-stop override & authorized reset interlock, E-stop link-loss safe stop, startup/shutdown/recovery motion inhibit, overcurrent motor fault reporting, POST readiness gate, and indoor speed limits. |
 | **Maintainability (2)** | `SYS-M-002`, `SYS-M-005` | Independent firmware updates (OTA/USB) and modular firmware extensibility. |
 | **Transition (1)** | `SYS-TR-002` | Reuse/adaptation of existing compatible lab firmware/libraries. |
-| **Config Mgmt (5)** | `SYS-CM-001`, `SYS-CM-002`, `SYS-CM-003`, `SYS-CM-004`, `SYS-CM-006` | Version-tagged firmware releases, version-controlled config files, centralized Git repo, and on-robot deployed version reporting. |
 
 #### 3.2.3 MS-3: Power Module Electronics + Firmware (16 Requirements)
 
-| Category | Allocated SYS-* IDs | Architectural Focus in MS-3 |
+| Category | Allocated SYS-* IDs | Engineering Focus in MS-3 |
 | ----- | ----- | ----- |
 | **Functional (2)** | `SYS-F-022`, `SYS-F-030` | Battery voltage, current, temperature reporting and SoC monitoring with low-energy threshold warnings. |
 | **Performance (2)** | `SYS-P-003`, `SYS-P-028` | ≥ 30 min continuous operating endurance and ≤ 120 s manual battery swap. |
@@ -328,26 +332,38 @@ To execute the 3-tier and 3+1 PCB architecture incrementally, all **176 System R
 
 #### 3.2.4 MS-4: Manual Software — Mobile & Web BLE App (11 Requirements)
 
-| Category | Allocated SYS-* IDs | Architectural Focus in MS-4 |
+| Category | Allocated SYS-* IDs | Engineering Focus in MS-4 |
 | ----- | ----- | ----- |
 | **Functional (2)** | `SYS-F-001`, `SYS-F-002` | Wireless manual control of individual robot & attached 2× DC / 2× servo modules across 1-to-1, 1-to-N, and M-to-N operator configurations via Web BLE. |
 | **User Interface (7)** | `SYS-UI-001`, `SYS-UI-002`, `SYS-UI-003`, `SYS-UI-005`, `SYS-UI-007`, `SYS-UI-010`, `SYS-UI-015` | Mobile/web manual joystick UI, per-robot parameter config, live robot/battery/motor/torque status, warnings/faults, remote E-stop button, and manual/autonomous mode switch. |
 | **Safety (2)** | `SYS-S-003`, `SYS-S-014` | Explicit operator confirmation when remote E-stop is accepted/executed, and real-time critical-fault & low-battery operator notifications. |
 
-#### 3.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat & Fleet (47 Requirements)
+#### 3.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat & Fleet (42 Requirements)
 
-| Category | Allocated SYS-* IDs | Architectural Focus in MS-5 |
+| Category | Allocated SYS-* IDs | Engineering Focus in MS-5 |
 | ----- | ----- | ----- |
 | **Functional (15)** | `SYS-F-003`, `SYS-F-004`, `SYS-F-005`, `SYS-F-007`, `SYS-F-008`, `SYS-F-009`, `SYS-F-010`, `SYS-F-011`, `SYS-F-012`, `SYS-F-013`, `SYS-F-019`, `SYS-F-025`, `SYS-F-031`, `SYS-F-032`, `SYS-F-033` | Autonomous navigation, pose estimation, path/obstacle planning, ESP-NOW/Wi-Fi robot-to-robot comms, multi-agent coordination & task allocation, cooperative missions & coupled operation, fleet monitoring/energy/utilization tracking, custom algorithm runtime, and external collaborator APIs/SDKs. |
 | **Performance (11)** | `SYS-P-006`, `SYS-P-007`, `SYS-P-010`, `SYS-P-011`, `SYS-P-012`, `SYS-P-013`, `SYS-P-014`, `SYS-P-022`, `SYS-P-023`, `SYS-P-025`, `SYS-P-026` | ≤ 10 cm waypoint accuracy, trajectory tracking, obstacle & reciprocal multi-robot collision avoidance, ≥ 10 simultaneous active robots over 30 m lab area, packet delivery verification, and ≤ 4 h `PCB-03` Navigation Hat / sensor integration. |
-| **Data (6)** | `SYS-D-004`, `SYS-D-007`, `SYS-D-008`, `SYS-D-020`, `SYS-D-021`, `SYS-D-022` | Multi-robot time synchronization, experiment archiving & ID tagging, fleet utilization logs, software-version-linked experiment records, and offline research data retrieval. |
+| **Data (5)** | `SYS-D-004`, `SYS-D-008`, `SYS-D-020`, `SYS-D-021`, `SYS-D-022` | Multi-robot time synchronization, experiment ID tagging, fleet utilization logs, software-version-linked experiment records, and offline research data retrieval. |
 | **User Interface (5)** | `SYS-UI-004`, `SYS-UI-006`, `SYS-UI-011`, `SYS-UI-012`, `SYS-UI-014` | Fleet-level dashboard GUI (position, battery, link quality, mission state, availability), fleet parameter config, utilization monitoring, and recorded research data access. |
-| **Documentation (2)** | `SYS-DOC-006`, `SYS-DOC-011` | Communication protocol, data format, High-Level Radio API, and external collaborator SDK documentation. |
-| **Interfaces (4)** | `SYS-IF-001`, `SYS-IF-003`, `SYS-IF-004`, `SYS-IF-016` | Robot-to-robot (ESP-NOW/Wi-Fi), external computing/network, research software/data tool, and external collaborator protocol interfaces. |
+| **Interfaces (3)** | `SYS-IF-001`, `SYS-IF-003`, `SYS-IF-004` | Robot-to-robot (ESP-NOW/Wi-Fi), external computing/network, and research software/data tool interfaces. |
 | **Safety (1)** | `SYS-S-006` | Defined safe response when inter-robot communication is interrupted during cooperative missions. |
 | **Transition (1)** | `SYS-TR-004` | Migration/integration of existing lab research data into the platform data structure. |
 | **Environment (1)** | `SYS-ENV-003` | External position-reference ingestion via `PCB-03` Navigation Hat (Overhead Projector / UWB / OptiTrack). |
-| **Config Mgmt (1)** | `SYS-CM-005` | Automatic association of every multi-robot experimental record with software release & configuration version. |
+
+---
+
+### 3.3 Separated Documentation & Information Management Track (`DOC-INFO`, 25 Requirements)
+
+All documentation, specification, configuration-management, and information-access tasks are decoupled from engineering build milestones and managed continuously under `AE-12`:
+
+| Category | Allocated SYS-* IDs | Documentation / Information Deliverable | Synced With |
+| ----- | ----- | ----- | :---: |
+| **Technical & User Docs (11)** | `SYS-DOC-001`, `SYS-DOC-002`, `SYS-DOC-003`, `SYS-DOC-004`, `SYS-DOC-005`, `SYS-DOC-006`, `SYS-DOC-007`, `SYS-DOC-008`, `SYS-DOC-009`, `SYS-DOC-010`, `SYS-DOC-011` | Operating/maintenance procedures, architecture/interface docs, BoM (specs & suppliers), source code docs, HW/SW revision records, comms/API/data format docs, KiCad schematics, mechanical assembly guides, software build instructions, and collaborator API/SDK guides. | `MS-1`–`MS-5` |
+| **Interface & UI Specs (5)** | `SYS-UI-009`, `SYS-IF-009`, `SYS-IF-011`, `SYS-IF-013`, `SYS-IF-016` | Documented LED state-mapping table, mechanical mounting dimensions/fasteners (`ICD-STACK`), end-effector power/signal specs, robot-to-robot coupling geometry specs, and external collaborator protocol specs (`ICD-API`). | `MS-1`, `MS-2`, `MS-5` |
+| **Data Format & Retention (2)** | `SYS-D-006`, `SYS-D-007` | Documented machine-readable telemetry/log schemas and research data archiving/retention policy. | `MS-2`, `MS-5` |
+| **Configuration Management (6)** | `SYS-CM-001`, `SYS-CM-002`, `SYS-CM-003`, `SYS-CM-004`, `SYS-CM-005`, `SYS-CM-006` | Version-tagged software releases, version-controlled config files, centralized Git repository, per-robot HW/SW config records, experiment-to-version linkage, and deployed-version query mechanism. | Continuous (`MS-2`–`MS-5`) |
+| **Information Access (1)** | `SYS-TR-003` | Open laboratory access to technical documentation, BoM, source code, and software resources. | Continuous |
 
 ---
 

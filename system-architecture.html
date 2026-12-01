@@ -122,12 +122,13 @@
           <li><a class="toc-level-3" href="#26-manage-the-selected-architecture-clause-6443-f">2.6 Manage the Selected Architecture (Clause 6.4.4.3 f)</a></li>
           <li><a class="toc-level-2" href="#3-development-milestones-system-requirement-allocation">3. Development Milestones &amp; System Requirement Allocation</a></li>
           <li><a class="toc-level-3" href="#31-milestone-roadmap-overview">3.1 Milestone Roadmap Overview</a></li>
-          <li><a class="toc-level-3" href="#32-system-requirements-categorized-by-milestone">3.2 System Requirements Categorized by Milestone</a></li>
-          <li><a class="toc-level-4" href="#321-ms-1-base-module-electronics-44-requirements">3.2.1 MS-1: Base Module Electronics (44 Requirements)</a></li>
-          <li><a class="toc-level-4" href="#322-ms-2-base-module-firmware-58-requirements">3.2.2 MS-2: Base Module Firmware (58 Requirements)</a></li>
+          <li><a class="toc-level-3" href="#32-development-requirements-categorized-by-milestone-151-requirements">3.2 Development Requirements Categorized by Milestone (151 Requirements)</a></li>
+          <li><a class="toc-level-4" href="#321-ms-1-base-module-electronics-35-requirements">3.2.1 MS-1: Base Module Electronics (35 Requirements)</a></li>
+          <li><a class="toc-level-4" href="#322-ms-2-base-module-firmware-47-requirements">3.2.2 MS-2: Base Module Firmware (47 Requirements)</a></li>
           <li><a class="toc-level-4" href="#323-ms-3-power-module-electronics-firmware-16-requirements">3.2.3 MS-3: Power Module Electronics + Firmware (16 Requirements)</a></li>
           <li><a class="toc-level-4" href="#324-ms-4-manual-software-mobile-web-ble-app-11-requirements">3.2.4 MS-4: Manual Software — Mobile &amp; Web BLE App (11 Requirements)</a></li>
-          <li><a class="toc-level-4" href="#325-ms-5-research-api-esp32-radio-navigation-hat-fleet-47-requirements">3.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat &amp; Fleet (47 Requirements)</a></li>
+          <li><a class="toc-level-4" href="#325-ms-5-research-api-esp32-radio-navigation-hat-fleet-42-requirements">3.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat &amp; Fleet (42 Requirements)</a></li>
+          <li><a class="toc-level-3" href="#33-separated-documentation-information-management-track-doc-info-25-requirements">3.3 Separated Documentation &amp; Information Management Track (DOC-INFO, 25 Requirements)</a></li>
           <li><a class="toc-level-2" href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
           <li><a class="toc-level-3" href="#a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</a></li>
           <li><a class="toc-level-3" href="#a2-process-outcomes-conformance-check-clause-6442">A.2 Process Outcomes Conformance Check (Clause 6.4.4.2)</a></li>
@@ -180,7 +181,8 @@
           <li class="toc-p-3"><a href="#26-manage-the-selected-architecture-clause-6443-f">2.6 Manage the Selected Architecture (Clause 6.4.4.3 f)</a></li>
           <li class="toc-p-2"><a href="#3-development-milestones-system-requirement-allocation">3. Development Milestones &amp; System Requirement Allocation</a></li>
           <li class="toc-p-3"><a href="#31-milestone-roadmap-overview">3.1 Milestone Roadmap Overview</a></li>
-          <li class="toc-p-3"><a href="#32-system-requirements-categorized-by-milestone">3.2 System Requirements Categorized by Milestone</a></li>
+          <li class="toc-p-3"><a href="#32-development-requirements-categorized-by-milestone-151-requirements">3.2 Development Requirements Categorized by Milestone (151 Requirements)</a></li>
+          <li class="toc-p-3"><a href="#33-separated-documentation-information-management-track-doc-info-25-requirements">3.3 Separated Documentation &amp; Information Management Track (DOC-INFO, 25 Requirements)</a></li>
           <li class="toc-p-2"><a href="#appendix-a-isoiecieee-152882023-tailored-conformance-assessment">Appendix A: ISO/IEC/IEEE 15288:2023 Tailored Conformance Assessment</a></li>
           <li class="toc-p-3"><a href="#a1-tailoring-context-lab-prototype-profile-clause-43-annex-a">A.1 Tailoring Context &amp; Lab Prototype Profile (Clause 4.3 &amp; Annex A)</a></li>
           <li class="toc-p-3"><a href="#a2-process-outcomes-conformance-check-clause-6442">A.2 Process Outcomes Conformance Check (Clause 6.4.4.2)</a></li>
@@ -1110,14 +1112,19 @@
 </ul>
 <hr>
 <h2 id="3-development-milestones-system-requirement-allocation">3. Development Milestones &amp; System Requirement Allocation</h2>
-<p>To execute the 3-tier and 3+1 PCB architecture incrementally, all <strong>176 System Requirements (<code>SYS-*</code>)</strong> from <em>System Requirements Specification (SyRS), Revision 2.3</em> are partitioned across <strong>five sequential engineering milestones (<code>MS-1</code>–<code>MS-5</code>)</strong>. Every requirement is assigned to <strong>one primary milestone</strong> (100% coverage: <code>44 + 58 + 16 + 11 + 47 = 176</code>), ensuring zero untraced requirements and clear verification exit gates.</p>
+<p>To keep hardware, firmware, and software engineering milestones focused on buildable and testable deliverables, all <strong>176 System Requirements (<code>SYS-*</code>)</strong> from <em>System Requirements Specification (SyRS), Revision 2.3</em> are cleanly separated into:</p>
+<ol>
+<li><strong>Five Engineering Development Milestones (<code>MS-1</code>–<code>MS-5</code>):</strong> <strong>151 technical development requirements</strong> (<code>35 + 47 + 16 + 11 + 42 = 151</code>).</li>
+<li><strong>Cross-Cutting Documentation &amp; Information Management Track (<code>DOC-INFO</code>):</strong> <strong>25 documentation, specification, configuration-management, and information-access requirements</strong> maintained continuously alongside the milestones.</li>
+</ol>
+<p>Every requirement is assigned to <strong>one primary bucket</strong> (<code>151 + 25 = 176</code>, 100% exact coverage with zero gaps or duplicates).</p>
 <h3 id="31-milestone-roadmap-overview">3.1 Milestone Roadmap Overview</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th style="text-align: center;">Milestone ID</th>
 <th>Milestone Name</th>
-<th>Primary Scope &amp; Deliverables</th>
+<th>Primary Engineering Scope &amp; Deliverables</th>
 <th style="text-align: center;">Mapped Entities</th>
 <th>Key Exit Gate / Verification</th>
 <th style="text-align: center;">Req. Count</th>
@@ -1127,18 +1134,18 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-1</span></td>
 <td><strong>Base Module Electronics</strong></td>
-<td><code>PCB-01</code> schematic, 2/4-layer layout &amp; assembly (ESP32-S3, IMU, motor driver + current-sense torque circuit, input V/I sense, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, <code>ICD-STACK</code> headers for <code>PCB-02</code>/<code>03</code>/<code>04</code>) + modular chassis/drivetrain.</td>
+<td><code>PCB-01</code> hardware (ESP32-S3, IMU, motor driver + current-sense torque circuit, input V/I sense, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, <code>ICD-STACK</code> headers for <code>PCB-02</code>/<code>03</code>/<code>04</code>) + modular chassis/drivetrain.</td>
 <td style="text-align: center;"><code>AE-01</code>, <code>AE-05</code>, <code>AE-06</code></td>
 <td>Bench bring-up on regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, motor current, input V/I, 2× DC &amp; 2× servo verified; BOM within per-unit target.</td>
-<td style="text-align: center;"><strong>44</strong></td>
+<td style="text-align: center;"><strong>35</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-2</span></td>
 <td><strong>Base Module Firmware</strong></td>
-<td>ESP32 main firmware on <code>PCB-01</code>: closed-loop motor PID &amp; motion limits, motor-current torque prediction, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, LED mapping, and Git release/config management.</td>
-<td style="text-align: center;"><code>AE-02</code>, <code>AE-06</code>, <code>AE-10</code>, <code>AE-12</code></td>
-<td>Closed-loop velocity/torque test; POST &amp; fault-alert latency ≤ 500 ms; lossless onboard log verified; version-tagged firmware build reproducible from Git.</td>
-<td style="text-align: center;"><strong>58</strong></td>
+<td>ESP32 main firmware on <code>PCB-01</code>: closed-loop motor PID &amp; motion limits, motor-current torque prediction, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, and local fault alerts.</td>
+<td style="text-align: center;"><code>AE-02</code>, <code>AE-06</code>, <code>AE-10</code></td>
+<td>Closed-loop velocity/torque test; POST &amp; fault-alert latency ≤ 500 ms; lossless onboard log verified; safe stop on comms/E-stop loss.</td>
+<td style="text-align: center;"><strong>47</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-3</span></td>
@@ -1159,17 +1166,33 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-5</span></td>
 <td><strong>Research API</strong></td>
-<td>Tier 3 <strong>High-Level Control API over ESP32 Wi-Fi, BLE &amp; ESP-NOW</strong> + <code>PCB-03</code> Navigation Hat (Overhead Projector / UWB / OptiTrack) + Offboard Fleet Host: autonomous navigation, ≤ 10 cm waypoint accuracy, obstacle/reciprocal collision avoidance, ≥ 10-robot fleet coordination &amp; energy/utilization tracking, time-synced research data export, and external collaborator SDK.</td>
-<td style="text-align: center;"><code>AE-04</code>, <code>AE-07</code>, <code>AE-09</code>, <code>AE-10</code>, <code>AE-12</code></td>
+<td>Tier 3 <strong>High-Level Control API over ESP32 Wi-Fi, BLE &amp; ESP-NOW</strong> + <code>PCB-03</code> Navigation Hat (Overhead Projector / UWB / OptiTrack) + Offboard Fleet Host: autonomous navigation, ≤ 10 cm waypoint accuracy, obstacle/reciprocal collision avoidance, ≥ 10-robot fleet coordination &amp; energy/utilization tracking, time-synced data export, and collaborator SDK.</td>
+<td style="text-align: center;"><code>AE-04</code>, <code>AE-07</code>, <code>AE-09</code>, <code>AE-10</code></td>
 <td>≥ 10 robots connected &amp; coordinated at ≥ 10 Hz across 30 m lab (<code>CPP-01</code>, <code>CPP-06</code>–<code>CPP-08</code>); Nav Hat swapped in ≤ 4 h (<code>CPP-09</code>); cooperative mission &amp; collaborator API demo pass.</td>
-<td style="text-align: center;"><strong>47</strong></td>
+<td style="text-align: center;"><strong>42</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;">—</td>
-<td><strong>Total Coverage</strong></td>
+<td><strong>Engineering Subtotal (<code>MS-1</code>–<code>MS-5</code>)</strong></td>
+<td><strong>Hardware, Firmware, Manual App &amp; Research API Deliverables</strong></td>
+<td style="text-align: center;"><code>AE-01</code>–<code>AE-11</code></td>
+<td><strong>Technical System Verification</strong></td>
+<td style="text-align: center;"><strong>151</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">DOC-INFO</span></td>
+<td><strong>Documentation &amp; Information Management</strong> <em>(Cross-Cutting Track)</em></td>
+<td>Schematics, BoM, assembly/maintenance guides, ICD/API/SDK docs, LED/mounting/coupling specs, data-format &amp; retention policies, Git version control, and release/config traceability (see §3.3).</td>
+<td style="text-align: center;"><code>AE-12</code></td>
+<td>All required design docs, BoM, Git tags, and user/API guides published &amp; synchronized with each milestone release.</td>
+<td style="text-align: center;"><strong>25</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td><strong>Total SyRS Coverage</strong></td>
 <td><strong>Complete SyRS Rev 2.3 Allocation (Zero Untraced Requirements)</strong></td>
 <td style="text-align: center;"><code>AE-01</code>–<code>AE-12</code></td>
-<td><strong>Full System Verification &amp; Baseline</strong></td>
+<td><strong>Full System &amp; Documentation Baseline</strong></td>
 <td style="text-align: center;"><strong>176</strong></td>
 </tr>
 </tbody>
@@ -1178,14 +1201,14 @@
 <p><strong>Cross-Milestone Note:</strong> System-wide budget cap <code>SYS-C-001</code> (≤ 100,000 THB for ≥ 10 robots + shared infrastructure) is assigned primarily to <code>MS-1</code> as the initial hardware BOM gate, re-verified at <code>MS-3</code> (power &amp; charging BOM), and closed at <code>MS-5</code> (full 10-robot + Navigation Hat procurement).</p>
 </blockquote>
 <hr>
-<h3 id="32-system-requirements-categorized-by-milestone">3.2 System Requirements Categorized by Milestone</h3>
-<h4 id="321-ms-1-base-module-electronics-44-requirements">3.2.1 MS-1: Base Module Electronics (44 Requirements)</h4>
+<h3 id="32-development-requirements-categorized-by-milestone-151-requirements">3.2 Development Requirements Categorized by Milestone (151 Requirements)</h3>
+<h4 id="321-ms-1-base-module-electronics-35-requirements">3.2.1 MS-1: Base Module Electronics (35 Requirements)</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Category</th>
 <th>Allocated SYS-* IDs</th>
-<th>Architectural Focus in MS-1</th>
+<th>Engineering Focus in MS-1</th>
 </tr>
 </thead>
 <tbody>
@@ -1205,14 +1228,9 @@
 <td>Onboard multi-colour status LEDs on <code>PCB-01</code>.</td>
 </tr>
 <tr>
-<td><strong>Documentation (5)</strong></td>
-<td><code>SYS-DOC-002</code>, <code>SYS-DOC-003</code>, <code>SYS-DOC-007</code>, <code>SYS-DOC-008</code>, <code>SYS-DOC-010</code></td>
-<td>Hardware architecture/interface docs, BoM, KiCad schematics, mechanical assembly guides, and maintenance procedures.</td>
-</tr>
-<tr>
-<td><strong>Interfaces (9)</strong></td>
-<td><code>SYS-IF-002</code>, <code>SYS-IF-007</code>, <code>SYS-IF-008</code>, <code>SYS-IF-009</code>, <code>SYS-IF-010</code>, <code>SYS-IF-011</code>, <code>SYS-IF-012</code>, <code>SYS-IF-013</code>, <code>SYS-IF-014</code></td>
-<td>Sensor/actuator headers, IMU coordinate frame, standardized mechanical mounts, end-effector power/signal specs, robot-to-robot mechanical coupling, and <code>PCB-03</code>/<code>PCB-04</code> expansion headers.</td>
+<td><strong>Interfaces (6)</strong></td>
+<td><code>SYS-IF-002</code>, <code>SYS-IF-007</code>, <code>SYS-IF-008</code>, <code>SYS-IF-010</code>, <code>SYS-IF-012</code>, <code>SYS-IF-014</code></td>
+<td>Physical/electrical sensor &amp; actuator headers, IMU mounting/frame, standardized mechanical mounts, end-effector connector, robot-to-robot mechanical coupling, and <code>PCB-03</code>/<code>PCB-04</code> expansion headers.</td>
 </tr>
 <tr>
 <td><strong>Safety (4)</strong></td>
@@ -1225,9 +1243,9 @@
 <td>Tool-accessible modular boards, motor/actuator upgrades, interchangeable end-effectors, physical coupling, and sensor payload expansion without chassis redesign.</td>
 </tr>
 <tr>
-<td><strong>Transition (3)</strong></td>
-<td><code>SYS-TR-001</code>, <code>SYS-TR-003</code>, <code>SYS-TR-005</code></td>
-<td>Reuse of compatible lab hardware, open access to BoM/schematics, and gradual fleet adoption.</td>
+<td><strong>Transition (2)</strong></td>
+<td><code>SYS-TR-001</code>, <code>SYS-TR-005</code></td>
+<td>Reuse of compatible lab hardware and gradual fleet adoption.</td>
 </tr>
 <tr>
 <td><strong>Environment (2)</strong></td>
@@ -1241,13 +1259,13 @@
 </tr>
 </tbody>
 </table></div>
-<h4 id="322-ms-2-base-module-firmware-58-requirements">3.2.2 MS-2: Base Module Firmware (58 Requirements)</h4>
+<h4 id="322-ms-2-base-module-firmware-47-requirements">3.2.2 MS-2: Base Module Firmware (47 Requirements)</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Category</th>
 <th>Allocated SYS-* IDs</th>
-<th>Architectural Focus in MS-2</th>
+<th>Engineering Focus in MS-2</th>
 </tr>
 </thead>
 <tbody>
@@ -1262,19 +1280,14 @@
 <td>Motion acceleration/velocity limits, data integrity, comms-loss safe response, abnormal-condition detection, motor-current/electrical sampling accuracy, ≥ 10 Hz telemetry rate, and ≤ 500 ms fault alert generation.</td>
 </tr>
 <tr>
-<td><strong>Data (13)</strong></td>
-<td><code>SYS-D-001</code>, <code>SYS-D-002</code>, <code>SYS-D-003</code>, <code>SYS-D-005</code>, <code>SYS-D-006</code>, <code>SYS-D-012</code>, <code>SYS-D-013</code>, <code>SYS-D-014</code>, <code>SYS-D-015</code>, <code>SYS-D-016</code>, <code>SYS-D-017</code>, <code>SYS-D-018</code>, <code>SYS-D-019</code></td>
-<td>Structured, robot-ID-tagged, machine-readable acquisition &amp; onboard non-volatile logging of input bus voltage, motor current/torque, IMU orientation, wheel encoders, and heartbeats.</td>
+<td><strong>Data (12)</strong></td>
+<td><code>SYS-D-001</code>, <code>SYS-D-002</code>, <code>SYS-D-003</code>, <code>SYS-D-005</code>, <code>SYS-D-012</code>, <code>SYS-D-013</code>, <code>SYS-D-014</code>, <code>SYS-D-015</code>, <code>SYS-D-016</code>, <code>SYS-D-017</code>, <code>SYS-D-018</code>, <code>SYS-D-019</code></td>
+<td>Structured, robot-ID-tagged acquisition &amp; onboard non-volatile logging of input bus voltage, motor current/torque, IMU orientation, wheel encoders, and heartbeats.</td>
 </tr>
 <tr>
-<td><strong>User Interface (2)</strong></td>
-<td><code>SYS-UI-009</code>, <code>SYS-UI-013</code></td>
-<td>Documented LED state mapping and local visual/audible critical-fault &amp; low-battery alerts.</td>
-</tr>
-<tr>
-<td><strong>Documentation (4)</strong></td>
-<td><code>SYS-DOC-001</code>, <code>SYS-DOC-004</code>, <code>SYS-DOC-005</code>, <code>SYS-DOC-009</code></td>
-<td>Operating modes/procedures, firmware source code &amp; docs, configuration/revision tracking, and reproducible build instructions.</td>
+<td><strong>User Interface (1)</strong></td>
+<td><code>SYS-UI-013</code></td>
+<td>Local visual/audible critical-fault &amp; low-battery alerts.</td>
 </tr>
 <tr>
 <td><strong>Interfaces (2)</strong></td>
@@ -1296,11 +1309,6 @@
 <td><code>SYS-TR-002</code></td>
 <td>Reuse/adaptation of existing compatible lab firmware/libraries.</td>
 </tr>
-<tr>
-<td><strong>Config Mgmt (5)</strong></td>
-<td><code>SYS-CM-001</code>, <code>SYS-CM-002</code>, <code>SYS-CM-003</code>, <code>SYS-CM-004</code>, <code>SYS-CM-006</code></td>
-<td>Version-tagged firmware releases, version-controlled config files, centralized Git repo, and on-robot deployed version reporting.</td>
-</tr>
 </tbody>
 </table></div>
 <h4 id="323-ms-3-power-module-electronics-firmware-16-requirements">3.2.3 MS-3: Power Module Electronics + Firmware (16 Requirements)</h4>
@@ -1309,7 +1317,7 @@
 <tr>
 <th>Category</th>
 <th>Allocated SYS-* IDs</th>
-<th>Architectural Focus in MS-3</th>
+<th>Engineering Focus in MS-3</th>
 </tr>
 </thead>
 <tbody>
@@ -1351,7 +1359,7 @@
 <tr>
 <th>Category</th>
 <th>Allocated SYS-* IDs</th>
-<th>Architectural Focus in MS-4</th>
+<th>Engineering Focus in MS-4</th>
 </tr>
 </thead>
 <tbody>
@@ -1372,13 +1380,13 @@
 </tr>
 </tbody>
 </table></div>
-<h4 id="325-ms-5-research-api-esp32-radio-navigation-hat-fleet-47-requirements">3.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat &amp; Fleet (47 Requirements)</h4>
+<h4 id="325-ms-5-research-api-esp32-radio-navigation-hat-fleet-42-requirements">3.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat &amp; Fleet (42 Requirements)</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Category</th>
 <th>Allocated SYS-* IDs</th>
-<th>Architectural Focus in MS-5</th>
+<th>Engineering Focus in MS-5</th>
 </tr>
 </thead>
 <tbody>
@@ -1393,9 +1401,9 @@
 <td>≤ 10 cm waypoint accuracy, trajectory tracking, obstacle &amp; reciprocal multi-robot collision avoidance, ≥ 10 simultaneous active robots over 30 m lab area, packet delivery verification, and ≤ 4 h <code>PCB-03</code> Navigation Hat / sensor integration.</td>
 </tr>
 <tr>
-<td><strong>Data (6)</strong></td>
-<td><code>SYS-D-004</code>, <code>SYS-D-007</code>, <code>SYS-D-008</code>, <code>SYS-D-020</code>, <code>SYS-D-021</code>, <code>SYS-D-022</code></td>
-<td>Multi-robot time synchronization, experiment archiving &amp; ID tagging, fleet utilization logs, software-version-linked experiment records, and offline research data retrieval.</td>
+<td><strong>Data (5)</strong></td>
+<td><code>SYS-D-004</code>, <code>SYS-D-008</code>, <code>SYS-D-020</code>, <code>SYS-D-021</code>, <code>SYS-D-022</code></td>
+<td>Multi-robot time synchronization, experiment ID tagging, fleet utilization logs, software-version-linked experiment records, and offline research data retrieval.</td>
 </tr>
 <tr>
 <td><strong>User Interface (5)</strong></td>
@@ -1403,14 +1411,9 @@
 <td>Fleet-level dashboard GUI (position, battery, link quality, mission state, availability), fleet parameter config, utilization monitoring, and recorded research data access.</td>
 </tr>
 <tr>
-<td><strong>Documentation (2)</strong></td>
-<td><code>SYS-DOC-006</code>, <code>SYS-DOC-011</code></td>
-<td>Communication protocol, data format, High-Level Radio API, and external collaborator SDK documentation.</td>
-</tr>
-<tr>
-<td><strong>Interfaces (4)</strong></td>
-<td><code>SYS-IF-001</code>, <code>SYS-IF-003</code>, <code>SYS-IF-004</code>, <code>SYS-IF-016</code></td>
-<td>Robot-to-robot (ESP-NOW/Wi-Fi), external computing/network, research software/data tool, and external collaborator protocol interfaces.</td>
+<td><strong>Interfaces (3)</strong></td>
+<td><code>SYS-IF-001</code>, <code>SYS-IF-003</code>, <code>SYS-IF-004</code></td>
+<td>Robot-to-robot (ESP-NOW/Wi-Fi), external computing/network, and research software/data tool interfaces.</td>
 </tr>
 <tr>
 <td><strong>Safety (1)</strong></td>
@@ -1427,10 +1430,50 @@
 <td><code>SYS-ENV-003</code></td>
 <td>External position-reference ingestion via <code>PCB-03</code> Navigation Hat (Overhead Projector / UWB / OptiTrack).</td>
 </tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="33-separated-documentation-information-management-track-doc-info-25-requirements">3.3 Separated Documentation &amp; Information Management Track (<code>DOC-INFO</code>, 25 Requirements)</h3>
+<p>All documentation, specification, configuration-management, and information-access tasks are decoupled from engineering build milestones and managed continuously under <code>AE-12</code>:</p>
+<div class="table-wrap"><table>
+<thead>
 <tr>
-<td><strong>Config Mgmt (1)</strong></td>
-<td><code>SYS-CM-005</code></td>
-<td>Automatic association of every multi-robot experimental record with software release &amp; configuration version.</td>
+<th>Category</th>
+<th>Allocated SYS-* IDs</th>
+<th>Documentation / Information Deliverable</th>
+<th style="text-align: center;">Synced With</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col"><strong>Technical &amp; User Docs (11)</strong></td>
+<td><code>SYS-DOC-001</code>, <code>SYS-DOC-002</code>, <code>SYS-DOC-003</code>, <code>SYS-DOC-004</code>, <code>SYS-DOC-005</code>, <code>SYS-DOC-006</code>, <code>SYS-DOC-007</code>, <code>SYS-DOC-008</code>, <code>SYS-DOC-009</code>, <code>SYS-DOC-010</code>, <code>SYS-DOC-011</code></td>
+<td>Operating/maintenance procedures, architecture/interface docs, BoM (specs &amp; suppliers), source code docs, HW/SW revision records, comms/API/data format docs, KiCad schematics, mechanical assembly guides, software build instructions, and collaborator API/SDK guides.</td>
+<td style="text-align: center;"><code>MS-1</code>–<code>MS-5</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Interface &amp; UI Specs (5)</strong></td>
+<td><code>SYS-UI-009</code>, <code>SYS-IF-009</code>, <code>SYS-IF-011</code>, <code>SYS-IF-013</code>, <code>SYS-IF-016</code></td>
+<td>Documented LED state-mapping table, mechanical mounting dimensions/fasteners (<code>ICD-STACK</code>), end-effector power/signal specs, robot-to-robot coupling geometry specs, and external collaborator protocol specs (<code>ICD-API</code>).</td>
+<td style="text-align: center;"><code>MS-1</code>, <code>MS-2</code>, <code>MS-5</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Data Format &amp; Retention (2)</strong></td>
+<td><code>SYS-D-006</code>, <code>SYS-D-007</code></td>
+<td>Documented machine-readable telemetry/log schemas and research data archiving/retention policy.</td>
+<td style="text-align: center;"><code>MS-2</code>, <code>MS-5</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Configuration Management (6)</strong></td>
+<td><code>SYS-CM-001</code>, <code>SYS-CM-002</code>, <code>SYS-CM-003</code>, <code>SYS-CM-004</code>, <code>SYS-CM-005</code>, <code>SYS-CM-006</code></td>
+<td>Version-tagged software releases, version-controlled config files, centralized Git repository, per-robot HW/SW config records, experiment-to-version linkage, and deployed-version query mechanism.</td>
+<td style="text-align: center;">Continuous (<code>MS-2</code>–<code>MS-5</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Information Access (1)</strong></td>
+<td><code>SYS-TR-003</code></td>
+<td>Open laboratory access to technical documentation, BoM, source code, and software resources.</td>
+<td style="text-align: center;">Continuous</td>
 </tr>
 </tbody>
 </table></div>
