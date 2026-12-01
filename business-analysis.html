@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Analysis Process Worksheet — Rev 2.2 | MARS Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MARS</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="business-analysis.html" class="active">01 Business Analysis</a>
+          <a href="stakeholder-requirements.html">02 Stakeholder Req.</a>
+          <a href="system-requirements.html">03 System Req. (SyRS)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/business-analysis.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn btn-primary" type="button" title="Render clean A4 PDF via browser Print / Save as PDF">⬇ Render PDF</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-purpose">1. Purpose</a></li>
+          <li><a class="toc-level-2" href="#2-outcomes">2. Outcomes</a></li>
+          <li><a class="toc-level-2" href="#3-activities">3. Activities</a></li>
+          <li><a class="toc-level-3" href="#31-review-and-identify-problems-in-the-context-of-organizational-business-or-mission">3.1 Review and Identify Problems in the Context of Organizational Business or Mission</a></li>
+          <li><a class="toc-level-4" href="#311-organizational-business-objectives">3.1.1 Organizational Business Objectives</a></li>
+          <li><a class="toc-level-4" href="#312-identified-organizational-problems">3.1.2 Identified Organizational Problems</a></li>
+          <li><a class="toc-level-4" href="#313-existing-system-limitations-and-capability-gaps">3.1.3 Existing System Limitations and Capability Gaps</a></li>
+          <li><a class="toc-level-3" href="#32-define-the-problem-or-opportunity-space">3.2 Define the Problem or Opportunity Space</a></li>
+          <li><a class="toc-level-4" href="#321-problem-analysis">3.2.1 Problem Analysis</a></li>
+          <li><a class="toc-level-4" href="#322-relevant-trade-space-factors">3.2.2 Relevant Trade-Space Factors</a></li>
+          <li><a class="toc-level-4" href="#323-desired-future-capabilities">3.2.3 Desired Future Capabilities</a></li>
+          <li><a class="toc-level-4" href="#324-opportunity-statement">3.2.4 Opportunity Statement</a></li>
+          <li><a class="toc-level-3" href="#33-characterize-the-solution-space">3.3 Characterize the Solution Space</a></li>
+          <li><a class="toc-level-4" href="#331-preliminary-operational-concept-conops">3.3.1 Preliminary Operational Concept (CONOPS)</a></li>
+          <li><a class="toc-level-4" href="#332-operational-scenario">3.3.2 Operational Scenario</a></li>
+          <li><a class="toc-level-4" href="#333-preliminary-life-cycle-concepts">3.3.3 Preliminary Life-Cycle Concepts</a></li>
+          <li><a class="toc-level-4" href="#334-solution-space-characterization">3.3.4 Solution Space Characterization</a></li>
+          <li><a class="toc-level-4" href="#335-preliminary-solution-characteristics">3.3.5 Preliminary Solution Characteristics</a></li>
+          <li><a class="toc-level-4" href="#336-relationship-to-organizational-problems">3.3.6 Relationship to Organizational Problems</a></li>
+          <li><a class="toc-level-3" href="#34-evaluate-alternative-solution-classes">3.4 Evaluate Alternative Solution Classes</a></li>
+          <li><a class="toc-level-4" href="#341-alternative-solution-classes">3.4.1 Alternative Solution Classes</a></li>
+          <li><a class="toc-level-4" href="#342-evaluation-factors-and-comparative-assessment">3.4.2 Evaluation Factors and Comparative Assessment</a></li>
+          <li><a class="toc-level-4" href="#343-key-characteristics-and-trade-offs">3.4.3 Key Characteristics and Trade-Offs</a></li>
+          <li><a class="toc-level-4" href="#344-selection-of-preferred-alternative-solution">3.4.4 Selection of Preferred Alternative Solution</a></li>
+          <li><a class="toc-level-4" href="#345-selection-rationale">3.4.5 Selection Rationale</a></li>
+          <li><a class="toc-level-4" href="#346-addressing-organizational-problems">3.4.6 Addressing Organizational Problems</a></li>
+          <li><a class="toc-level-4" href="#347-implementation-direction">3.4.7 Implementation Direction</a></li>
+          <li><a class="toc-level-4" href="#348-conclusion">3.4.8 Conclusion</a></li>
+          <li><a class="toc-level-2" href="#4-key-information-items">4. Key Information Items</a></li>
+          <li><a class="toc-level-3" href="#41-operational-concept">4.1 Operational Concept</a></li>
+          <li><a class="toc-level-3" href="#42-acquisition-concept">4.2 Acquisition Concept</a></li>
+          <li><a class="toc-level-3" href="#43-deployment-concept">4.3 Deployment Concept</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-01 / BA</span>
+            <span class="rev-pill">Revision 2.2 · Working Draft</span>
+          </div>
+          <h1>Business Analysis Process Worksheet</h1>
+          <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 2.2 (Working Draft)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-02</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/business-analysis.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-purpose">1. Purpose</a></li>
+          <li class="toc-p-2"><a href="#2-outcomes">2. Outcomes</a></li>
+          <li class="toc-p-2"><a href="#3-activities">3. Activities</a></li>
+          <li class="toc-p-3"><a href="#31-review-and-identify-problems-in-the-context-of-organizational-business-or-mission">3.1 Review and Identify Problems in the Context of Organizational Business or Mission</a></li>
+          <li class="toc-p-3"><a href="#32-define-the-problem-or-opportunity-space">3.2 Define the Problem or Opportunity Space</a></li>
+          <li class="toc-p-3"><a href="#33-characterize-the-solution-space">3.3 Characterize the Solution Space</a></li>
+          <li class="toc-p-3"><a href="#34-evaluate-alternative-solution-classes">3.4 Evaluate Alternative Solution Classes</a></li>
+          <li class="toc-p-2"><a href="#4-key-information-items">4. Key Information Items</a></li>
+          <li class="toc-p-3"><a href="#41-operational-concept">4.1 Operational Concept</a></li>
+          <li class="toc-p-3"><a href="#42-acquisition-concept">4.2 Acquisition Concept</a></li>
+          <li class="toc-p-3"><a href="#43-deployment-concept">4.3 Deployment Concept</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-purpose">1. Purpose</h2>
+<p>The purpose of the Business Analysis Process is to identify and define organizational business or mission problems, establish the problem and opportunity space, characterize the solution space, and evaluate alternative solution classes.</p>
+<p>The process examines the organization's objectives, existing capabilities, limitations, and capability gaps. It then identifies potential approaches for addressing the problems and selects a preferred solution class based on its expected suitability for the organization's research and development needs.</p>
+<p>This worksheet focuses on business analysis and the selection of a preferred solution class. Detailed requirements, system architecture, technology selection, and implementation design are addressed in subsequent system definition and design activities.</p>
+<h2 id="2-outcomes">2. Outcomes</h2>
+<p>The expected outcomes of this process are:</p>
+<ol>
+<li><strong>Problem Space Defined:</strong> Organizational objectives, business or mission problems, existing limitations, and capability gaps are identified and documented.</li>
+<li><strong>Opportunity Space Defined:</strong> Opportunities for improving organizational capabilities and addressing the identified problems are established.</li>
+<li><strong>Solution Space Characterized:</strong> Preliminary operational and life-cycle concepts are described, and the characteristics of potential solution approaches are identified.</li>
+<li><strong>Alternative Solution Classes Identified:</strong> Distinct, feasible approaches for addressing the identified problems are established.</li>
+<li><strong>Alternative Solutions Evaluated:</strong> Candidate solution classes are compared using relevant evaluation factors, including their capabilities, limitations, implementation effort, and trade-offs.</li>
+<li><strong>Preferred Solution Class Selected:</strong> A preferred approach is selected based on its alignment with organizational needs and its expected ability to support current and future research activities.</li>
+</ol>
+<h2 id="3-activities">3. Activities</h2>
+<h3 id="31-review-and-identify-problems-in-the-context-of-organizational-business-or-mission">3.1 Review and Identify Problems in the Context of Organizational Business or Mission</h3>
+<p>Review the organization's business objectives and mission to identify existing problems, limitations, and capability gaps that affect its ability to achieve those objectives.</p>
+<h4 id="311-organizational-business-objectives">3.1.1 Organizational Business Objectives</h4>
+<p>The organization's primary business objectives are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Business Objective</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">BO1</span></td>
+<td>Develop Robotic Hardware Platforms</td>
+<td>Design and develop robotic hardware platforms to support research activities, experimentation, and experimental validation.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BO2</span></td>
+<td>Explore Multi-Agent Robotic Systems</td>
+<td>Conduct research and develop technologies related to multi-agent robotic systems, including distributed coordination, robot-to-robot communication, decentralized control, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="312-identified-organizational-problems">3.1.2 Identified Organizational Problems</h4>
+<p>Based on the organizational objectives, the following problems have been identified:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Problem Statement</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">BP1</span></td>
+<td>Project-Specific Hardware Architecture</td>
+<td>Robotic hardware platforms are typically designed for individual research projects. Consequently, adapting or modifying an existing platform for new tasks or research objectives can require substantial redesign and development effort.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BP2</span></td>
+<td>Complexity of Multi-Agent Robotic Systems</td>
+<td>Developing, deploying, and maintaining multi-agent robotic systems involves considerable complexity, particularly in communication, distributed coordination, decentralized control, and system integration.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BP3</span></td>
+<td>Difficulty in Technology Integration</td>
+<td>Integrating newly developed technologies, hardware components, and software modules into existing robotic platforms is challenging because of differences in interfaces, architectures, and communication protocols.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="313-existing-system-limitations-and-capability-gaps">3.1.3 Existing System Limitations and Capability Gaps</h4>
+<p>The identified problems indicate limitations in the organization's current development and research capabilities.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem ID</th>
+<th>Existing System Limitation</th>
+<th>Capability Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">BP1</span></td>
+<td>Hardware platforms are designed around individual project requirements, with limited provision for reuse or reconfiguration.</td>
+<td>Lack of modularity, reconfigurability, and hardware reusability across projects.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BP2</span></td>
+<td>Multi-agent systems require substantial project-specific effort to develop, deploy, coordinate, monitor, and maintain, as well as to support cooperative robotic applications and acquire research-oriented operational measurements. Fleet-level activities such as battery monitoring, charging coordination, and robot availability management may also require additional project-specific effort.</td>
+<td>Lack of reusable and standardized mechanisms for distributed coordination, robot-to-robot communication, fleet deployment, energy management, operational monitoring, cooperative robotic application execution, and research data acquisition.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BP3</span></td>
+<td>New technologies and components require substantial integration effort because their interfaces and architectures may differ.</td>
+<td>Lack of standardized interfaces, modular software architecture, and interoperability mechanisms.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Summary</strong></p>
+<p>The organization needs to move beyond isolated, project-specific robotic development toward a reusable, modular, and extensible development approach. This approach should support both individual robotic platforms and multi-agent robotic research while making it easier to integrate new technologies and capabilities.</p>
+<h3 id="32-define-the-problem-or-opportunity-space">3.2 Define the Problem or Opportunity Space</h3>
+<p>Analyze the identified problems in the context of relevant factors that influence potential solutions. Consider the capabilities required by the organization, the limitations of current approaches, and opportunities to improve development efficiency, system quality, and operational effectiveness.</p>
+<h4 id="321-problem-analysis">3.2.1 Problem Analysis</h4>
+<p>The three identified problems are related. Limitations in hardware reuse can increase integration effort, while the complexity of multi-agent systems creates additional demands on software architecture, communication, coordination, and system management.</p>
+<h5 id="bp1-project-specific-hardware-architecture">BP1: Project-Specific Hardware Architecture</h5>
+<p><strong>Current Situation</strong></p>
+<p>Robotic hardware platforms are generally developed to satisfy the requirements of individual research projects. Hardware configurations, electrical interfaces, mechanical structures, and embedded software may be tightly coupled to particular applications.</p>
+<p><strong>Impact</strong></p>
+<ul>
+<li>Hardware components cannot be easily reused across different projects.</li>
+<li>Modifications for new research requirements may require substantial engineering effort.</li>
+<li>Development time and cost can increase when starting new projects.</li>
+<li>Maintaining multiple hardware configurations can become difficult.</li>
+</ul>
+<p><strong>Opportunity</strong></p>
+<p>Establish a modular and reusable robotic hardware approach that supports component replacement, platform reconfiguration, and adaptation to different robotic applications.</p>
+<h5 id="bp2-complexity-of-multi-agent-robotic-systems">BP2: Complexity of Multi-Agent Robotic Systems</h5>
+<p><strong>Current Situation</strong></p>
+<p>Multi-agent robotic systems require multiple robots to communicate, coordinate, exchange information, and execute distributed tasks. Developing these systems involves managing distributed computation, communication constraints, agent coordination, and individual robot behaviors.</p>
+<p><strong>Impact</strong></p>
+<ul>
+<li>Software development, integration, and debugging become more complex.</li>
+<li>Deploying and managing multiple robots can require substantial effort.</li>
+<li>Communication constraints can affect coordination reliability and system scalability.</li>
+<li>System maintenance becomes more complicated as the number of robots and their interactions increase.</li>
+<li>Monitoring battery status, planning charging schedules, and maintaining sufficient robot availability can become difficult as fleet size increases.</li>
+<li>Supporting diverse cooperative robotic applications (such as region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization) requires tailored coordination mechanisms, while capturing high-quality operational measurements for research validation can be challenging without dedicated data acquisition capabilities.</li>
+</ul>
+<p><strong>Opportunity</strong></p>
+<p>Establish reusable multi-agent and fleet-management capabilities that provide common mechanisms for robot-to-robot communication, distributed coordination, task allocation, operational monitoring, and system management. These capabilities should also support battery-status monitoring, charging-resource allocation, robot availability management, cooperative robotic applications, and research-oriented operational data acquisition, synchronization, recording, and retrieval. The approach should accommodate different coordination strategies and communication technologies as research needs evolve.</p>
+<h5 id="bp3-difficulty-in-technology-integration">BP3: Difficulty in Technology Integration</h5>
+<p><strong>Current Situation</strong></p>
+<p>New sensors, actuators, controllers, communication modules, and software components are continually introduced into robotic research projects. Differences in hardware interfaces, software architectures, and communication protocols can make integration into existing platforms challenging.</p>
+<p><strong>Impact</strong></p>
+<ul>
+<li>Integration requires project-specific engineering effort.</li>
+<li>Existing systems may need substantial modification to accommodate new components.</li>
+<li>New technologies cannot be evaluated easily using existing platforms.</li>
+<li>Development and experimental validation can be delayed by integration work.</li>
+</ul>
+<p><strong>Opportunity</strong></p>
+<p>Establish modular system structures and standardized hardware and software interfaces to facilitate technology integration, interoperability, and component-level validation.</p>
+<h4 id="322-relevant-trade-space-factors">3.2.2 Relevant Trade-Space Factors</h4>
+<p>The following factors should be considered when characterizing the problem and evaluating potential solution classes. These factors inform the characterization of the solution space. Selected factors are subsequently used as explicit evaluation criteria when comparing alternative solution classes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Trade-Space Factor</th>
+<th>Description</th>
+<th>Related Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modularity</td>
+<td>Ability to replace, modify, or add hardware and software components independently.</td>
+<td>BP1, BP3</td>
+</tr>
+<tr>
+<td>Reusability</td>
+<td>Ability to reuse hardware and software components across different projects.</td>
+<td>BP1, BP3</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Ability to expand system capabilities, including the number of robots, without an impractical increase in development and operational complexity.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td>Interoperability</td>
+<td>Ability of different hardware and software components to exchange information and operate together.</td>
+<td>BP2, BP3</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Ability to troubleshoot, update, repair, and maintain the system efficiently.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td>Adaptability</td>
+<td>Ability to modify the system to satisfy changing research or mission requirements.</td>
+<td>BP1, BP3</td>
+</tr>
+<tr>
+<td class="wrap-col">Communication Reliability</td>
+<td>Ability to maintain effective information exchange between robots under relevant operating conditions.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td class="wrap-col">Development Efficiency</td>
+<td>Ability to reduce engineering effort, development time, and integration complexity.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td>Extensibility</td>
+<td>Ability to incorporate new technologies and capabilities without redesigning the entire system.</td>
+<td>BP1, BP3</td>
+</tr>
+<tr>
+<td class="wrap-col">Energy Availability</td>
+<td>Ability to maintain sufficient charged-battery capacity and energy resources to support planned robot operations.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td class="wrap-col">Fleet Manageability</td>
+<td>Ability to monitor, configure, deploy, and coordinate multiple robots and shared resources as a fleet.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td class="wrap-col">Operational Effectiveness</td>
+<td>Ability of the resulting robotic system to perform its intended research or mission activities reliably and efficiently.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td class="wrap-col">Research Data Accessibility</td>
+<td>Ability to record, synchronize, retrieve, and access experimental data and operational measurements for research analysis.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td>Operational Safety</td>
+<td>Ability to ensure safe operation for humans, robots, and environment during experimental validation and mission execution.</td>
+<td>BP1, BP2</td>
+</tr>
+<tr>
+<td>Cost-Effectiveness</td>
+<td>Ability to optimize development, maintenance, and operational expenses across the platform life-cycle.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Ease with which researchers can configure, program, deploy, and operate the robotic platforms and multi-agent systems.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td class="wrap-col">Platform Ownership and Information Access</td>
+<td>Degree of control over platform design, lower-level software, telemetry, data access, and technological independence.</td>
+<td>BP1, BP3</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="323-desired-future-capabilities">3.2.3 Desired Future Capabilities</h4>
+<p>Based on the identified problems and opportunities, the organization should aim to establish the following capabilities.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Desired Capability</th>
+<th>Description</th>
+<th>Addresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">FC1</span></td>
+<td>Modular Robotic Hardware</td>
+<td>Hardware architecture that allows components to be replaced, upgraded, and reconfigured.</td>
+<td>BP1, BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC2</span></td>
+<td>Reusable Robotic Platform</td>
+<td>Common hardware and software components that can support multiple research projects.</td>
+<td>BP1</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC3</span></td>
+<td>Distributed Multi-Agent Framework</td>
+<td>Reusable software capabilities supporting distributed robot coordination and decentralized decision-making.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC4</span></td>
+<td>Scalable Communication Architecture</td>
+<td>Communication architecture supporting robot-to-robot information exchange and expansion of the robot network.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC5</span></td>
+<td>Standardized Interfaces</td>
+<td>Standardized interfaces between hardware modules, software components, and communication systems.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC6</span></td>
+<td>Technology Integration Capability</td>
+<td>Modular integration mechanisms and processes that facilitate the integration and validation of new technologies.</td>
+<td>BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC7</span></td>
+<td>System Life-Cycle Management</td>
+<td>Processes and supporting tools for system development, integration, deployment, operation, maintenance, and upgrade.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC8</span></td>
+<td>Fleet Deployment and Energy Management</td>
+<td>Capabilities for preparing and deploying multiple robots, managing charging resources and schedules, monitoring battery status, replacing depleted batteries with charged batteries to support continuous experimental activities, and maintaining sufficient energy availability for planned operations.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC9</span></td>
+<td>Fleet Monitoring and Management</td>
+<td>Capabilities for monitoring robot health, mission progress, operational availability, communication status, faults, and shared fleet resources to support coordinated fleet-level operation.</td>
+<td>BP2</td>
+</tr>
+<tr>
+<td><span class="id-badge">FC10</span></td>
+<td>Research Data Acquisition and Management</td>
+<td>Capabilities for acquiring, synchronizing, logging, storing, and retrieving operational measurements, sensor telemetry, and system states to support experimental validation and research analysis.</td>
+<td>BP2</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="324-opportunity-statement">3.2.4 Opportunity Statement</h4>
+<p>The organization has an opportunity to establish a modular, reusable, and extensible robotic development architecture that integrates robotic hardware, reusable software, multi-agent capabilities, research data acquisition and management, and fleet-level deployment and energy-management functions.</p>
+<p>Such an approach is expected to reduce project-specific development effort, simplify the development and maintenance of multi-agent robotic systems, and facilitate the integration of emerging technologies.</p>
+<p>Ultimately, this approach should improve research and development efficiency and enable the organization to respond more effectively to evolving research requirements.</p>
+<h3 id="33-characterize-the-solution-space">3.3 Characterize the Solution Space</h3>
+<p>Characterize how potential solutions could be developed, integrated, deployed, operated, maintained, and evolved. This activity establishes a preliminary understanding of the solution space without committing to specific technologies or detailed implementation designs.</p>
+<p>The characterization is intended to show how candidate approaches could address the organizational problems BP1–BP3 and support the desired future capabilities FC1–FC10.</p>
+<h4 id="331-preliminary-operational-concept-conops">3.3.1 Preliminary Operational Concept (CONOPS)</h4>
+<p>The preliminary operational concept describes how the organization could develop and use a reusable robotic development capability to support different research projects, including individual robotic platforms and multi-agent robotic systems.</p>
+<p>The concept includes both robot-level and fleet-level activities. In addition to controlling individual robots, the organization needs to determine which robots are available for a mission, monitor their condition and energy status, and manage shared resources such as charging stations.</p>
+<p>The concept includes the following operational activities:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Operational Activity</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">OC1</span></td>
+<td>Requirement Definition</td>
+<td>Identify research objectives, mission requirements, and the robotic capabilities required for a project.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC2</span></td>
+<td>Platform Configuration</td>
+<td>Select and configure reusable hardware modules and platform components according to project requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC3</span></td>
+<td>Software Development and Integration</td>
+<td>Develop, adapt, or reuse software components, control algorithms, and communication capabilities.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC4</span></td>
+<td>System Integration</td>
+<td>Integrate hardware and software components through defined interfaces.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC5</span></td>
+<td>System Verification and Validation</td>
+<td>Verify component and system functionality and validate whether the integrated platform satisfies project requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC6</span></td>
+<td>Deployment</td>
+<td>Prepare and deploy individual robots or multi-agent robotic systems in the target operating environment.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC7</span></td>
+<td>Mission Execution</td>
+<td>Execute robotic tasks across supported application domains (including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization) using appropriate centralized or decentralized control and coordination mechanisms while acquiring and recording relevant operational measurements and system-state data for research evaluation.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC8</span></td>
+<td>Fleet Monitoring</td>
+<td>Monitor robot health, battery status, communication connectivity, mission progress, and operational availability across the fleet.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC9</span></td>
+<td>Energy and Charging Management</td>
+<td>Estimate fleet energy availability, assign robots to available charging resources, manage charging schedules, and identify robots that need charging or battery replacement.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC10</span></td>
+<td>Fleet Deployment and Reassignment</td>
+<td>Select and deploy available robots according to mission requirements, energy status, and resource availability; reassign robots when operational conditions change.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC11</span></td>
+<td>Maintenance and Fault Management</td>
+<td>Diagnose faults, coordinate maintenance, and return robots to service after repair, component replacement, battery replacement, or charging.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC12</span></td>
+<td>System Reconfiguration</td>
+<td>Reconfigure hardware, software, fleet parameters, or deployment plans to support new research objectives or changing mission requirements.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="332-operational-scenario">3.3.2 Operational Scenario</h4>
+<p>Consider a research project in which multiple robots are required to execute a multi-agent application, such as region sweeping, cooperative object transportation, cooperative robot mobility, or multi-agent navigation and localization.</p>
+<p>The organization could use the proposed development approach as follows:</p>
+<p>The following sequence uses region sweeping as a representative application. The same general workflow can be adapted to the other cooperative robotic applications according to their specific mission requirements.</p>
+<ol>
+<li>Define the mission requirements and the capabilities needed for the region-sweeping task.</li>
+<li>Configure multiple robotic platforms using reusable hardware modules.</li>
+<li>Integrate the required sensors, actuators, and embedded controllers.</li>
+<li>Develop or configure the multi-agent software to support robot-to-robot communication.</li>
+<li>Configure the coordination and task-allocation mechanisms for the mission.</li>
+<li>Deploy the robots in the target environment.</li>
+<li>Execute the region-sweeping mission using the selected coordination approach.</li>
+<li>Monitor robot performance, communication connectivity, mission progress, and battery status across the fleet.</li>
+<li>Acquire, synchronize, and record sensor telemetry, state estimates, and operational measurements for research evaluation.</li>
+<li>When a robot's available energy approaches a defined operational threshold, determine whether it should return to a charging point, pause for charging, or have its battery replaced.</li>
+<li>Allocate available charging ports or battery-swapping resources according to robot priority, battery condition, and mission requirements.</li>
+<li>Update fleet availability and reassign mission tasks when a robot becomes unavailable for charging or maintenance.</li>
+<li>Modify platform configurations, deployment plans, or software algorithms based on experimental results.</li>
+</ol>
+<p>For example, a fleet of 10 robots does not necessarily require 10 independent chargers. The organization could use individual chargers, a multi-port charging station, a smaller number of shared chargers with scheduled charging, or a battery-swapping arrangement. The appropriate option depends on battery chemistry and capacity, charging time, mission duration, required fleet availability, electrical infrastructure, and safety constraints.</p>
+<p>Each robot should provide relevant battery and health information to the fleet-management capability. Depending on the battery and BMS, this may include state of charge (SoC), voltage, current, temperature, charging state, state of health (SoH), and fault indications. The fleet-level system can use this information to estimate robot availability, identify low-battery conditions, schedule charging, and plan mission assignments.</p>
+<p>Following the experiment, suitable hardware and software components can be retained and reused in other research projects. The components or configurations that are not suitable can be modified or replaced without requiring the entire system to be redesigned.</p>
+<h4 id="333-preliminary-life-cycle-concepts">3.3.3 Preliminary Life-Cycle Concepts</h4>
+<p>The proposed solution should support the following life-cycle stages:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Life-Cycle Stage</th>
+<th>Preliminary Concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">LC1</span></td>
+<td>Concept Development</td>
+<td>Identify research opportunities, mission needs, and required system capabilities.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC2</span></td>
+<td>System Development</td>
+<td>Define and develop modular hardware, reusable software components, and the overall system architecture.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC3</span></td>
+<td>Integration</td>
+<td>Integrate hardware modules, embedded systems, communication interfaces, and software components.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC4</span></td>
+<td>Verification and Validation</td>
+<td>Verify individual components and validate the integrated robotic system against its requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC5</span></td>
+<td>Deployment</td>
+<td>Configure, install, and prepare robotic platforms for experimental or operational use.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC6</span></td>
+<td>Operation</td>
+<td>Use robotic platforms to conduct research experiments and execute assigned missions.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC7</span></td>
+<td>Maintenance</td>
+<td>Perform hardware repairs, software updates, troubleshooting, and component replacement.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC8</span></td>
+<td>Evolution and Upgrade</td>
+<td>Incorporate new technologies, improve existing capabilities, and adapt platforms to changing requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC9</span></td>
+<td>Retirement</td>
+<td>Decommission obsolete components or systems while retaining reusable components where appropriate.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="334-solution-space-characterization">3.3.4 Solution Space Characterization</h4>
+<p>The solution space can be characterized through three complementary capability areas. These areas describe the main technical capabilities that a potential solution may need to provide. They are not mutually exclusive alternatives; a complete solution may combine all three.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Solution Class</th>
+<th>Description</th>
+<th>Main Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">SC1: Modular Robotic Hardware Platform</td>
+<td>Reusable and configurable hardware modules that can support different robotic applications.</td>
+<td>Hardware modularity and reusability (primarily BP1).</td>
+</tr>
+<tr>
+<td class="wrap-col">SC2: Multi-Agent Robotic Framework</td>
+<td>Reusable software and communication capabilities that simplify the development, deployment, monitoring, and maintenance of multi-agent systems. This capability area may include fleet-level status reporting, robot availability management, coordination of shared resources such as charging stations, and research-oriented operational data acquisition and management.</td>
+<td>Distributed coordination, fleet management, and scalability (primarily BP2).</td>
+</tr>
+<tr>
+<td class="wrap-col">SC3: Integrated Robotic Development Ecosystem</td>
+<td>An integrated development approach connecting modular hardware, reusable software, standardized interfaces, research data acquisition and management, and fleet-level capabilities to facilitate system integration, technology adoption, deployment, and operation.</td>
+<td>System integration and interoperability across BP1, BP2, and BP3.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="335-preliminary-solution-characteristics">3.3.5 Preliminary Solution Characteristics</h4>
+<p>The three capability areas can be qualitatively characterized as follows. These ratings indicate the expected contribution of each area when considered independently; they are not a comparative evaluation of complete alternative solutions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th style="text-align: center;">SC1: Modular Hardware</th>
+<th style="text-align: center;">SC2: Multi-Agent Framework</th>
+<th style="text-align: center;">SC3: Integrated Ecosystem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">Hardware Modularity</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">Software Reusability</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">Multi-Agent Support</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">Technology Integration</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td>Interoperability</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">System Maintainability</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">Fleet Monitoring and Management</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">Deployment and Energy Management</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td class="wrap-col">Research Data Acquisition and Management</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td>Adaptability</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note: These are preliminary qualitative assessments. The actual characteristics will depend on the architecture, interfaces, technologies, and implementation choices selected during subsequent system definition and design.</em></p>
+<h4 id="336-relationship-to-organizational-problems">3.3.6 Relationship to Organizational Problems</h4>
+<p>The following matrix indicates the primary relationship between the solution-space capability areas and the organizational problems.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Organizational Problem</th>
+<th style="text-align: center;">SC1: Modular Hardware</th>
+<th style="text-align: center;">SC2: Multi-Agent Framework</th>
+<th style="text-align: center;">SC3: Integrated Ecosystem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">BP1: Project-Specific Hardware Architecture</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td class="wrap-col">BP2: Complexity of Multi-Agent Robotic Systems</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td class="wrap-col">BP3: Difficulty in Technology Integration</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+</tbody>
+</table></div>
+<p>The integrated ecosystem (SC3) is intended to connect the hardware and multi-agent capability areas through common interfaces and integration mechanisms. The three capability areas therefore provide a way to characterize what a solution may need to include; the alternative solution classes in the next activity describe different approaches the organization could adopt.</p>
+<h3 id="34-evaluate-alternative-solution-classes">3.4 Evaluate Alternative Solution Classes</h3>
+<p>Identify and evaluate distinct approaches that the organization could adopt to address the organizational problems. The alternatives should represent meaningfully different organizational or architectural approaches, rather than individual technical components that could be combined within a single solution.</p>
+<p>The alternatives are evaluated in terms of their ability to address BP1–BP3, support FC1–FC10, and satisfy the preliminary operational and life-cycle concepts.</p>
+<h4 id="341-alternative-solution-classes">3.4.1 Alternative Solution Classes</h4>
+<p>The following four alternative solution classes represent different approaches to developing or obtaining the robotic capabilities required by the organization.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Alternative Solution Class</th>
+<th>Description</th>
+<th>Problems Addressed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">ASC1</span></td>
+<td>Project-Specific Development</td>
+<td>Continue developing dedicated robotic hardware and software systems for each research project according to its specific requirements.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">ASC2</span></td>
+<td>Standardized Robotic Platform</td>
+<td>Establish a common robotic hardware and software platform that provides predefined capabilities, configurations, and interfaces for different research applications.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">ASC3</span></td>
+<td>Modular and Extensible Robotic Architecture</td>
+<td>Establish a modular architecture in which hardware and software components can be independently selected, replaced, extended, and integrated. The architecture includes reusable multi-agent software, extensible communication and coordination mechanisms, research data acquisition and management capabilities, and fleet-level capabilities for deployment, battery monitoring, charging-resource management, and operational-status monitoring.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+<tr>
+<td><span class="id-badge">ASC4</span></td>
+<td>Commercial Platform Adoption</td>
+<td>Adopt existing commercial robotic platforms and development frameworks, customizing or extending them to satisfy research requirements where possible.</td>
+<td>BP1, BP2, BP3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Distinction between ASC2 and ASC3</strong></p>
+<p>ASC2 emphasizes a common platform with predefined capabilities and configurations. This can improve consistency and reuse but may constrain projects that require substantially different system configurations.</p>
+<p>ASC3 emphasizes modularity and extensibility. It establishes common interfaces and reusable components while allowing projects to select, replace, or extend components and capabilities according to their requirements. ASC3 therefore aims to balance standardization with research flexibility.</p>
+<h4 id="342-evaluation-factors-and-comparative-assessment">3.4.2 Evaluation Factors and Comparative Assessment</h4>
+<p>The alternative solution classes are evaluated against the following factors:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evaluation Factor</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">Hardware Reusability</td>
+<td>Ability to reuse hardware components across different research projects.</td>
+</tr>
+<tr>
+<td class="wrap-col">Software Reusability</td>
+<td>Ability to reuse software components, frameworks, and libraries across different applications.</td>
+</tr>
+<tr>
+<td>Modularity</td>
+<td>Ability to replace, modify, or extend system components independently.</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Ability to accommodate increasing system complexity and additional robots.</td>
+</tr>
+<tr>
+<td class="wrap-col">Technology Integration</td>
+<td>Ability to integrate new hardware, software, and technologies into existing systems.</td>
+</tr>
+<tr>
+<td class="wrap-col">Multi-Agent Support</td>
+<td>Ability to support robot-to-robot communication, distributed coordination, and decentralized control.</td>
+</tr>
+<tr>
+<td class="wrap-col">Fleet Deployment and Energy Management</td>
+<td>Ability to deploy multiple robots and manage charging resources, battery status, and fleet energy availability.</td>
+</tr>
+<tr>
+<td class="wrap-col">Fleet Monitoring and Management</td>
+<td>Ability to monitor robot health, mission progress, operational availability, communication status, and faults across the fleet.</td>
+</tr>
+<tr>
+<td class="wrap-col">Research Data Acquisition and Management</td>
+<td>Ability to acquire, synchronize, record, store, and retrieve operational measurements and telemetry for experimental validation.</td>
+</tr>
+<tr>
+<td class="wrap-col">Development Flexibility</td>
+<td>Ability to accommodate different research requirements and application-specific configurations.</td>
+</tr>
+<tr>
+<td class="wrap-col">Initial Development Effort</td>
+<td>Engineering effort required to establish and implement the solution.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rating criteria for capability factors</strong></p>
+<ul>
+<li><strong>High (H):</strong> Strong expected capability.</li>
+<li><strong>Medium (M):</strong> Moderate capability, or capability that depends substantially on implementation.</li>
+<li><strong>Low (L):</strong> Limited expected capability.</li>
+</ul>
+<p>For <strong>Initial Development Effort</strong>, the rating describes the amount of effort rather than the strength of a capability:</p>
+<ul>
+<li><strong>High (H):</strong> High initial engineering effort; less favorable.</li>
+<li><strong>Medium (M):</strong> Moderate initial engineering effort.</li>
+<li><strong>Low (L):</strong> Low initial engineering effort; more favorable.</li>
+</ul>
+<p>The following table provides a preliminary qualitative comparison:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evaluation Factor</th>
+<th style="text-align: center;">ASC1: Project-Specific</th>
+<th style="text-align: center;">ASC2: Standardized Platform</th>
+<th style="text-align: center;">ASC3: Modular Architecture</th>
+<th style="text-align: center;">ASC4: Commercial Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">Hardware Reusability</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">H</td>
+</tr>
+<tr>
+<td class="wrap-col">Software Reusability</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td>Modularity</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td class="wrap-col">Technology Integration</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td class="wrap-col">Multi-Agent Support</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td class="wrap-col">Fleet Deployment and Energy Management</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td class="wrap-col">Fleet Monitoring and Management</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr>
+<td class="wrap-col">Research Data Acquisition and Management</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">L</td>
+</tr>
+<tr>
+<td class="wrap-col">Development Flexibility</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">L</td>
+</tr>
+<tr>
+<td class="wrap-col">Initial Development Effort</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">L</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note: These ratings are preliminary judgments based on the general characteristics of each approach. Actual results will depend on the selected technologies, implementation strategy, available resources, and project requirements. The initial development effort rating concerns the effort required to establish the approach; it does not represent total life-cycle cost or effort.</em></p>
+<h4 id="343-key-characteristics-and-trade-offs">3.4.3 Key Characteristics and Trade-Offs</h4>
+<p><strong>ASC1: Project-Specific Development</strong></p>
+<ul>
+<li><strong>Advantages:</strong> Provides substantial freedom to optimize each robotic system for its specific research requirements. Initial development can be limited to the needs of an individual project.</li>
+<li><strong>Limitations:</strong> Hardware and software are less likely to be reusable across projects. Similar capabilities may be developed repeatedly, and system architectures may become inconsistent.</li>
+<li><strong>Trade-off:</strong> Offers high project-level customization and potentially low initial organizational investment, but may lead to duplicated engineering effort and higher cumulative development and maintenance costs.</li>
+</ul>
+<p><strong>ASC2: Standardized Robotic Platform</strong></p>
+<ul>
+<li><strong>Advantages:</strong> Provides common hardware and software infrastructure, improves consistency, and reduces duplicated development across projects.</li>
+<li><strong>Limitations:</strong> Predefined capabilities and configurations may restrict customization when research projects have substantially different requirements.</li>
+<li><strong>Trade-off:</strong> Improves standardization and reuse at the expense of some application-specific flexibility.</li>
+</ul>
+<p><strong>ASC3: Modular and Extensible Robotic Architecture</strong></p>
+<ul>
+<li><strong>Advantages:</strong> Supports component-level reuse, flexible system configuration, technology integration, and system expansion. Reusable software and communication modules can support multi-agent coordination, fleet monitoring, deployment management, research data acquisition, and energy-management workflows such as charging schedules and battery-status monitoring.</li>
+<li><strong>Limitations:</strong> Requires careful architectural design, interface definition, compatibility management, and coordination between hardware, software, communication, and fleet-management capabilities. Charging infrastructure and battery-management procedures also require appropriate capacity planning and safety considerations.</li>
+<li><strong>Trade-off:</strong> Requires greater initial architectural and integration effort in exchange for long-term adaptability, extensibility, fleet-level visibility, and reuse.</li>
+</ul>
+<p><strong>ASC4: Commercial Platform Adoption</strong></p>
+<ul>
+<li><strong>Advantages:</strong> Provides access to existing technologies and mature development frameworks, potentially reducing initial development effort and accelerating prototyping.</li>
+<li><strong>Limitations:</strong> May introduce vendor dependency, licensing costs, customization constraints, and compatibility limitations. Access to lower-level interfaces or internal platform components may also be restricted.</li>
+<li><strong>Trade-off:</strong> Provides faster access to existing capabilities at the expense of some technological independence and customization flexibility.</li>
+</ul>
+<h4 id="344-selection-of-preferred-alternative-solution">3.4.4 Selection of Preferred Alternative Solution</h4>
+<p>Based on the preliminary comparative assessment and trade-offs, ASC3 is selected as the preferred alternative solution class.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Alternative Solution Class</th>
+<th>Selection</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">ASC1</span></td>
+<td>Project-Specific Development</td>
+<td>Not Preferred</td>
+<td>Maintains a project-oriented development approach, with limited reuse and potential duplication of engineering effort across projects.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ASC2</span></td>
+<td>Standardized Robotic Platform</td>
+<td>Not Preferred</td>
+<td>Improves consistency and reuse but may constrain flexibility when research projects require substantially different hardware, software, or multi-agent configurations.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ASC3</span></td>
+<td>Modular and Extensible Robotic Architecture</td>
+<td><strong>Preferred</strong></td>
+<td>Provides a balance of reusability, modularity, scalability, technology integration, and flexibility while supporting individual robotic platforms, multi-agent applications, research data acquisition, and fleet-level management.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ASC4</span></td>
+<td>Commercial Platform Adoption</td>
+<td>Alternative Option</td>
+<td>May reduce initial development effort and accelerate prototyping, but can introduce vendor dependency and limitations in customization and research flexibility.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="345-selection-rationale">3.4.5 Selection Rationale</h4>
+<p>ASC3 is selected because it provides a flexible architectural approach that can accommodate different robotic hardware and software configurations while retaining common interfaces and reusable components.</p>
+<p>The selection is supported by the following considerations:</p>
+<ol>
+<li><strong>Hardware and Software Reusability:</strong> Hardware modules and software components can be reused across multiple research projects, reducing duplicated development effort.</li>
+<li><strong>Modularity and Extensibility:</strong> Components can be independently selected, replaced, modified, or extended without requiring substantial redesign of the entire system.</li>
+<li><strong>Scalability:</strong> The architecture can accommodate additional hardware modules, software capabilities, and multi-agent functionality as research requirements evolve.</li>
+<li><strong>Technology Integration:</strong> Standardized interfaces and modular integration mechanisms can facilitate the adoption of new sensors, actuators, controllers, communication modules, and software technologies.</li>
+<li><strong>Research Flexibility:</strong> Different robotic applications can be developed by selecting and configuring appropriate components rather than developing entirely new platforms.</li>
+<li><strong>Multi-Agent System Support:</strong> Reusable communication, coordination, and system-management capabilities can reduce the effort required to develop and maintain multi-agent robotic systems.</li>
+<li><strong>Research Data Acquisition and Management:</strong> Integrated data logging and synchronization tools support systematic acquisition and analysis of experimental measurements across multi-agent operations.</li>
+<li><strong>Fleet Deployment and Energy Management:</strong> Fleet-level capabilities can support robot deployment planning, battery-status monitoring, charging-resource allocation, and operational reassignment when robots become unavailable.</li>
+<li><strong>Long-Term Maintainability:</strong> Modular components can simplify troubleshooting, maintenance, upgrades, and technology replacement.</li>
+</ol>
+<p>The selection is a preliminary business-level decision. It identifies the preferred solution class but does not prescribe a detailed system architecture or specific technologies.</p>
+<h4 id="346-addressing-organizational-problems">3.4.6 Addressing Organizational Problems</h4>
+<p>The preferred solution class is expected to address the identified organizational problems as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem ID</th>
+<th>Organizational Problem</th>
+<th>Proposed Approach</th>
+<th>Expected Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">BP1</span></td>
+<td>Project-Specific Hardware Architecture</td>
+<td>Establish reusable hardware modules and configurable robotic platform architectures.</td>
+<td>Reduce hardware redesign and improve component reuse across research projects.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BP2</span></td>
+<td>Complexity of Multi-Agent Robotic Systems</td>
+<td>Establish reusable multi-agent software modules, fleet-management capabilities, research data acquisition mechanisms, and support for cooperative robotic applications.</td>
+<td>Reduce the complexity and effort required to develop, deploy, coordinate, monitor, and maintain multi-agent systems, manage fleet energy resources, execute cooperative applications, and acquire operational research data.</td>
+</tr>
+<tr>
+<td><span class="id-badge">BP3</span></td>
+<td>Difficulty in Technology Integration</td>
+<td>Establish standardized hardware and software interfaces with modular and extensible integration mechanisms.</td>
+<td>Simplify technology integration and improve interoperability between system components.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="347-implementation-direction">3.4.7 Implementation Direction</h4>
+<p>The preferred solution should be explored through four complementary architectural areas:</p>
+<ul>
+<li><strong>Modular Hardware Architecture:</strong> Provides reusable hardware components, defined interfaces, and configurable robotic platforms.</li>
+<li><strong>Reusable Software Architecture:</strong> Provides common software modules, hardware abstraction, reusable control components, and communication interfaces.</li>
+<li><strong>Multi-Agent Architecture:</strong> Provides reusable mechanisms for robot-to-robot communication, distributed coordination, task allocation, decentralized control, and execution of cooperative applications (such as region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization).</li>
+<li><strong>Research Data Acquisition and Management Architecture:</strong> Provides mechanisms for synchronizing, logging, storing, and retrieving telemetry and operational measurement data from robots and fleet infrastructure for research evaluation.</li>
+</ul>
+<p>These areas should be connected through clearly defined interfaces and integration mechanisms. Fleet-level functions may be implemented through centralized, distributed, or hybrid management, depending on mission requirements, communication constraints, and the desired level of autonomy. For example, a fleet-management function may collect battery status from each robot, estimate fleet energy availability, assign charging resources, and update robot deployment plans.</p>
+<p>The architecture should not assume that every robot requires a dedicated charger. Charging infrastructure may use individual chargers, multi-port charging stations, scheduled shared chargers, or battery swapping. The selection should be made during later system definition based on battery characteristics, charging time, mission duration, required availability, infrastructure capacity, and applicable safety requirements.</p>
+<p>Their detailed architecture, technologies, protocols, and implementation methods will be determined during subsequent system definition and design activities.</p>
+<h4 id="348-conclusion">3.4.8 Conclusion</h4>
+<p>The Business Analysis Process identified three organizational problems: project-specific hardware architecture (BP1), complexity of multi-agent robotic systems (BP2), and difficulty in technology integration (BP3). These problems indicate a need for greater hardware and software reusability, modularity, interoperability, scalability, and maintainability.</p>
+<p>Four alternative solution classes were considered: project-specific development, a standardized robotic platform, a modular and extensible robotic architecture, and commercial platform adoption. Based on the preliminary comparison, the Modular and Extensible Robotic Architecture (ASC3) is selected as the preferred solution class.</p>
+<p>ASC3 offers a balance between common interfaces and research flexibility. It provides a basis for reusable hardware and software components, extensible technology integration, multi-agent capabilities, research data acquisition and management, and fleet-level deployment and energy management. This includes monitoring battery status across robots, coordinating charging resources, and maintaining an overview of fleet availability while allowing configurations to be adapted to different research requirements.</p>
+<p>This selection establishes the direction for subsequent system definition and design. Detailed stakeholder needs, system requirements, architecture, technologies, interfaces, and implementation methods should be developed and evaluated in those later activities.</p>
+<h2 id="4-key-information-items">4. Key Information Items</h2>
+<h3 id="41-operational-concept">4.1 Operational Concept</h3>
+<p>The operational concept describes how the proposed modular and extensible robotic architecture will be used to support the organization's research and development activities, including individual robotic platforms and multi-agent robotic systems.</p>
+<p>The organization will use the proposed approach to configure, develop, integrate, deploy, and operate robotic platforms according to the requirements of different research projects.</p>
+<p>The operational concept includes the following activities:</p>
+<ol>
+<li>Define research objectives, mission requirements, and required robotic capabilities.</li>
+<li>Identify suitable existing hardware modules, software components, and robotic platform configurations for the project.</li>
+<li>Select and configure reusable hardware modules and robotic platform components according to project requirements.</li>
+<li>Design and develop new hardware or software modules when existing components cannot adequately satisfy the required capabilities or project-specific requirements.</li>
+<li>Develop, adapt, or reuse software components, control algorithms, and communication capabilities.</li>
+<li>Integrate newly developed, existing, and acquired hardware and software components through defined interfaces.</li>
+<li>Verify component functionality and validate the integrated robotic system.</li>
+<li>Deploy individual robots or multi-agent robotic systems in the target environment.</li>
+<li>Execute assigned robotic missions using appropriate centralized or decentralized coordination mechanisms.</li>
+<li>Monitor robot health, battery status, communication connectivity, mission progress, and operational availability.</li>
+<li>Acquire, synchronize, log, store, and retrieve operational measurements, sensor telemetry, and system states to support research evaluation and experimental validation.</li>
+<li>Manage fleet energy availability, charging resources, and battery replacement when required.</li>
+<li>Maintain and reconfigure robotic platforms to support changing research objectives and mission requirements.</li>
+</ol>
+<p>The operational concept should accommodate different robotic configurations, communication technologies, coordination strategies, research applications (including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization), research data acquisition requirements, and fleet-management approaches according to project requirements.</p>
+<p>Newly developed modules should, where practical, follow the established modular architecture and interfaces to facilitate future reuse, integration, and extension across research projects.</p>
+<h3 id="42-acquisition-concept">4.2 Acquisition Concept</h3>
+<p>The acquisition concept describes how the organization may obtain, develop, reuse, or integrate the hardware, software, technologies, and supporting resources required to establish the proposed robotic development architecture.</p>
+<p>Based on the preferred Modular and Extensible Robotic Architecture (ASC3), the organization should consider a combination of internal development, reuse of existing components, and acquisition of external technologies.</p>
+<p>The acquisition approach may include:</p>
+<ol>
+<li><strong>Internal Development:</strong> Design and develop robotic hardware modules, embedded systems, reusable software components, and multi-agent capabilities according to research requirements.</li>
+<li><strong>Component Reuse:</strong> Identify and reuse suitable hardware modules, software components, and existing technologies from previous research projects.</li>
+<li><strong>External Technology Acquisition:</strong> Obtain sensors, actuators, controllers, communication modules, batteries, charging equipment, and other components from external suppliers where appropriate.</li>
+<li><strong>Commercial Technology Adoption:</strong> Evaluate existing commercial robotic platforms, development frameworks, and software solutions when they provide suitable capabilities.</li>
+<li><strong>Integration and Customization:</strong> Adapt and integrate acquired or reused components through standardized interfaces to satisfy project-specific requirements.</li>
+</ol>
+<p>Acquisition decisions should consider technical suitability, compatibility, interoperability, modularity, availability, cost, maintainability, and long-term research flexibility.</p>
+<p>The specific procurement strategy, suppliers, technologies, and acquisition arrangements will be determined during subsequent system definition and implementation planning.</p>
+<h3 id="43-deployment-concept">4.3 Deployment Concept</h3>
+<p>The deployment concept describes how developed robotic platforms and multi-agent robotic systems will be configured, prepared, integrated, and introduced into their intended research or operational environments.</p>
+<p>Deployment may involve individual robotic platforms or multiple robots operating as a coordinated fleet.</p>
+<p>The preliminary deployment approach includes:</p>
+<ol>
+<li>Configure robotic platforms using appropriate hardware modules, software components, and system parameters.</li>
+<li>Install and integrate required sensors, actuators, embedded controllers, and communication modules.</li>
+<li>Configure communication networks, robot identification, and coordination mechanisms.</li>
+<li>Verify system functionality and confirm operational readiness before deployment.</li>
+<li>Prepare the target operating environment, including necessary infrastructure, communication facilities, and charging resources.</li>
+<li>Deploy robots according to mission requirements, operational constraints, and resource availability.</li>
+<li>Monitor robot availability, battery status, communication connectivity, and mission progress during operation.</li>
+<li>Reassign robots or modify deployment configurations when operational conditions change.</li>
+</ol>
+<p>For multi-agent operations, deployment planning should consider the number of available robots, mission requirements, communication coverage, energy availability, and shared infrastructure.</p>
+<p>Charging infrastructure may use individual chargers, multi-port charging stations, scheduled shared chargers, or battery-swapping arrangements, depending on operational requirements and resource availability.</p>
+<p>The specific deployment procedures, infrastructure configuration, and operational arrangements will be defined during subsequent system definition and deployment planning.</p>
+<hr>
+<p><strong>End of Business Analysis Process Worksheet — Revision 2.2</strong></p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js"></script>
+</body>
+</html>

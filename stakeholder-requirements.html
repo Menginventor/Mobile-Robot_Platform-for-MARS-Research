@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stakeholder Needs and Requirements Definition Process Worksheet — Rev 2.2 | MARS Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MARS</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="business-analysis.html">01 Business Analysis</a>
+          <a href="stakeholder-requirements.html" class="active">02 Stakeholder Req.</a>
+          <a href="system-requirements.html">03 System Req. (SyRS)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/stakeholder-requirements.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn btn-primary" type="button" title="Render clean A4 PDF via browser Print / Save as PDF">⬇ Render PDF</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-general">1. General</a></li>
+          <li><a class="toc-level-3" href="#11-purpose">1.1 Purpose</a></li>
+          <li><a class="toc-level-3" href="#12-outcomes">1.2 Outcomes</a></li>
+          <li><a class="toc-level-3" href="#13-preliminary-information">1.3 Preliminary Information</a></li>
+          <li><a class="toc-level-4" href="#131-preliminary-life-cycle-concepts">1.3.1 Preliminary Life-Cycle Concepts</a></li>
+          <li><a class="toc-level-2" href="#2-activities">2. Activities</a></li>
+          <li><a class="toc-level-3" href="#21-identify-stakeholders">2.1 Identify Stakeholders</a></li>
+          <li><a class="toc-level-4" href="#objective">Objective</a></li>
+          <li><a class="toc-level-4" href="#211-stakeholder-identification">2.1.1 Stakeholder Identification</a></li>
+          <li><a class="toc-level-4" href="#212-stakeholder-involvement-throughout-the-life-cycle">2.1.2 Stakeholder Involvement Throughout the Life Cycle</a></li>
+          <li><a class="toc-level-3" href="#22-analyze-stakeholder-interests-and-influence">2.2 Analyze Stakeholder Interests and Influence</a></li>
+          <li><a class="toc-level-4" href="#objective-1">Objective</a></li>
+          <li><a class="toc-level-4" href="#221-stakeholder-analysis">2.2.1 Stakeholder Analysis</a></li>
+          <li><a class="toc-level-3" href="#23-define-stakeholder-needs">2.3 Define Stakeholder Needs</a></li>
+          <li><a class="toc-level-4" href="#231-context-of-use">2.3.1 Context of Use</a></li>
+          <li><a class="toc-level-4" href="#232-identify-stakeholder-needs">2.3.2 Identify Stakeholder Needs</a></li>
+          <li><a class="toc-level-4" href="#233-prioritize-and-down-select-stakeholder-needs">2.3.3 Prioritize and Down-Select Stakeholder Needs</a></li>
+          <li><a class="toc-level-4" href="#234-consolidated-stakeholder-needs">2.3.4 Consolidated Stakeholder Needs</a></li>
+          <li><a class="toc-level-4" href="#235-define-stakeholder-needs-and-rationale">2.3.5 Define Stakeholder Needs and Rationale</a></li>
+          <li><a class="toc-level-4" href="#236-define-representative-scenarios">2.3.6 Define Representative Scenarios</a></li>
+          <li><a class="toc-level-4" href="#237-stakeholder-requirements">2.3.7 Stakeholder Requirements</a></li>
+          <li><a class="toc-level-3" href="#24-system-constraints">2.4 System Constraints</a></li>
+          <li><a class="toc-level-3" href="#25-critical-performance-measures">2.5 Critical Performance Measures</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-02 / StRS</span>
+            <span class="rev-pill">Revision 2.2 · Working Draft</span>
+          </div>
+          <h1>Stakeholder Needs and Requirements Definition Process Worksheet</h1>
+          <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 2.2 (Working Draft)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-02</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/stakeholder-requirements.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-general">1. General</a></li>
+          <li class="toc-p-3"><a href="#11-purpose">1.1 Purpose</a></li>
+          <li class="toc-p-3"><a href="#12-outcomes">1.2 Outcomes</a></li>
+          <li class="toc-p-3"><a href="#13-preliminary-information">1.3 Preliminary Information</a></li>
+          <li class="toc-p-2"><a href="#2-activities">2. Activities</a></li>
+          <li class="toc-p-3"><a href="#21-identify-stakeholders">2.1 Identify Stakeholders</a></li>
+          <li class="toc-p-3"><a href="#22-analyze-stakeholder-interests-and-influence">2.2 Analyze Stakeholder Interests and Influence</a></li>
+          <li class="toc-p-3"><a href="#23-define-stakeholder-needs">2.3 Define Stakeholder Needs</a></li>
+          <li class="toc-p-3"><a href="#24-system-constraints">2.4 System Constraints</a></li>
+          <li class="toc-p-3"><a href="#25-critical-performance-measures">2.5 Critical Performance Measures</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-general">1. General</h2>
+<h3 id="11-purpose">1.1 Purpose</h3>
+<p>The Stakeholder Needs and Requirements Definition Process identifies, analyzes, and documents stakeholders’ needs, expectations, and concerns about a system or capability throughout its life cycle.</p>
+<p>This process establishes an understanding of:</p>
+<ul>
+<li>Who the stakeholders are and how they relate to the system.</li>
+<li>What stakeholders need and expect from the system.</li>
+<li>The operational context and environments in which the system will be used.</li>
+<li>Constraints and conditions that may influence the system or its life cycle.</li>
+<li>The stakeholder requirements that the system must satisfy.</li>
+</ul>
+<p>The process provides a basis for defining system requirements and helps ensure that the resulting system addresses stakeholder needs and achieves its intended purpose.</p>
+<h3 id="12-outcomes">1.2 Outcomes</h3>
+<p>The expected outcomes of this process are:</p>
+<ol>
+<li><strong>Stakeholder identified:</strong> Stakeholders are identified, classified, and documented, including their interests and life-cycle involvement (Section 2.1).</li>
+<li><strong>Operational context defined:</strong> The context of use and operational concepts are defined across relevant life-cycle stages, including CONOPS and representative scenarios (Section 2.3.1 &amp; Section 2.3.6).</li>
+<li><strong>System constraints identified:</strong> Constraints affecting system capabilities, development, manufacturing, and operation are defined and documented (Section 2.4).</li>
+<li><strong>Stakeholder needs identified:</strong> Stakeholder needs, expectations, and concerns are elicited, analyzed, consolidated (DSN-01 to DSN-24), and documented (Section 2.3.2 to Section 2.3.5).</li>
+<li><strong>Stakeholder requirements defined and prioritized:</strong> Needs are transformed into clear, verifiable stakeholder requirements (STR-01 to STR-32) and prioritized according to importance (Section 2.3.7).</li>
+<li><strong>Critical performance measures defined:</strong> Measures (CPM-01 to CPM-07) are established to evaluate system performance and effectiveness against stakeholder expectations (Section 2.5).</li>
+<li><strong>Stakeholder agreement established:</strong> Stakeholders have reviewed and formally validated the baseline requirements, system constraints, and performance measures.</li>
+<li><strong>Traceability established:</strong> Traceability between stakeholder needs, stakeholder requirements, operational concepts, scenarios, system constraints, and critical performance measures is documented to support requirements verification and change-impact analysis.</li>
+</ol>
+<p><strong>Current worksheet status:</strong> Stakeholder identification, operational context, preliminary stakeholder needs, prioritization, consolidated stakeholder needs (DSN-01 to DSN-24), representative scenarios, stakeholder requirements (STR-01 to STR-32), system constraints (SC-01 to SC-05), and critical performance measures (CPM-01 to CPM-07) have been documented. Stakeholder review, validation, and formal baseline agreement remain pending.</p>
+<h3 id="13-preliminary-information">1.3 Preliminary Information</h3>
+<p>Refer to <em>Business Analysis Process Worksheet — Mobile Robot Platform for Multi-Agent Robotic System Research, Revision 2.2</em> for the preliminary Business Analysis information used as the basis for this worksheet.</p>
+<h4 id="131-preliminary-life-cycle-concepts">1.3.1 Preliminary Life-Cycle Concepts</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Life-Cycle Stage</th>
+<th>Preliminary Concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">LC1</span></td>
+<td>Concept Development</td>
+<td>Identify research opportunities, mission needs, and required system capabilities.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC2</span></td>
+<td>System Development</td>
+<td>Define and develop modular hardware, reusable software components, and the overall system architecture.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC3</span></td>
+<td>Integration</td>
+<td>Integrate hardware modules, embedded systems, communication interfaces, and software components.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC4</span></td>
+<td>Verification and Validation</td>
+<td>Verify individual components and validate the integrated robotic system against its requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC5</span></td>
+<td>Deployment</td>
+<td>Configure, install, and prepare robotic platforms for experimental or operational use.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC6</span></td>
+<td>Operation</td>
+<td>Use robotic platforms to conduct research experiments and execute assigned missions.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC7</span></td>
+<td>Maintenance</td>
+<td>Perform hardware repairs, software updates, troubleshooting, and component replacement.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC8</span></td>
+<td>Evolution and Upgrade</td>
+<td>Incorporate new technologies, improve existing capabilities, and adapt platforms to changing requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC9</span></td>
+<td>Retirement</td>
+<td>Decommission obsolete components or systems while retaining reusable components where appropriate.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-activities">2. Activities</h2>
+<h3 id="21-identify-stakeholders">2.1 Identify Stakeholders</h3>
+<h4 id="objective">Objective</h4>
+<p>Identify individuals, organizations, groups, and other entities that have an interest in, influence on, or are affected by the system throughout its life cycle.</p>
+<h4 id="211-stakeholder-identification">2.1.1 Stakeholder Identification</h4>
+<p>Based on the organizational context and preliminary life-cycle concepts established during Business Analysis, the following stakeholder groups have been initially identified.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stakeholder</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">ST1</span></td>
+<td>Lab Advisor</td>
+<td>Provides research direction, technical guidance, and supervision. Reviews research objectives, technical approaches, and project outcomes.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST2</span></td>
+<td>Project Owner</td>
+<td>Defines project objectives, establishes project priorities, allocates resources, and is responsible for achieving project outcomes.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST3</span></td>
+<td>Engineer</td>
+<td>Designs, develops, integrates, tests, deploys, and maintains robotic hardware and software components.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST4</span></td>
+<td>Operator</td>
+<td>Operates the robotic platform during research experiments and missions, monitors its operation, and performs routine operational activities.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST5</span></td>
+<td>External Collaborator</td>
+<td>An individual or organization outside the organization that participates in research collaboration, technology development, system integration, or other project-related activities.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="212-stakeholder-involvement-throughout-the-life-cycle">2.1.2 Stakeholder Involvement Throughout the Life Cycle</h4>
+<p>The matrix shows preliminary potential involvement. Actual participation depends on project responsibilities, collaboration arrangements, and the selected solution. A check mark indicates potential involvement, not mandatory participation in every project.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th style="text-align: center;">LC1 Con Dev</th>
+<th style="text-align: center;">LC2 Sys Dev</th>
+<th style="text-align: center;">LC3 Integration</th>
+<th style="text-align: center;">LC4 V&amp;V</th>
+<th style="text-align: center;">LC5 Deploy</th>
+<th style="text-align: center;">LC6 Op</th>
+<th style="text-align: center;">LC7 Maintenance</th>
+<th style="text-align: center;">LC8 Evo &amp; Upgrade</th>
+<th style="text-align: center;">LC9 Retire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab Advisor</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Project Owner</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Engineer</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Operator</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td class="wrap-col">External Collaborator</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓*</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>*External Collaborator involvement in LC3 is included because SCN-03 allows external collaborators to contribute to integration. Confirm this with the project team.</p>
+<h3 id="22-analyze-stakeholder-interests-and-influence">2.2 Analyze Stakeholder Interests and Influence</h3>
+<h4 id="objective-1">Objective</h4>
+<p>Analyze stakeholder interests, influence, and concerns to understand how each stakeholder may affect or be affected by the system throughout its life cycle.</p>
+<h4 id="221-stakeholder-analysis">2.2.1 Stakeholder Analysis</h4>
+<p>The following is a preliminary analysis based on the stakeholder groups identified in Section 2.1. Validate it with the actual stakeholders.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stakeholder Role</th>
+<th>Influence on the System</th>
+<th>Interests and Concerns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">ST1</span></td>
+<td>Lab Advisor</td>
+<td>Provides research direction and technical guidance; influences research and technical decisions.</td>
+<td>Research contribution, technical feasibility, research quality, and achievement of research objectives.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST2</span></td>
+<td>Project Owner</td>
+<td>Defines project objectives, establishes priorities, allocates resources, and makes project-level decisions.</td>
+<td>Project outcomes, budget, schedule, resource utilization, and achievement of project objectives.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST3</span></td>
+<td>Engineer</td>
+<td>Influences system architecture, hardware and software design, integration, and implementation decisions.</td>
+<td>Modularity, reusability, interoperability, maintainability, scalability, and technical feasibility.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST4</span></td>
+<td>Operator</td>
+<td>Influences operational activities through system use and feedback.</td>
+<td>Ease of operation, accessibility, system compatibility, and safe operation.</td>
+</tr>
+<tr>
+<td><span class="id-badge">ST5</span></td>
+<td>External Collaborator</td>
+<td>Influences system development and operation through external expertise, collaboration, and technology contributions.</td>
+<td>Compatibility, interoperability, integration, information exchange, and collaboration requirements.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23-define-stakeholder-needs">2.3 Define Stakeholder Needs</h3>
+<h4 id="231-context-of-use">2.3.1 Context of Use</h4>
+<h5 id="objective-2">Objective</h5>
+<p>Define the context in which the system is intended to be used, considering the preliminary CONOPS, life-cycle concepts, operational activities, and operating environments established during Business Analysis.</p>
+<h5 id="2311-context-of-use-based-on-operational-concept">2.3.1.1 Context of Use Based on Operational Concept</h5>
+<p>The proposed modular and extensible robotic architecture is intended to support research and development involving individual robotic platforms and multi-agent robotic systems.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Operational Activity</th>
+<th>Context of Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">OC1</span></td>
+<td>Requirement Definition</td>
+<td>Identify research objectives, mission requirements, and required robotic capabilities for each project.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC2</span></td>
+<td>Platform Configuration</td>
+<td>Select and configure reusable hardware modules and platform components according to project requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC3</span></td>
+<td>Software Development and Integration</td>
+<td>Develop, adapt, or reuse software components, control algorithms, and communication capabilities.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC4</span></td>
+<td>System Integration</td>
+<td>Integrate hardware and software components through defined interfaces.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC5</span></td>
+<td>System Verification and Validation</td>
+<td>Verify component functionality and validate the integrated robotic system against its requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC6</span></td>
+<td>Deployment</td>
+<td>Prepare and deploy individual robots or multi-agent robotic systems in the target environment.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC7</span></td>
+<td>Mission Execution</td>
+<td>Execute robotic tasks across supported application domains, including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization, using appropriate centralized or decentralized control and coordination mechanisms. Relevant operational measurements and system-state data are acquired, synchronized, recorded, stored, and made accessible for research evaluation.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC8</span></td>
+<td>Fleet Monitoring</td>
+<td>Monitor robot health, battery status, communication connectivity, mission progress, and operational availability.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC9</span></td>
+<td>Energy and Charging Management</td>
+<td>Estimate fleet energy availability, assign robots to available charging resources, manage charging schedules, and identify robots that need charging or battery replacement.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC10</span></td>
+<td>Fleet Deployment and Reassignment</td>
+<td>Assign and reassign available robots according to mission requirements, energy status, and resource availability.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC11</span></td>
+<td>Maintenance and Fault Management</td>
+<td>Diagnose faults, perform maintenance, replace defective or depleted components, and return robots to service after repair, component replacement, or charging.</td>
+</tr>
+<tr>
+<td><span class="id-badge">OC12</span></td>
+<td>System Reconfiguration</td>
+<td>Modify hardware configurations, software components, fleet parameters, or deployment plans to support changing research requirements.</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="2312-context-of-use-across-the-life-cycle">2.3.1.2 Context of Use Across the Life Cycle</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Life-Cycle Stage</th>
+<th>Context of Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">LC1</span></td>
+<td>Concept Development</td>
+<td>Identify research opportunities, mission needs, and required system capabilities.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC2</span></td>
+<td>System Development</td>
+<td>Design and develop modular hardware, reusable software components, and the overall system architecture. New modules may be developed when existing capabilities are insufficient.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC3</span></td>
+<td>Integration</td>
+<td>Integrate hardware modules, embedded systems, communication interfaces, and software components.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC4</span></td>
+<td>Verification and Validation</td>
+<td>Verify individual components and validate the integrated robotic system against its requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC5</span></td>
+<td>Deployment</td>
+<td>Configure, install, and prepare robotic platforms for experimental or operational use.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC6</span></td>
+<td>Operation</td>
+<td>Use robotic platforms to conduct research experiments and execute assigned missions.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC7</span></td>
+<td>Maintenance</td>
+<td>Perform hardware repairs, software updates, troubleshooting, and component replacement.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC8</span></td>
+<td>Evolution and Upgrade</td>
+<td>Incorporate new technologies, improve existing capabilities, and adapt platforms to changing requirements.</td>
+</tr>
+<tr>
+<td><span class="id-badge">LC9</span></td>
+<td>Retirement</td>
+<td>Decommission obsolete components or systems while retaining reusable components where appropriate.</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="2313-operating-environment">2.3.1.3 Operating Environment</h5>
+<p>The proposed modular and extensible robotic architecture is intended to support robotic hardware and software development, system integration, experimental validation, and multi-agent robotic research.</p>
+<p>The system will be used in laboratory development environments and in target environments where robotic experiments and missions are conducted.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Description and Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">Development Environment</td>
+<td>Laboratory environment equipped with engineering resources for designing and developing robotic hardware modules, embedded systems, software components, communication capabilities, and multi-agent coordination mechanisms.</td>
+</tr>
+<tr>
+<td class="wrap-col">Integration and Testing Environment</td>
+<td>Laboratory and experimental facilities used to integrate hardware modules, sensors, actuators, embedded controllers, communication interfaces, and software components. These environments support component-level testing, system integration, verification, and validation.</td>
+</tr>
+<tr>
+<td class="wrap-col">Operational Environment</td>
+<td>Experimental environments in which individual robots or multiple robots perform assigned research missions. These may include region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization. The environment may contain obstacles, restricted areas, uneven terrain, and other conditions relevant to the experimental mission.</td>
+</tr>
+<tr>
+<td class="wrap-col">Communication Environment</td>
+<td>Communication infrastructure supporting information exchange between individual robots and supporting systems. The architecture should accommodate different communication technologies and configurations according to research requirements, including robot-to-robot communication and distributed coordination.</td>
+</tr>
+<tr>
+<td class="wrap-col">Infrastructure and Resources</td>
+<td>Supporting resources required for robotic development and operation, including electrical power, batteries, charging equipment, shared charging resources, laboratory facilities, storage, and maintenance equipment. Multi-robot experiments may require coordination of shared resources such as charging stations and provisions for battery module replacement.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The operating environment may vary between research projects depending on the robotic platform configuration, mission objectives, experimental conditions, and selected technologies. The architecture is intended to accommodate different environments and configurations without requiring substantial redesign of the entire system.</p>
+<h5 id="2314-usersystem-interactions">2.3.1.4 User–System Interactions</h5>
+<p>This preliminary description identifies where users interact with the robotic platform across its life cycle. It is based on the operational concepts and scenarios in this worksheet. The specific commands, information displays, alerts, and response procedures have not yet been defined and require stakeholder review.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>User or Stakeholder</th>
+<th>Interaction Context</th>
+<th>User Action or Input</th>
+<th>System Activity or Response</th>
+<th>Related Concept or Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">UI-01</span></td>
+<td>Operator</td>
+<td>Mission execution</td>
+<td>Operates the platform during an experiment or mission. The specific commands and control method remain to be defined.</td>
+<td>Executes robotic tasks using the selected centralized or decentralized control and coordination approach.</td>
+<td>OC7; SCN-06, SCN-11–SCN-13</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-02</span></td>
+<td>Operator</td>
+<td>Fleet monitoring</td>
+<td>Monitors the mission and robot status. The status information presented to the operator remains to be defined.</td>
+<td>Monitors robot health, battery status, communication connectivity, mission progress, and operational availability.</td>
+<td>OC8; SCN-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-03</span></td>
+<td>Operator</td>
+<td>Energy and charging management</td>
+<td>Participates in charging or battery replacement activities as required. The operator’s specific role and any system prompts remain to be defined.</td>
+<td>Supports monitoring of energy availability and coordination of charging resources, schedules, or battery replacement.</td>
+<td>OC9; SCN-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-04</span></td>
+<td>Operator</td>
+<td>Fleet deployment and reassignment</td>
+<td>Participates in deployment or reassignment decisions. The decision authority and interaction method remain to be defined.</td>
+<td>Supports assigning or reassigning available robots according to mission requirements, energy status, and resource availability.</td>
+<td>OC10; SCN-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-05</span></td>
+<td>Operator and Engineer</td>
+<td>Maintenance and fault management</td>
+<td>Performs or supports troubleshooting, maintenance, and return-to-service activities. The diagnostic information and procedures remain to be defined.</td>
+<td>Supports fault diagnosis and maintenance activities; the specific diagnostic and recovery functions remain to be defined.</td>
+<td>OC11; SCN-08</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-06</span></td>
+<td>Engineer</td>
+<td>Platform configuration and integration</td>
+<td>Selects and configures platform components, and develops, adapts, or integrates software and hardware modules.</td>
+<td>Provides the platform and component interfaces used for configuration and integration. The interface details remain to be defined.</td>
+<td>OC2–OC4; SCN-02–SCN-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-07</span></td>
+<td>Engineer</td>
+<td>System reconfiguration and upgrade</td>
+<td>Changes hardware configurations, software components, fleet parameters, or deployment plans to address changing research requirements.</td>
+<td>Supports reconfiguration and integration of updated capabilities. The specific procedures and constraints remain to be defined.</td>
+<td>OC12; SCN-09</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-08</span></td>
+<td>Lab Advisor and Project Owner, with Engineer input</td>
+<td>Research and requirement definition</td>
+<td>Establishes research objectives and identifies required platform capabilities; Engineers assess existing capabilities and gaps.</td>
+<td>The platform’s role in capturing or managing these inputs has not been defined.</td>
+<td>OC1; SCN-01</td>
+</tr>
+<tr>
+<td><span class="id-badge">UI-09</span></td>
+<td>External Collaborator, where applicable</td>
+<td>Collaborative development or integration</td>
+<td>Participates in research collaboration, technology development, or system integration. The access and interaction arrangements remain to be defined.</td>
+<td>Supports the relevant platform collaboration or integration activities; specific access and information-sharing functions remain to be defined.</td>
+<td>Stakeholder ST5; SCN-03</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="232-identify-stakeholder-needs">2.3.2 Identify Stakeholder Needs</h4>
+<p>The needs below are preliminary statements. Business Analysis references are retained as supplied; references to trade-space factors (e.g., Platform Ownership and Information Access, Cost-Effectiveness, Usability, Operational Safety, Adaptability) reflect supporting business-analysis considerations.</p>
+<h5 id="st1-lab-advisor">ST1 – Lab Advisor</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need ID</th>
+<th>Stakeholder Need</th>
+<th>Traceability to Business Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SN-ST1-01</span></td>
+<td>Achieve the laboratory’s main research goals through the robotic platform.</td>
+<td>BO1, BO2</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-02</span></td>
+<td>Maintain technological readiness to explore new concepts.</td>
+<td>FC6, LC8</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-03</span></td>
+<td>Support cross-disciplinary research through technology integration.</td>
+<td>FC6</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-04</span></td>
+<td>Maintain ownership and control of the laboratory’s robotic hardware.</td>
+<td>Platform Ownership and Information Access*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-05</span></td>
+<td>Maintain access to the system’s Bill of Materials (BoM).</td>
+<td>Platform Ownership and Information Access*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-06</span></td>
+<td>Maintain access to the system’s source code and software.</td>
+<td>Platform Ownership and Information Access*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-07</span></td>
+<td>Maintain access to technical documentation and system information.</td>
+<td>Platform Ownership and Information Access*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-08</span></td>
+<td>Ensure research continuity across student cohorts through standardized platform architecture and documentation.</td>
+<td>BO1, LC8, FC7</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-09</span></td>
+<td>Maintain identifiable versions of software and system configurations used in research experiments to support reproducibility.</td>
+<td>FC7, FC10</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="st2-project-owner">ST2 – Project Owner</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need ID</th>
+<th>Stakeholder Need</th>
+<th>Traceability to Business Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SN-ST2-01</span></td>
+<td>Fulfil the defined research requirements.</td>
+<td>BO1, BO2, OC1</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-02</span></td>
+<td>Reuse existing robotic hardware components across research projects.</td>
+<td>BP1, FC1, FC2</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-03</span></td>
+<td>Reuse existing software components across research projects.</td>
+<td>FC2, FC3</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-04</span></td>
+<td>Adapt the robotic platform to different research requirements.</td>
+<td>FC1, FC2, Adaptability*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-05</span></td>
+<td>Achieve cost-effective development and deployment of multiple robots within the available project budget.</td>
+<td>BO2, Cost-Effectiveness*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-06</span></td>
+<td>Track resource allocation and deployment metrics across active multi-robot experiments.</td>
+<td>BO2, OC10</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-07</span></td>
+<td>Deploy and coordinate an initial fleet of at least 10 robotic platforms for multi-agent research activities.</td>
+<td>BO2, FC3, FC4</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-08</span></td>
+<td>Require communication and information exchange among robotic units to support multi-robot coordination.</td>
+<td>BO2, BP2, FC3, FC4, Section 3.3.2</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="st3-engineer">ST3 – Engineer</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need ID</th>
+<th>Stakeholder Need</th>
+<th>Traceability to Business Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SN-ST3-01</span></td>
+<td>Easily integrate new sensor modules into the robotic platform.</td>
+<td>BP3, FC5, FC6, OC4</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-02</span></td>
+<td>Easily integrate new actuator modules into the robotic platform.</td>
+<td>BP3, FC5, FC6, OC4</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-03</span></td>
+<td>Access relevant robotic system measurements and operational data for research experimentation, behavioural implementation, and performance analysis.</td>
+<td>BO1, BO2, FC10, OC7</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-04</span></td>
+<td>Support rapid prototyping and debugging of custom control algorithms on physical hardware.</td>
+<td>FC3, OC3, OC5</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="st4-operator">ST4 – Operator</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need ID</th>
+<th>Stakeholder Need</th>
+<th>Traceability to Business Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SN-ST4-01</span></td>
+<td>Easily operate the robotic platform.</td>
+<td>Usability*, OC7, OC8</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-02</span></td>
+<td>Easily maintain the robotic platform.</td>
+<td>FC7, OC11</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-03</span></td>
+<td>Ensure safe operation of the robotic platform and its associated equipment.</td>
+<td>OC6, OC7, OC11, Operational Safety*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-04</span></td>
+<td>Replace a depleted battery module with a compatible charged battery module to return the robot to operation without waiting for recharging.</td>
+<td>FC8, OC9, OC11</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-05</span></td>
+<td>Receive real-time alerts for critical system faults and low-battery thresholds during operations.</td>
+<td>OC8, OC9, Operational Safety*</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-06</span></td>
+<td>Operate the robotic platform in manual and automatic modes, using either individual robots or multiple robots.</td>
+<td>OC7, OC8</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-07</span></td>
+<td>Operate robotic platforms with predictable and controllable movement to execute experimental tasks accurately and consistently.</td>
+<td>BO2, OC7, SCN-06, SCN-11, SCN-12, SCN-13</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-08</span></td>
+<td>Conduct research experiments with sufficient continuous operating duration without frequent interruptions caused by battery depletion.</td>
+<td>OC7, OC9</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="st5-external-collaborator">ST5 – External Collaborator</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need ID</th>
+<th>Stakeholder Need</th>
+<th>Traceability to Business Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SN-ST5-01</span></td>
+<td>Easily use the robotic platform when participating in collaborative activities.</td>
+<td>FC6, OC4, OC6, OC7, Usability*</td>
+</tr>
+</tbody>
+</table></div>
+<p>*References to trade-space factors indicate supporting business-analysis considerations rather than established system capabilities. Stakeholder concerns that are not explicitly established by the Business Analysis remain stakeholder-derived and require confirmation during stakeholder review.</p>
+<h4 id="233-prioritize-and-down-select-stakeholder-needs">2.3.3 Prioritize and Down-Select Stakeholder Needs</h4>
+<p><strong>Preliminary criteria:</strong> Research relevance, operational importance, stakeholder importance, and long-term value.</p>
+<ul>
+<li><strong>P1 – High Priority:</strong> A stakeholder need considered essential to achieving the primary research objectives or enabling the intended operation of the robotic platform.</li>
+<li><strong>P2 – Medium Priority:</strong> A stakeholder need that provides important supporting value but is not considered essential to the initial realization of the platform.</li>
+</ul>
+<p>Prioritization has been performed using the criteria above; actual exclusion or down-selection remains pending stakeholder confirmation. All needs are currently marked “Retain”.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need ID</th>
+<th>Stakeholder Need</th>
+<th style="text-align: center;">Priority</th>
+<th style="text-align: center;">Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SN-ST1-01</span></td>
+<td>Achieve the laboratory’s main research goals.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-02</span></td>
+<td>Maintain technological readiness to explore new concepts.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-03</span></td>
+<td>Support cross-disciplinary research through technology integration.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p2">P2</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-04</span></td>
+<td>Maintain ownership and control of laboratory robotic hardware.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-05</span></td>
+<td>Maintain access to the system’s BoM.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p2">P2</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-06</span></td>
+<td>Maintain access to source code and software.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-07</span></td>
+<td>Maintain access to technical documentation.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p2">P2</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-08</span></td>
+<td>Ensure research continuity across student cohorts through standardized platform architecture and documentation.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST1-09</span></td>
+<td>Maintain identifiable versions of software and system configurations used in research experiments to support reproducibility.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-01</span></td>
+<td>Fulfil the defined research requirements.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-02</span></td>
+<td>Reuse existing robotic hardware components across research projects.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-03</span></td>
+<td>Reuse existing software components across research projects.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-04</span></td>
+<td>Adapt the robotic platform to different research requirements.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-05</span></td>
+<td>Achieve cost-effective development and deployment of multiple robots within the available project budget.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-06</span></td>
+<td>Track resource allocation and deployment metrics across active multi-robot experiments.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-07</span></td>
+<td>Deploy and coordinate an initial fleet of at least 10 robotic platforms for multi-agent research activities.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST2-08</span></td>
+<td>Require communication and information exchange among robotic units to support multi-robot coordination.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-01</span></td>
+<td>Easily integrate new sensor modules into the robotic platform.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-02</span></td>
+<td>Easily integrate new actuator modules into the robotic platform.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-03</span></td>
+<td>Access relevant robotic system measurements and operational data for research experimentation, behavioural implementation, and performance analysis.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST3-04</span></td>
+<td>Support rapid prototyping and debugging of custom control algorithms on physical hardware.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-01</span></td>
+<td>Easily operate the robotic platform.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-02</span></td>
+<td>Easily maintain the robotic platform.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-03</span></td>
+<td>Ensure safe operation of the robotic platform and its associated equipment.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-04</span></td>
+<td>Replace a depleted battery module with a compatible charged battery module to return the robot to operation without waiting for recharging.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-05</span></td>
+<td>Receive real-time alerts for critical system faults and low-battery thresholds during operations.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-06</span></td>
+<td>Operate the robotic platform in manual and automatic modes, using either individual robots or multiple robots.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-07</span></td>
+<td>Operate robotic platforms with predictable and controllable movement to execute experimental tasks accurately and consistently.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST4-08</span></td>
+<td>Conduct research experiments with sufficient continuous operating duration without frequent interruptions caused by battery depletion.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+<tr>
+<td><span class="id-badge">SN-ST5-01</span></td>
+<td>Easily use the robotic platform when participating in collaborative activities.</td>
+<td style="text-align: center;"><span class="priority-badge priority-p2">P2</span></td>
+<td style="text-align: center;">Retain</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="234-consolidated-stakeholder-needs">2.3.4 Consolidated Stakeholder Needs</h4>
+<p>The needs below are grouped into higher-level stakeholder expectations for the current system scope. The grouping preserves traceability to the original needs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consolidated Need ID</th>
+<th>Consolidated Stakeholder Need</th>
+<th>Original Need Traceability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">DSN-01</span></td>
+<td>The robotic platform needs to support the laboratory’s research objectives in multi-agent robotic systems, including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization.</td>
+<td>SN-ST1-01, SN-ST2-01</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-02</span></td>
+<td>The robotic platform needs to accommodate new concepts, emerging technologies, and cross-disciplinary research.</td>
+<td>SN-ST1-02, SN-ST1-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-03</span></td>
+<td>The laboratory needs to retain ownership and control of its robotic platforms and maintain access to their BoM, source code, software, and technical documentation.</td>
+<td>SN-ST1-04, SN-ST1-05, SN-ST1-06, SN-ST1-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-04</span></td>
+<td>The robotic platform needs to support reuse of existing hardware and software components across research projects.</td>
+<td>SN-ST2-02, SN-ST2-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-05</span></td>
+<td>The robotic platform needs to be adaptable to different research requirements without requiring substantial redesign.</td>
+<td>SN-ST2-04</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-06</span></td>
+<td>Development and deployment of multiple robots need to be cost-effective and remain within the available project budget.</td>
+<td>SN-ST2-05</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-07</span></td>
+<td>The robotic platform needs to support straightforward integration of new sensor and actuator modules.</td>
+<td>SN-ST3-01, SN-ST3-02</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-08</span></td>
+<td>The robotic platform needs to be easy for the operator to operate and maintain.</td>
+<td>SN-ST4-01, SN-ST4-02</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-09</span></td>
+<td>The robotic platform and its associated equipment need to support safe operation.</td>
+<td>SN-ST4-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-10</span></td>
+<td>The robotic platform needs to be easy for external collaborators to understand and use during collaborative activities.</td>
+<td>SN-ST5-01</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-11</span></td>
+<td>The robotic platform needs to provide communication and access to operational measurements and data to support multi-robot coordination, research experimentation, behavioural implementation, and performance analysis.</td>
+<td>SN-ST3-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-12</span></td>
+<td>The robotic platform needs to support replacement of depleted battery modules with compatible charged modules and return the affected robot to operational service without waiting for recharging.</td>
+<td>SN-ST4-04</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-13</span></td>
+<td>The robotic platform needs to support manual and automatic operation in single-robot and multi-robot configurations, including operation by one or multiple operators controlling individual robots or groups of robots as appropriate.</td>
+<td>SN-ST4-06</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-14</span></td>
+<td>The robotic platform needs to support the deployment and operation of an initial fleet of at least 10 robots.</td>
+<td>SN-ST2-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-15</span></td>
+<td>The robotic platform needs to support software version control and configuration management to ensure experiment reproducibility.</td>
+<td>SN-ST1-09</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-16</span></td>
+<td>The robotic platform needs to provide a standardized platform architecture and sufficient technical documentation to maintain research continuity across student cohorts and team transitions.</td>
+<td>SN-ST1-08</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-17</span></td>
+<td>The robotic platform needs to support tracking of resource allocation and deployment metrics across active multi-robot experiments.</td>
+<td>SN-ST2-06</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-18</span></td>
+<td>The robotic platform needs to support rapid prototyping and debugging of custom control algorithms on physical hardware.</td>
+<td>SN-ST3-04</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-19</span></td>
+<td>The robotic platform needs to provide real-time alerts for critical system faults and low-battery thresholds during operations.</td>
+<td>SN-ST4-05</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-20</span></td>
+<td>The robotic platform needs to incorporate emergency stop capabilities to halt motion immediately upon operator activation or safety trip.</td>
+<td>SN-ST4-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-21</span></td>
+<td>The robotic platform needs to operate safely in human-shared indoor environments during multi-robot experiments.</td>
+<td>SN-ST4-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-22</span></td>
+<td>The robotic platform needs to provide controllable and predictable movement to support accurate execution of robotic tasks and research experiments.</td>
+<td>SN-ST4-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-23</span></td>
+<td>The robotic platform needs to provide sufficient battery-powered operating duration to support continuous execution of research experiments.</td>
+<td>SN-ST4-08</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-24</span></td>
+<td>The robotic platform needs to support communication and information exchange among robotic units to enable multi-robot coordination.</td>
+<td>SN-ST2-08</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="235-define-stakeholder-needs-and-rationale">2.3.5 Define Stakeholder Needs and Rationale</h4>
+<p>The consolidated stakeholder needs are further described below. The rationale explains why each need matters to the system objectives.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consolidated Need ID</th>
+<th>Defined Stakeholder Need</th>
+<th>Rationale</th>
+<th>Original Need Traceability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">DSN-01</span></td>
+<td>The robotic platform needs to support the laboratory’s research objectives in multi-agent robotic systems, including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization.</td>
+<td>The platform serves as a research foundation for investigating multi-agent coordination, robot-to-robot communication, decentralized control, cooperative manipulation and transportation, cooperative mobility, and multi-agent navigation and localization.</td>
+<td>SN-ST1-01, SN-ST2-01</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-02</span></td>
+<td>The robotic platform needs to accommodate new concepts, emerging technologies, and cross-disciplinary research.</td>
+<td>Research activities may require exploring new technologies and integrating components from different engineering disciplines.</td>
+<td>SN-ST1-02, SN-ST1-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-03</span></td>
+<td>The laboratory needs to retain ownership and control of its robotic platforms and maintain access to their BoM, source code, software, and technical documentation.</td>
+<td>Independent access to system information enables the laboratory to modify, maintain, troubleshoot, reproduce, and further develop its robotic platforms.</td>
+<td>SN-ST1-04, SN-ST1-05, SN-ST1-06, SN-ST1-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-04</span></td>
+<td>The robotic platform needs to support reuse of existing hardware and software components across research projects.</td>
+<td>Reusing components can reduce duplicated development effort, procurement costs, and the time needed to establish new research platforms.</td>
+<td>SN-ST2-02, SN-ST2-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-05</span></td>
+<td>The robotic platform needs to be adaptable to different research requirements without requiring substantial redesign.</td>
+<td>Research projects may require different robot configurations, sensors, actuators, and software capabilities. Adaptability allows the platform to accommodate these variations.</td>
+<td>SN-ST2-04</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-06</span></td>
+<td>Development and deployment of multiple robots need to be cost-effective and remain within the available project budget.</td>
+<td>Multi-agent research requires multiple robotic platforms. Controlling per-robot and fleet costs is important to maximize the number of robots that can be developed and deployed within the available budget.</td>
+<td>SN-ST2-05</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-07</span></td>
+<td>The robotic platform needs to support straightforward integration of new sensor and actuator modules.</td>
+<td>Research applications may require different sensing and actuation capabilities. Straightforward integration reduces engineering effort and supports hardware extensibility.</td>
+<td>SN-ST3-01, SN-ST3-02</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-08</span></td>
+<td>The robotic platform needs to be easy for the operator to operate and maintain.</td>
+<td>Ease of operation and maintenance can reduce the learning effort and operational burden. These are separate concerns and may be treated separately when requirements are derived.</td>
+<td>SN-ST4-01, SN-ST4-02</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-09</span></td>
+<td>The robotic platform and its associated equipment need to support safe operation.</td>
+<td>Personnel may interact with mobile robots, actuators, electrical systems, batteries, and charging equipment during experiments and maintenance. Safe operation is necessary to protect personnel and equipment.</td>
+<td>SN-ST4-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-10</span></td>
+<td>The robotic platform needs to be easy for external collaborators to understand and use during collaborative activities.</td>
+<td>External collaborators may have different technical backgrounds and levels of familiarity with the platform. Ease of use facilitates collaboration, experimentation, and technology integration.</td>
+<td>SN-ST5-01</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-11</span></td>
+<td>The robotic platform needs to provide communication and access to operational measurements and data to support multi-robot coordination, research experimentation, behavioural implementation, and performance analysis.</td>
+<td>Operational data enables researchers to investigate robot behaviour, develop and evaluate control algorithms, analyze system performance, and validate experimental results.</td>
+<td>SN-ST3-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-12</span></td>
+<td>The robotic platform needs to support replacement of depleted battery modules with compatible charged modules and return the affected robot to operational service without waiting for recharging.</td>
+<td>Battery replacement allows depleted batteries to be recharged separately while robots return to operation using charged replacement batteries. This reduces interruptions to experimental activities and improves fleet energy availability.</td>
+<td>SN-ST4-04</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-13</span></td>
+<td>The robotic platform needs to support manual and automatic operation in single-robot and multi-robot configurations, including operation by one or multiple operators controlling individual robots or groups of robots as appropriate.</td>
+<td>Flexible operational modes allow operators to switch between manual control for setup or intervention and automatic control for autonomous execution across different scale deployments.</td>
+<td>SN-ST4-06</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-14</span></td>
+<td>The robotic platform needs to support the deployment and operation of an initial fleet of at least 10 robots.</td>
+<td>Multi-agent research requires multiple robotic platforms operating within a shared experimental environment. An initial fleet of at least 10 robots establishes the deployment capacity needed to conduct experiments involving multi-robot coordination, collective behaviours, and fleet management.</td>
+<td>SN-ST2-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-15</span></td>
+<td>The robotic platform needs to support software version control and configuration management to ensure experiment reproducibility.</td>
+<td>Managing software and configuration versions is essential to reproduce experimental results, debug issues, and maintain baseline performance across iterations.</td>
+<td>SN-ST1-09</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-16</span></td>
+<td>The robotic platform needs to provide a standardized platform architecture and sufficient technical documentation to maintain research continuity across student cohorts and team transitions.</td>
+<td>A standardized platform architecture and comprehensive documentation reduce knowledge loss, facilitate component reuse, simplify onboarding of new researchers, and support long-term maintainability and continuity of research activities.</td>
+<td>SN-ST1-08</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-17</span></td>
+<td>The robotic platform needs to support tracking of resource allocation and deployment metrics across active multi-robot experiments.</td>
+<td>Tracking deployment and resource allocation metrics provides insights into fleet utilization and operational efficiency during multi-robot experiments.</td>
+<td>SN-ST2-06</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-18</span></td>
+<td>The robotic platform needs to support rapid prototyping and debugging of custom control algorithms on physical hardware.</td>
+<td>Efficient algorithm prototyping and debugging capabilities accelerate development cycles and help validate theoretical algorithms on physical platforms.</td>
+<td>SN-ST3-04</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-19</span></td>
+<td>The robotic platform needs to provide real-time alerts for critical system faults and low-battery thresholds during operations.</td>
+<td>Timely alerts notify operators of critical faults and power depletion, preventing hardware damage and ensuring operational safety during mission execution.</td>
+<td>SN-ST4-05</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-20</span></td>
+<td>The robotic platform needs to incorporate emergency stop capabilities to halt motion immediately upon operator activation or safety trip.</td>
+<td>Immediate motion cutoff prevents physical collision, damage to hardware, and hazard to personnel during anomalous robot operation.</td>
+<td>SN-ST4-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-21</span></td>
+<td>The robotic platform needs to operate safely in human-shared indoor environments during multi-robot experiments.</td>
+<td>Robots operating in proximity to human researchers and laboratory personnel require defined safety protocols and speed limits to avoid injury and damage.</td>
+<td>SN-ST4-03</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-22</span></td>
+<td>The robotic platform needs to provide controllable and predictable movement to support accurate execution of robotic tasks and research experiments.</td>
+<td>Predictable and controllable movement is necessary to execute robotic tasks accurately and consistently. It supports repeatable experimental conditions and enables researchers to evaluate robot behaviour and control algorithms reliably.</td>
+<td>SN-ST4-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-23</span></td>
+<td>The robotic platform needs to provide sufficient battery-powered operating duration to support continuous execution of research experiments.</td>
+<td>Sufficient operational endurance reduces interruptions caused by battery depletion and allows researchers to conduct experiments over the required mission duration.</td>
+<td>SN-ST4-08</td>
+</tr>
+<tr>
+<td><span class="id-badge">DSN-24</span></td>
+<td>The robotic platform needs to support communication and information exchange among robotic units to enable multi-robot coordination.</td>
+<td>Communication and information exchange enable robots to coordinate their activities, exchange relevant information, and perform distributed tasks during multi-agent research experiments.</td>
+<td>SN-ST2-08</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="236-define-representative-scenarios">2.3.6 Define Representative Scenarios</h4>
+<p>The scenarios describe how the robotic platform may be developed, integrated, deployed, operated, maintained, and evolved throughout its life cycle. They are based on the preliminary operational concepts OC1–OC12 and life-cycle concepts LC1–LC9 established in the Business Analysis Worksheet.</p>
+<p>SCN-06, SCN-07, and SCN-11 to SCN-13 represent the primary multi-agent operational scenarios. These include region sweeping, fleet monitoring and energy management, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization. The other scenarios describe supporting activities for developing, integrating, deploying, maintaining, and evolving the reusable robotic platform.</p>
+<h5 id="2361-representative-scenario-identification">2.3.6.1 Representative Scenario Identification</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario ID</th>
+<th>Scenario Name</th>
+<th>Scenario Description</th>
+<th>Related Operational Concept</th>
+<th>Related Life-Cycle Concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SCN-01</span></td>
+<td>Research Planning and Requirement Definition</td>
+<td>The Lab Advisor and Project Owner define research objectives and identify required robotic platform capabilities. Engineers assess existing capabilities, identify technology gaps, and determine whether modules can be reused or new modules need to be developed.</td>
+<td>OC1 – Requirement Definition</td>
+<td>LC1 – Concept Development</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-02</span></td>
+<td>Robotic Platform Configuration and Development</td>
+<td>Engineers configure a robotic platform for a research application by selecting and combining available hardware modules, sensors, actuators, controllers, and communication components. New hardware or software modules may be developed when existing components do not satisfy the research requirements.</td>
+<td>OC2 – Platform Configuration; OC3 – Software Development and Integration</td>
+<td>LC2 – System Development</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-03</span></td>
+<td>Hardware and Software Integration</td>
+<td>Engineers integrate hardware modules, embedded systems, sensors, actuators, communication modules, and software components into a functional robotic platform. Integration may involve components developed by different personnel or external collaborators.</td>
+<td>OC3 – Software Development and Integration; OC4 – System Integration</td>
+<td>LC3 – Integration</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-04</span></td>
+<td>System Verification and Validation</td>
+<td>The integrated robotic platform is tested to verify that its components and functions operate correctly and that the system satisfies defined requirements. Testing may include module, communication, and system integration testing, as well as experimental validation.</td>
+<td>OC5 – System Verification and Validation</td>
+<td>LC4 – Verification and Validation</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-05</span></td>
+<td>Robotic Platform Deployment</td>
+<td>The robotic platform is configured and prepared for use in an experimental environment. Engineers install the platform, configure communication and supporting infrastructure, verify readiness, and make it available for research activities.</td>
+<td>OC6 – Deployment</td>
+<td>LC5 – Deployment</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-06</span></td>
+<td>Multi-Agent Mission Execution</td>
+<td>Multiple robotic platforms are deployed to perform multi-agent research tasks, including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization. Robots communicate, exchange relevant information, coordinate their activities, and perform distributed task execution. The mission may involve obstacles, restricted areas, and changes in the operating environment. During mission execution, relevant research data, including electrical, motor, motion-related, and robot-state measurements, are acquired, synchronized, recorded, stored, and made accessible for research evaluation, behavioural analysis, and algorithm performance assessment.</td>
+<td>OC7 – Mission Execution</td>
+<td>LC6 – Operation</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-07</span></td>
+<td>Fleet Monitoring and Energy Management</td>
+<td>During mission execution, the system monitors robot availability, mission progress, communication status, and battery condition. A robot with insufficient energy may return for charging or battery replacement with a charged battery module, allowing it to return to operation promptly. Shared charging and battery replacement resources may require coordination, energy availability management, and task reassignment.</td>
+<td>OC8 – Fleet Monitoring; OC9 – Energy and Charging Management; OC10 – Fleet Deployment and Reassignment</td>
+<td>LC6 – Operation</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-08</span></td>
+<td>Maintenance and Fault Recovery</td>
+<td>A robotic platform experiences a hardware fault, sensor malfunction, communication problem, or software failure. Engineers diagnose the fault, troubleshoot, repair or replace affected components, update software if needed, and verify that the platform can return to operation.</td>
+<td>OC11 – Maintenance and Fault Management</td>
+<td>LC7 – Maintenance</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-09</span></td>
+<td>Platform Reconfiguration and Upgrade</td>
+<td>Research requirements change or new technologies become available. Engineers modify the platform configuration, replace or add hardware modules, update software, and integrate new capabilities while retaining reusable components where possible.</td>
+<td>OC12 – System Reconfiguration</td>
+<td>LC8 – Evolution and Upgrade</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-10</span></td>
+<td>System Retirement and Component Recovery</td>
+<td>A robotic platform or component becomes obsolete or is no longer required. The laboratory evaluates whether hardware modules, software, documentation, and other resources can be reused before decommissioning the remaining components.</td>
+<td>Not explicitly defined in the operational concept</td>
+<td>LC9 – Retirement</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-11</span></td>
+<td>Cooperative Object Transportation</td>
+<td>Multiple robots coordinate their movements, synchronize motion, and distribute physical loads to collaboratively transport a shared object.</td>
+<td>OC7 – Mission Execution</td>
+<td>LC6 – Operation</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-12</span></td>
+<td>Cooperative Robot Mobility</td>
+<td>Multiple robots cooperate to assist one another in traversing challenging environments or difficult terrain. Assistance may involve coordinated movement or other forms of inter-robot support to overcome obstacles and terrain that would be difficult for an individual robot to traverse independently.</td>
+<td>OC7 – Mission Execution</td>
+<td>LC6 – Operation</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-13</span></td>
+<td>Multi-Agent Navigation and Localization</td>
+<td>Multiple robots perform navigation and localization tasks while exchanging information and coordinating their activities. Information obtained from other robots may be used to improve individual or collective localization accuracy, navigation performance, and spatial awareness across the fleet.</td>
+<td>OC7 – Mission Execution</td>
+<td>LC6 – Operation</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="2362-scenario-coverage-and-required-capability-identification">2.3.6.2 Scenario Coverage and Required Capability Identification</h5>
+<p>The following are capabilities to consider identifying from the scenarios. Cost-effectiveness and safety are stakeholder concerns and are not yet explicitly developed in this capability list.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario ID</th>
+<th>Required Capabilities to Be Identified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SCN-01</span></td>
+<td>Research requirement definition, capability assessment, gap identification, and research planning.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-02</span></td>
+<td>Modular hardware configuration, hardware and software development, component reuse, and platform customization.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-03</span></td>
+<td>Standardized interfaces, hardware and software interoperability, communication integration, and system integration.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-04</span></td>
+<td>Component testing, system testing, performance measurement, verification, and validation.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-05</span></td>
+<td>Platform installation, configuration, communication setup, infrastructure preparation, and deployment readiness.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-06</span></td>
+<td>Multi-robot communication, distributed coordination, task allocation, mission execution, obstacle handling, and relevant research data acquisition, synchronization, recording, and retrieval (incorporating FC10 and covering electrical, motor, motion, and system-state measurements across supported application domains).</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-07</span></td>
+<td>Fleet monitoring, robot status management, battery monitoring, battery replacement, battery availability management, charging coordination, resource allocation, and task reassignment.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-08</span></td>
+<td>Fault detection, diagnostics, troubleshooting, component replacement, software maintenance, and recovery.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-09</span></td>
+<td>Hardware and software reconfiguration, module replacement, technology integration, and system upgrades.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-10</span></td>
+<td>System decommissioning, component recovery, resource reuse, and technical record retention.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-11</span></td>
+<td>Multi-robot coordination, cooperative manipulation, object handling, motion synchronization, load distribution, and cooperative transportation.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-12</span></td>
+<td>Cooperative mobility, inter-robot assistance, motion coordination, obstacle negotiation, and traversability assessment.</td>
+</tr>
+<tr>
+<td><span class="id-badge">SCN-13</span></td>
+<td>Multi-agent localization, collaborative navigation, information sharing, position estimation, and distributed spatial awareness.</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="2363-scenario-coverage-summary">2.3.6.3 Scenario Coverage Summary</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Life-Cycle Concept</th>
+<th>Covered Scenarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">LC1 – Concept Development</td>
+<td>SCN-01</td>
+</tr>
+<tr>
+<td class="wrap-col">LC2 – System Development</td>
+<td>SCN-02</td>
+</tr>
+<tr>
+<td>LC3 – Integration</td>
+<td>SCN-03</td>
+</tr>
+<tr>
+<td class="wrap-col">LC4 – Verification and Validation</td>
+<td>SCN-04</td>
+</tr>
+<tr>
+<td>LC5 – Deployment</td>
+<td>SCN-05</td>
+</tr>
+<tr>
+<td>LC6 – Operation</td>
+<td>SCN-06, SCN-07, SCN-11, SCN-12, SCN-13</td>
+</tr>
+<tr>
+<td>LC7 – Maintenance</td>
+<td>SCN-08</td>
+</tr>
+<tr>
+<td class="wrap-col">LC8 – Evolution and Upgrade</td>
+<td>SCN-09</td>
+</tr>
+<tr>
+<td>LC9 – Retirement</td>
+<td>SCN-10</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="237-stakeholder-requirements">2.3.7 Stakeholder Requirements</h4>
+<h5 id="2371-stakeholder-requirements-definition">2.3.7.1 Stakeholder Requirements Definition</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement ID</th>
+<th>Stakeholder Requirement</th>
+<th>Traceability</th>
+<th style="text-align: center;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">STR-01</span></td>
+<td>The robotic platform shall support research activities in multi-agent robotic systems, including region sweeping, cooperative object transportation, cooperative robot mobility, and multi-agent navigation and localization.</td>
+<td>DSN-01</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-02</span></td>
+<td>The robotic platform shall allow its capabilities to be extended to accommodate new research concepts, emerging technologies, and cross-disciplinary applications.</td>
+<td>DSN-02</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-03</span></td>
+<td>The robotic platform shall provide access to its complete bill of materials (BoM) including component specifications and supplier details.</td>
+<td>DSN-03</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-04</span></td>
+<td>The robotic platform shall support the reuse of existing hardware and software components across different research projects.</td>
+<td>DSN-04</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-05</span></td>
+<td>The robotic platform shall support modular hardware swap-outs without requiring structural modifications to the chassis.</td>
+<td>DSN-05</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-06</span></td>
+<td>Removed — <del>The robotic platform shall utilize off-the-shelf commercial components for non-custom parts to maintain per-unit replication costs within allocated project budget limits.</del></td>
+<td>DSN-06</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-07</span></td>
+<td>The robotic platform shall provide standardized physical and electrical expansion interfaces for attaching additional sensor and actuator modules. Integration of a compatible sensor payload using these interfaces shall be achievable within 4 hours.</td>
+<td>DSN-07</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-08</span></td>
+<td>The robotic platform shall provide a graphical user interface (GUI) to configure operational parameters of individual robots and fleet deployments.</td>
+<td>DSN-08</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-09</span></td>
+<td>The robotic platform shall incorporate modular component mountings that allow hardware replacement using standard hand tools within 15 minutes.</td>
+<td>DSN-08</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-10</span></td>
+<td>The robotic platform and charging equipment shall incorporate electrical overcurrent protection, thermal cutoff switches, and physical safety guards complying with laboratory safety standards.</td>
+<td>DSN-09, DSN-21</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-11</span></td>
+<td>The robotic platform shall provide documented Application Programming Interfaces (APIs) and software SDKs for external collaborator integration.</td>
+<td>DSN-10</td>
+<td style="text-align: center;"><span class="priority-badge priority-p2">P2</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-12</span></td>
+<td>The robotic platform shall support wireless network communication among robotic units and between robotic units and the operator monitoring system throughout the designated laboratory deployment area during mission execution, with a minimum telemetry sampling frequency of 10 Hz per robot under defined operating conditions.</td>
+<td>DSN-24</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-13</span></td>
+<td>The robotic platform shall support manual swap-out of depleted battery packs with charged replacements within 2 minutes without powering down onboard volatile storage.</td>
+<td>DSN-12</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-14</span></td>
+<td>The robotic platform shall provide access to electrical bus voltage, motor current draw, wheel encoder counts, IMU motion data, and system health status values.</td>
+<td>DSN-11</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-15</span></td>
+<td>The robotic platform shall record onboard operational telemetry to non-volatile log files formatted for offline analysis.</td>
+<td>DSN-11</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-16</span></td>
+<td>The robotic platform shall broadcast heartbeats and state telemetry to enable central monitoring of individual and fleet operational status.</td>
+<td>DSN-08, DSN-17</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-17</span></td>
+<td>The robotic platform shall monitor battery state-of-charge during mission execution and signal low-energy warnings when threshold limits are reached.</td>
+<td>DSN-12, DSN-19</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-18</span></td>
+<td>The robotic platform shall perform automated self-diagnostics upon power-up to confirm operational readiness prior to mission deployment.</td>
+<td>DSN-08</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-19</span></td>
+<td>The robotic platform shall support switching between manual teleoperation and autonomous control modes via remote operator command.</td>
+<td>DSN-13</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-20</span></td>
+<td>The robotic platform architecture shall support simultaneous network connection and coordination of at least 10 active mobile robot units.</td>
+<td>DSN-14</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-21</span></td>
+<td>The robotic platform shall support version-tagged software releases and configuration files to ensure experiment reproducibility across test runs.</td>
+<td>DSN-15</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-22</span></td>
+<td>The robotic platform shall utilize standardized modular interfaces across mechanical, electrical, and software sub-domains.</td>
+<td>DSN-16</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-23</span></td>
+<td>The robotic platform shall record fleet utilization metrics including active run time, idle time, and maintenance state history.</td>
+<td>DSN-17</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-24</span></td>
+<td>The robotic platform shall provide runtime execution environments and diagnostic interfaces to support algorithm testing on physical hardware.</td>
+<td>DSN-18</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-25</span></td>
+<td>The robotic platform shall emit visual or auditory alert notifications within 500 milliseconds of detecting a critical fault or low-battery threshold.</td>
+<td>DSN-19</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-26</span></td>
+<td>The robotic platform source code and software build instructions shall be maintained in a centralized repository under open-access laboratory permissions.</td>
+<td>DSN-03</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-27</span></td>
+<td>The robotic platform shall provide and maintain technical documentation covering hardware schematics, assembly guides, software architecture, and system maintenance procedures to support system development, maintenance, and knowledge transfer.</td>
+<td>DSN-03, DSN-16</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-28</span></td>
+<td>The robotic platform GUI shall display individual robot status including position, battery level, communication link quality, and current mission state.</td>
+<td>DSN-08, DSN-17</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-29</span></td>
+<td>The robotic platform shall incorporate hardware emergency stop buttons and software trip signals that disconnect motor power within 100 milliseconds of activation.</td>
+<td>DSN-20</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-30</span></td>
+<td>The robotic platform shall support controlled robot movement with a maximum linear velocity of at least 0.5 m/s and waypoint positioning error not exceeding 10 cm under defined operating conditions.</td>
+<td>DSN-22</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-31</span></td>
+<td>The robotic platform shall support continuous operation for at least 30 minutes on a fully charged battery pack under the defined representative operating conditions.</td>
+<td>DSN-23</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+<tr>
+<td><span class="id-badge">STR-32</span></td>
+<td>The system shall allow multiple operators to simultaneously perform wireless manual teleoperation of their respective assigned robots.</td>
+<td>DSN-13</td>
+<td style="text-align: center;"><span class="priority-badge priority-p1">P1</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24-system-constraints">2.4 System Constraints</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Constraint</th>
+<th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">SC-01</span></td>
+<td>Organizational Governance</td>
+<td>System design, development, and operational maintenance shall adhere to the administrative oversight and reporting frameworks of BRAIN Robotics Laboratory, IST, VISTEC.</td>
+<td>Organizational context</td>
+</tr>
+<tr>
+<td><span class="id-badge">SC-02</span></td>
+<td>Development Facility Limits</td>
+<td>System hardware and software design choices shall be constrained by the existing laboratory bench power supplies, workbench dimensions, and computing infrastructure.</td>
+<td>Laboratory resources</td>
+</tr>
+<tr>
+<td><span class="id-badge">SC-03</span></td>
+<td>Mechanical Fabrication Boundaries</td>
+<td>Custom structural elements shall be manufacturable using the laboratory's in-house FDM/SLA 3D printers and CNC/laser cutters without requiring specialized external tooling.</td>
+<td>Fabrication environment</td>
+</tr>
+<tr>
+<td><span class="id-badge">SC-04</span></td>
+<td>Electronics Fabrication Turnaround</td>
+<td>Custom printed circuit board (PCB) designs shall utilize standard 2-layer or 4-layer specifications compatible with rapid commercial fabrication lead times.</td>
+<td>Manufacturing environment</td>
+</tr>
+<tr>
+<td><span class="id-badge">SC-05</span></td>
+<td>Operational Safety Protocols</td>
+<td>Platform testing and multi-robot operations shall strictly comply with indoor laboratory safety guidelines regarding battery handling, RF spectrum usage, and personnel separation.</td>
+<td>Laboratory safety</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="25-critical-performance-measures">2.5 Critical Performance Measures</h3>
+<p>The following critical performance measures (CPMs) define quantifiable criteria for evaluating the robotic platform's performance and effectiveness against stakeholder expectations. Each measure is associated with relevant stakeholder requirements to maintain traceability between stakeholder needs, requirements, and system performance.</p>
+<p>The target values establish the performance levels expected of the robotic platform. They provide a basis for evaluating technical achievement and assessing whether the platform meets the intended research and operational objectives.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Performance Area</th>
+<th>Performance Metric</th>
+<th>Target Value</th>
+<th>Related Stakeholder Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id-badge">CPM-01</span></td>
+<td>Fleet Capacity</td>
+<td>Maximum number of active robots operational simultaneously</td>
+<td>≥ 10 units</td>
+<td>STR-20</td>
+</tr>
+<tr>
+<td><span class="id-badge">CPM-02</span></td>
+<td>Mobility</td>
+<td>Maximum linear velocity and waypoint positioning accuracy</td>
+<td>≥ 0.5 m/s; ≤ 10 cm</td>
+<td>STR-30</td>
+</tr>
+<tr>
+<td><span class="id-badge">CPM-03</span></td>
+<td>Operational Endurance</td>
+<td>Continuous operation time per battery charge</td>
+<td>≥ 30 minutes</td>
+<td>STR-31</td>
+</tr>
+<tr>
+<td><span class="id-badge">CPM-04</span></td>
+<td>Battery Maintenance</td>
+<td>Time required to replace a depleted battery pack with a charged replacement</td>
+<td>≤ 2 minutes</td>
+<td>STR-13</td>
+</tr>
+<tr>
+<td><span class="id-badge">CPM-05</span></td>
+<td>Data Acquisition and Communication</td>
+<td>Telemetry sampling frequency, packet loss, and communication coverage</td>
+<td>≥ 10 Hz; 0% packet loss; coverage throughout the designated 30 m laboratory deployment area</td>
+<td>STR-12</td>
+</tr>
+<tr>
+<td><span class="id-badge">CPM-06</span></td>
+<td>System Integration</td>
+<td>Time required to integrate a new sensor payload into the robotic platform</td>
+<td>≤ 4 hours</td>
+<td>STR-07</td>
+</tr>
+<tr>
+<td><span class="id-badge">CPM-07</span></td>
+<td>Maintainability</td>
+<td>Time required to replace a hardware module</td>
+<td>≤ 15 minutes</td>
+<td>STR-09</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.2</strong></p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js"></script>
+</body>
+</html>
