@@ -20,7 +20,7 @@ DOCS_DIR = ROOT / "docs"
 PDF_DIR = ROOT / "pdf"
 
 REVISION = "2.3"
-ASSET_VER = "2.3.4"
+ASSET_VER = "2.3.5"
 DOC_STATUS = "Working Draft"
 SYSTEM_NAME = "Mobile Robot Platform for Multi-Agent Robotic System Research"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
@@ -228,6 +228,62 @@ def render_document_page(doc: dict) -> dict[str, int]:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css?v={ASSET_VER}" />
+  <style>
+    @page {{
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {{
+        content: "{doc['code']} — {doc['title']}";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }}
+      @top-right {{
+        content: "Rev {REVISION} · MARS Research";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }}
+      @bottom-left {{
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }}
+      @bottom-right {{
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }}
+    }}
+    @page :first {{
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left {{ content: none; border: none; }}
+      @top-right {{ content: none; border: none; }}
+      @bottom-left {{ content: none; border: none; }}
+      @bottom-right {{ content: none; border: none; }}
+    }}
+  </style>
 </head>
 <body>
   <header class="topbar no-print">
