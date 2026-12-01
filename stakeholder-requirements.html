@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=2.3.3" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -31,7 +31,8 @@
       </div>
       <a class="btn" href="docs/stakeholder-requirements.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
       <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
-      <button id="print-pdf-btn" class="btn btn-primary" type="button" title="Render clean A4 PDF via browser Print / Save as PDF">⬇ Render PDF</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/02-stakeholder-requirements-rev2.3.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF with 20mm margins">⬇ Download PDF</a>
     </div>
   </header>
 
@@ -1956,10 +1957,12 @@
 <h3 id="a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</h3>
 <ul>
 <li><strong>Overall Status:</strong> <strong>Tailored Conformant on Technical Outcomes (a–f, h–i); Pending Outcome (g) Stakeholder Agreement.</strong></li>
-<li><strong>Remaining actions to baseline:</strong>
-  1. Conduct stakeholder review with <code>ST1</code>–<code>ST4</code> to confirm prioritization/down-selection (Section 2.3.3) and approve <code>STR-01</code>–<code>STR-32</code>.
-  2. Confirm whether <code>CPM-05</code> (<code>0% packet loss</code>) should be relaxed to a realistic RF target (e.g., ≥ 99% live telemetry delivery with 100% onboard non-volatile log retention).</li>
 </ul>
+<p><strong>Remaining actions to baseline:</strong></p>
+<ol>
+<li>Conduct stakeholder review with <code>ST1</code>–<code>ST4</code> to confirm prioritization/down-selection (Section 2.3.3) and approve <code>STR-01</code>–<code>STR-32</code>.</li>
+<li>Confirm whether <code>CPM-05</code> (<code>0% packet loss</code>) should be relaxed to a realistic RF target (e.g., ≥ 99% live telemetry delivery with 100% onboard non-volatile log retention).</li>
+</ol>
 <hr>
 <p><strong>End of Stakeholder Needs and Requirements Definition Process Worksheet — Revision 2.3</strong></p>
         </div>
@@ -1968,6 +1971,6 @@
   </div>
 
   <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
-  <script src="assets/doc-viewer.js"></script>
+  <script src="assets/doc-viewer.js?v=2.3.3"></script>
 </body>
 </html>

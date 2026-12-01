@@ -500,9 +500,11 @@ In accordance with **ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)**
 ### A.3 Conformance Summary & Remaining Actions
 
 * **Overall Status:** **Tailored Conformant on Technical Outcomes (a–f, h–i); Pending Outcome (g) Stakeholder Agreement.**
-* **Remaining actions to baseline:**
-  1. Conduct stakeholder review with `ST1`–`ST4` to confirm prioritization/down-selection (Section 2.3.3) and approve `STR-01`–`STR-32`.
-  2. Confirm whether `CPM-05` (`0% packet loss`) should be relaxed to a realistic RF target (e.g., ≥ 99% live telemetry delivery with 100% onboard non-volatile log retention).
+
+**Remaining actions to baseline:**
+
+1. Conduct stakeholder review with `ST1`–`ST4` to confirm prioritization/down-selection (Section 2.3.3) and approve `STR-01`–`STR-32`.
+2. Confirm whether `CPM-05` (`0% packet loss`) should be relaxed to a realistic RF target (e.g., ≥ 99% live telemetry delivery with 100% onboard non-volatile log retention).
 
 ---
 

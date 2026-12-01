@@ -1291,10 +1291,12 @@ In accordance with **ISO/IEC/IEEE 15288:2023 Clause 4.3 (Tailored conformance)**
 ### A.3 Conformance Summary & Remaining Actions
 
 * **Overall Status:** **Tailored Conformant on Definition & Traceability Outcomes (a, b, c, e, f); Outcome (d) Partially Conformant Pending Feasibility Analysis & Baseline Sign-off.**
-* **Remaining actions to baseline:**
-  1. Perform a lightweight **System Analysis (Clause 6.4.6)** BOM/power/mobility check to confirm affordability of all P1 requirements within the 100,000 THB cap (`SYS-C-001`).
-  2. Resolve working-draft TBDs in Section 5.3.2 (`SYS-P-001`, `SYS-P-002`, `SYS-P-007`, `SYS-P-009`, `SYS-P-020`, `SYS-P-021`) and review `SYS-P-025` (100% wireless packet delivery rate).
-  3. Obtain stakeholder agreement (Clause 6.4.3.3 d) 1) and tag the approved baseline in Git.
+
+**Remaining actions to baseline:**
+
+1. Perform a lightweight **System Analysis (Clause 6.4.6)** BOM/power/mobility check to confirm affordability of all P1 requirements within the 100,000 THB cap (`SYS-C-001`).
+2. Resolve working-draft TBDs in Section 5.3.2 (`SYS-P-001`, `SYS-P-002`, `SYS-P-007`, `SYS-P-009`, `SYS-P-020`, `SYS-P-021`) and review `SYS-P-025` (100% wireless packet delivery rate).
+3. Obtain stakeholder agreement (Clause 6.4.3.3 d) 1) and tag the approved baseline in Git.
 
 ---
 

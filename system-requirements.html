@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=2.3.3" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -31,7 +31,8 @@
       </div>
       <a class="btn" href="docs/system-requirements.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
       <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
-      <button id="print-pdf-btn" class="btn btn-primary" type="button" title="Render clean A4 PDF via browser Print / Save as PDF">⬇ Render PDF</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/03-system-requirements-rev2.3.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF with 20mm margins">⬇ Download PDF</a>
     </div>
   </header>
 
@@ -3519,11 +3520,13 @@
 <h3 id="a3-conformance-summary-remaining-actions">A.3 Conformance Summary &amp; Remaining Actions</h3>
 <ul>
 <li><strong>Overall Status:</strong> <strong>Tailored Conformant on Definition &amp; Traceability Outcomes (a, b, c, e, f); Outcome (d) Partially Conformant Pending Feasibility Analysis &amp; Baseline Sign-off.</strong></li>
-<li><strong>Remaining actions to baseline:</strong>
-  1. Perform a lightweight <strong>System Analysis (Clause 6.4.6)</strong> BOM/power/mobility check to confirm affordability of all P1 requirements within the 100,000 THB cap (<code>SYS-C-001</code>).
-  2. Resolve working-draft TBDs in Section 5.3.2 (<code>SYS-P-001</code>, <code>SYS-P-002</code>, <code>SYS-P-007</code>, <code>SYS-P-009</code>, <code>SYS-P-020</code>, <code>SYS-P-021</code>) and review <code>SYS-P-025</code> (100% wireless packet delivery rate).
-  3. Obtain stakeholder agreement (Clause 6.4.3.3 d) 1) and tag the approved baseline in Git.</li>
 </ul>
+<p><strong>Remaining actions to baseline:</strong></p>
+<ol>
+<li>Perform a lightweight <strong>System Analysis (Clause 6.4.6)</strong> BOM/power/mobility check to confirm affordability of all P1 requirements within the 100,000 THB cap (<code>SYS-C-001</code>).</li>
+<li>Resolve working-draft TBDs in Section 5.3.2 (<code>SYS-P-001</code>, <code>SYS-P-002</code>, <code>SYS-P-007</code>, <code>SYS-P-009</code>, <code>SYS-P-020</code>, <code>SYS-P-021</code>) and review <code>SYS-P-025</code> (100% wireless packet delivery rate).</li>
+<li>Obtain stakeholder agreement (Clause 6.4.3.3 d) 1) and tag the approved baseline in Git.</li>
+</ol>
 <hr>
 <p><strong>End of System Requirements Specification — Revision 2.3 (Working Draft)</strong></p>
         </div>
@@ -3532,6 +3535,6 @@
   </div>
 
   <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
-  <script src="assets/doc-viewer.js"></script>
+  <script src="assets/doc-viewer.js?v=2.3.3"></script>
 </body>
 </html>

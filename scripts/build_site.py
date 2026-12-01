@@ -9,13 +9,18 @@ from __future__ import annotations
 
 import html
 import re
+import shutil
+import subprocess
 from pathlib import Path
+from urllib.parse import quote
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs"
+PDF_DIR = ROOT / "pdf"
 
 REVISION = "2.3"
+ASSET_VER = "2.3.3"
 DOC_STATUS = "Working Draft"
 SYSTEM_NAME = "Mobile Robot Platform for Multi-Agent Robotic System Research"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
@@ -29,6 +34,7 @@ DOCUMENTS = [
         "title": "Business Analysis Process Worksheet",
         "md_file": "business-analysis.md",
         "html_file": "business-analysis.html",
+        "pdf_file": f"pdf/01-business-analysis-rev{REVISION}.pdf",
         "summary": (
             "Defines organizational business objectives (BO1–BO2), problem analysis (BP1–BP3), "
             "trade-space factors, desired future capabilities (FC1–FC10), preliminary CONOPS "
@@ -44,6 +50,7 @@ DOCUMENTS = [
         "title": "Stakeholder Needs and Requirements Definition Process Worksheet",
         "md_file": "stakeholder-requirements.md",
         "html_file": "stakeholder-requirements.html",
+        "pdf_file": f"pdf/02-stakeholder-requirements-rev{REVISION}.pdf",
         "summary": (
             "Identifies stakeholders (ST1–ST5), context of use, user–system interactions "
             "(UI-01–UI-09), consolidated needs (DSN-01–DSN-24), representative scenarios "
@@ -59,6 +66,7 @@ DOCUMENTS = [
         "title": "System Requirements Specification (SyRS)",
         "md_file": "system-requirements.md",
         "html_file": "system-requirements.html",
+        "pdf_file": f"pdf/03-system-requirements-rev{REVISION}.pdf",
         "summary": (
             "Transforms stakeholder requirements into technical system elements (SE-01–SE-10), "
             "system functions (SF-01–SF-28), constraints & quality characteristics (SC, QC, CR), "
@@ -219,7 +227,7 @@ def render_document_page(doc: dict) -> dict[str, int]:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v={ASSET_VER}" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -241,7 +249,8 @@ def render_document_page(doc: dict) -> dict[str, int]:
       </div>
       <a class="btn" href="docs/{doc["md_file"]}" target="_blank" rel="noopener" title="View source Markdown">.md</a>
       <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
-      <button id="print-pdf-btn" class="btn btn-primary" type="button" title="Render clean A4 PDF via browser Print / Save as PDF">⬇ Render PDF</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="{doc["pdf_file"]}" target="_blank" rel="noopener" title="Open/Download verified A4 PDF with 20mm margins">⬇ Download PDF</a>
     </div>
   </header>
 
@@ -297,7 +306,7 @@ def render_document_page(doc: dict) -> dict[str, int]:
   </div>
 
   <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
-  <script src="assets/doc-viewer.js"></script>
+  <script src="assets/doc-viewer.js?v={ASSET_VER}"></script>
 </body>
 </html>
 """
@@ -331,7 +340,7 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
         </div>
         <div class="doc-actions">
           <a class="btn btn-primary" href="{doc["html_file"]}">Open Web View</a>
-          <a class="btn" href="{doc["html_file"]}?print=1">⬇ Render PDF</a>
+          <a class="btn" href="{doc["pdf_file"]}" target="_blank" rel="noopener">⬇ Download PDF</a>
           <a class="btn" href="docs/{doc["md_file"]}" target="_blank" rel="noopener">Raw .md</a>
         </div>
       </article>"""
@@ -348,7 +357,7 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v={ASSET_VER}" />
 </head>
 <body>
   <header class="topbar">
@@ -440,15 +449,67 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
 
     <footer class="portal-footer">
       <strong>{html.escape(ORGANIZATION)}</strong> · Revision {REVISION} ({DOC_STATUS}) · Updated {UPDATED_DATE}<br />
-      Tip: Click <strong>Render PDF</strong> on any document and choose <em>Save as PDF</em> in your browser print dialog for a clean, vector-sharp A4 PDF with headers, footers, and page numbers.
+      Click <strong>Download PDF</strong> on any document to open a pre-rendered, print-ready A4 PDF with 20 mm / 18 mm margins and full table borders.
     </footer>
   </main>
 
-  <script src="assets/doc-viewer.js"></script>
+  <script src="assets/doc-viewer.js?v={ASSET_VER}"></script>
 </body>
 </html>
 """
     (ROOT / "index.html").write_text(index_html, encoding="utf-8")
+
+
+def find_chromium_binary() -> str | None:
+    """Locate a Chromium-based browser for headless A4 PDF rendering."""
+    candidates = [
+        "google-chrome",
+        "google-chrome-stable",
+        "chromium",
+        "chromium-browser",
+        "msedge",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    ]
+    for candidate in candidates:
+        found = shutil.which(candidate)
+        if found:
+            return found
+        if Path(candidate).is_file():
+            return candidate
+    return None
+
+
+def build_pdfs() -> None:
+    """Render all 3 HTML documents into print-ready A4 PDFs under pdf/."""
+    browser = find_chromium_binary()
+    if not browser:
+        print("Warning: No Chrome/Edge binary found; skipping PDF generation.")
+        return
+
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    for doc in DOCUMENTS:
+        html_path = (ROOT / doc["html_file"]).resolve()
+        pdf_path = (ROOT / doc["pdf_file"]).resolve()
+        file_url = "file:///" + quote(html_path.as_posix().lstrip("/"), safe="/:")
+        cmd = [
+            browser,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={pdf_path}",
+            file_url,
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if pdf_path.exists() and pdf_path.stat().st_size > 0:
+            print(f"Built {doc['pdf_file']} ({pdf_path.stat().st_size:,} bytes)")
+        else:
+            print(f"Failed to build {doc['pdf_file']}: {result.stderr.strip()}")
 
 
 def main() -> None:
@@ -466,6 +527,8 @@ def main() -> None:
     if not nojekyll.exists():
         nojekyll.write_text("", encoding="utf-8")
         print("Created .nojekyll")
+
+    build_pdfs()
 
 
 if __name__ == "__main__":
