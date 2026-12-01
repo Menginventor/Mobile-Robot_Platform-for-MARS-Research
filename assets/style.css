@@ -876,7 +876,7 @@ tr.search-dimmed {
    ========================================================================== */
 @page {
   size: A4 portrait;
-  margin: 16mm 15mm 18mm 15mm;
+  margin: 20mm 18mm 20mm 18mm;
 }
 
 @media print {
@@ -1024,14 +1024,15 @@ tr.search-dimmed {
   .table-wrap {
     overflow: visible !important;
     margin: 0.65rem 0 1rem;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 6px !important;
+    border: none !important;
+    border-radius: 0 !important;
   }
 
   .doc-content table {
     width: 100% !important;
     border-collapse: collapse;
-    font-size: 8.4pt;
+    border: 1px solid #94a3b8;
+    font-size: 8.3pt;
     line-height: 1.42;
     table-layout: auto;
   }
@@ -1048,15 +1049,16 @@ tr.search-dimmed {
   .doc-content thead th {
     background: #0f2942 !important;
     color: #ffffff !important;
-    padding: 0.45rem 0.55rem;
-    font-size: 8.2pt;
-    border-bottom: 1.5px solid #0b1f33;
+    padding: 0.42rem 0.5rem;
+    font-size: 8.1pt;
+    border: 1px solid #0f2942;
   }
 
   .doc-content tbody td {
-    padding: 0.4rem 0.55rem;
-    border-bottom: 1px solid #e2e8f0;
-    word-break: break-word;
+    padding: 0.38rem 0.5rem;
+    border: 1px solid #cbd5e1;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 
   .doc-content tbody tr:nth-child(even) {
