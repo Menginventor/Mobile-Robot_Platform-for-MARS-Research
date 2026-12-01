@@ -308,7 +308,7 @@
 </tr>
 <tr>
 <td><span class="id-badge">AC-05</span></td>
-<td><strong>Continuous Operation &amp; Battery Swappability:</strong> Supporting ≥ 30 min runtime (<code>CPP-04</code>) and ≤ 120 s manual battery swap (<code>CPP-05</code>) on <code>PCB-02</code> without losing volatile experiment state (<code>SYS-D-023</code>).</td>
+<td><strong>Continuous Lab Operations &amp; Quick Battery Replacement:</strong> Supporting ≥ 30 min runtime (<code>CPP-04</code>) and ≤ 120 s manual battery replacement (<code>CPP-05</code>) on <code>PCB-02</code> so operators can stop an experiment, replace a depleted battery with a charged pack, and immediately start the next experiment without waiting to recharge.</td>
 <td><code>ST4</code>, <code>ST2</code></td>
 <td><code>QC-03</code>, <code>QC-05</code>, <code>CR-02</code>, <code>CR-10</code>, <code>CPP-04</code>, <code>CPP-05</code></td>
 </tr>
@@ -507,7 +507,7 @@
 <td><strong>Smart Power Module (<code>PCB-02</code>)</strong></td>
 <td style="text-align: center;">Tier 1 · <code>PCB-02</code></td>
 <td style="text-align: center;"><code>SE-01</code>, <code>SE-06</code>, <code>SE-09</code></td>
-<td><strong>Smart battery pack with stable regulated DC-DC supply voltage</strong> for the stack; <strong>swappable battery</strong> design; <strong>integrated current-controlled charger</strong> allowing multiple modules to plug <strong>in parallel</strong> into one DC power supply; <strong>series-cell balancer</strong> (if multi-cell); hardware <strong>OVP, UVP, OTP, and OCP</strong> protection per cell; battery telemetry reporting (V, I, SoC, temp, faults) to <code>PCB-01</code>; optional hold-up rail for hot-swap (<code>SYS-D-023</code>).</td>
+<td><strong>Smart battery pack with stable regulated DC-DC supply voltage</strong> for the stack; <strong>swappable battery</strong> design enabling quick between-experiment replacement without waiting to recharge; <strong>integrated current-controlled charger</strong> allowing multiple modules to plug <strong>in parallel</strong> into one DC power supply; <strong>series-cell balancer</strong> (if multi-cell); hardware <strong>OVP, UVP, OTP, and OCP</strong> protection per cell; battery telemetry reporting (V, I, SoC, temp, faults) to <code>PCB-01</code>.</td>
 </tr>
 <tr>
 <td><span class="id-badge">AE-04</span></td>
@@ -713,7 +713,7 @@
 <td><strong>Hybrid Linux SBC + RT-MCU Stack</strong></td>
 <td>Dual compute (Raspberry Pi / Orange Pi SBC + STM32 MCU) + custom power/sensor boards.</td>
 <td>ROS 2 over Wi-Fi (no simple zero-install Web BLE phone control).</td>
-<td>Higher power draw (~8–15 W idle); harder to sustain 120 s hot-swap &amp; 30 min runtime.</td>
+<td>Higher power draw (~8–15 W idle); longer OS shutdown/reboot cycle during battery replacement &amp; harder to meet 30 min runtime.</td>
 <td style="text-align: center;">~7,500–9,500</td>
 <td style="text-align: center;">~92,000–115,000</td>
 <td>Strong onboard Linux compute, but <strong>tight/at-risk on 100k THB budget</strong>, higher power consumption, and unnecessary complexity for this PCB-focused phase (can be added later via <code>PCB-04</code> AUX if needed).</td>
@@ -1023,11 +1023,11 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-05</span></td>
-<td><strong><code>PCB-02</code> Hot-Swap Volatile-State Hold-Up (<code>SYS-D-023</code>)</strong></td>
-<td>Small auxiliary 3.3 V/5 V hold-up circuit (backup supercapacitor or small onboard hold-up cell with ideal-diode OR-ing) keeping the ESP32 logic &amp; RAM/flash state alive while swapping main battery cells in ≤ 120 s.</td>
-<td>Full power-down during swap (violates <code>SYS-D-023</code> volatile-storage retention unless state is checkpointed to flash).</td>
-<td style="text-align: center;"><strong>Open — Bench Verification</strong> (Confirm ESP32 sleep/low-power hold-up current during swap)</td>
-<td><code>AC-05</code>, <code>CPP-05</code>, <code>SYS-D-023</code></td>
+<td><strong>Battery Replacement Workflow &amp; Data Preservation (<code>PCB-02</code> / <code>SYS-D-023</code>)</strong></td>
+<td><strong>Powered-off between-experiment battery replacement:</strong> stop experiment, flush/commit active logs &amp; config to onboard non-volatile storage (<code>SYS-D-018</code>), power off, replace depleted battery pack with a charged pack in ≤ 120 s (<code>CPP-05</code>), and power on to start the next experiment without waiting to recharge.</td>
+<td>Live powered replacement with auxiliary hold-up UPS rail (unnecessary circuit complexity, cost, and safety risk for lab workflow).</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Update <code>STR-13</code> / <code>SYS-D-023</code> wording in StRS/SyRS to align with powered-off non-volatile log preservation</td>
+<td><code>AC-05</code>, <code>CPP-05</code>, <code>SYS-D-018</code>, <code>SYS-D-023</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-06</span></td>
@@ -1098,9 +1098,9 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AR-06</span></td>
-<td><strong>Hot-Swap Logic Brownout During Battery Swap (<code>SYS-D-023</code>):</strong> Transient voltage dip when removing main battery cells from <code>PCB-02</code> could reboot the ESP32.</td>
-<td style="text-align: center;">Medium / Medium</td>
-<td>Implement ideal-diode OR-ing + hold-up rail (<code>ADR-05</code>) and/or automatic NVS/flash state checkpointing before swap; bench-verify across 50 consecutive swaps.</td>
+<td><strong>Unflushed Log Loss During Battery Replacement:</strong> Powering off the robot to swap a depleted battery before flushing buffered telemetry could lose recent experiment data.</td>
+<td style="text-align: center;">Low / Medium</td>
+<td>Commit telemetry buffers periodically to non-volatile flash/SD (<code>SYS-D-018</code>) and provide a clean "Stop &amp; Save" command before power-off battery replacement (<code>ADR-05</code>).</td>
 </tr>
 </tbody>
 </table></div>
@@ -1150,9 +1150,9 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-3</span></td>
 <td><strong>Power Module Electronics + Firmware</strong></td>
-<td><code>PCB-02</code> Smart Power Module hardware &amp; BMS firmware: swappable battery pack, regulated DC-DC output rail, integrated current-controlled charger for <strong>parallel DC bus charging</strong>, series-cell balancer, hardware OVP/UVP/OTP/OCP protection, volatile-state hot-swap hold-up, and BMS telemetry to <code>PCB-01</code>.</td>
+<td><code>PCB-02</code> Smart Power Module hardware &amp; BMS firmware: swappable battery pack (for quick between-experiment replacement without waiting to recharge), regulated DC-DC output rail, integrated current-controlled charger for <strong>parallel DC bus charging</strong>, series-cell balancer, hardware OVP/UVP/OTP/OCP protection, and BMS telemetry to <code>PCB-01</code>.</td>
 <td style="text-align: center;"><code>AE-03</code>, <code>AE-06</code>, <code>AE-11</code></td>
-<td>Continuous ≥ 30 min runtime (<code>CPP-04</code>); ≤ 120 s manual battery swap without volatile-storage power-down (<code>CPP-05</code>, <code>SYS-D-023</code>); parallel charging of ≥ 2 modules from one DC supply; OVP/UVP/OTP/OCP trip tests pass.</td>
+<td>Continuous ≥ 30 min runtime (<code>CPP-04</code>); ≤ 120 s manual battery replacement between experiments with zero data loss (<code>CPP-05</code>); parallel charging of ≥ 2 modules from one DC supply; OVP/UVP/OTP/OCP trip tests pass.</td>
 <td style="text-align: center;"><strong>16</strong></td>
 </tr>
 <tr>
@@ -1334,7 +1334,7 @@
 <tr>
 <td><strong>Data (4)</strong></td>
 <td><code>SYS-D-009</code>, <code>SYS-D-010</code>, <code>SYS-D-011</code>, <code>SYS-D-023</code></td>
-<td>Robot-ID/timestamped battery V/I/T logging for endurance analysis and continuous hold-up power to onboard volatile storage during battery swap.</td>
+<td>Robot-ID/timestamped battery V/I/T logging for endurance analysis and safe data preservation across between-experiment battery replacement (<code>ADR-05</code>).</td>
 </tr>
 <tr>
 <td><strong>Interfaces (3)</strong></td>
@@ -1553,7 +1553,7 @@
 </ul>
 <p><strong>Remaining actions to reach Revision 1.0 Baseline (ready for PCB layout):</strong></p>
 <ol>
-<li>Close open hardware ADRs: finalize ESP32 pin budget (<code>ADR-01</code>), motor current-sense topology (<code>ADR-02</code>), <code>PCB-02</code> cell count (2S vs. 3S) + regulated output voltage + charger/balancer/protection ICs (<code>ADR-04</code>), and hot-swap hold-up strategy (<code>ADR-05</code>).</li>
+<li>Close open hardware ADRs: finalize ESP32 pin budget (<code>ADR-01</code>), motor current-sense topology (<code>ADR-02</code>), <code>PCB-02</code> cell count (2S vs. 3S) + regulated output voltage + charger/balancer/protection ICs (<code>ADR-04</code>), and confirm <code>STR-13</code>/<code>SYS-D-023</code> alignment with powered-off battery replacement (<code>ADR-05</code>).</li>
 <li>Freeze the inter-board connector pinout (<code>ICD-STACK</code>) for <code>PCB-01</code>, <code>PCB-02</code>, <code>PCB-03</code> (Navigation Hat), and <code>PCB-04</code> (AUX).</li>
 <li>Add visual block diagrams (3-Tier Control &amp; Radio Diagram, 3+1 PCB Stack &amp; Bus Diagram, and <code>PCB-02</code> Smart Power / Parallel Charging / E-Stop Diagram).</li>
 <li>Complete the 2-unit pilot BOM cost check and obtain formal stakeholder review (<code>ST1</code>–<code>ST4</code>).</li>
