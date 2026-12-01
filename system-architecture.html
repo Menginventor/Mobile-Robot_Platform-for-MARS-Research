@@ -500,7 +500,7 @@
 <td><strong>ESP32 MCU &amp; Main Robot Firmware (<code>PCB-01</code>)</strong></td>
 <td style="text-align: center;">Tier 1 · <code>PCB-01</code></td>
 <td style="text-align: center;"><code>SE-01</code>, <code>SE-02</code>, <code>SE-05</code></td>
-<td>Runs the primary onboard firmware on the <strong>ESP32</strong>: closed-loop motor velocity/position control, <strong>real-time torque estimation from motor current</strong>, IMU fusion, input V/I reporting, 2× DC + 2× servo actuation, mode state machine, and module bus management.</td>
+<td>Runs the primary onboard firmware on the <strong>ESP32</strong>: closed-loop motor velocity/position control, <strong>real-time torque estimation from motor current</strong>, IMU fusion, input V/I reporting, 2× DC + 2× servo actuation, mode state machine, setup-phase configuration &amp; calibration persistence in <strong>EEPROM / SPIFFS</strong>, and module bus management.</td>
 </tr>
 <tr>
 <td><span class="id-badge">AE-03</span></td>
@@ -1023,11 +1023,11 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-05</span></td>
-<td><strong>Battery Replacement Workflow &amp; Data Preservation (<code>PCB-02</code> / <code>SYS-D-023</code>)</strong></td>
-<td><strong>Powered-off between-experiment battery replacement:</strong> stop experiment, flush/commit active logs &amp; config to onboard non-volatile storage (<code>SYS-D-018</code>), power off, replace depleted battery pack with a charged pack in ≤ 120 s (<code>CPP-05</code>), and power on to start the next experiment without waiting to recharge.</td>
-<td>Live powered replacement with auxiliary hold-up UPS rail (unnecessary circuit complexity, cost, and safety risk for lab workflow).</td>
-<td style="text-align: center;"><strong>Proposed</strong> — Update <code>STR-13</code> / <code>SYS-D-023</code> wording in StRS/SyRS to align with powered-off non-volatile log preservation</td>
-<td><code>AC-05</code>, <code>CPP-05</code>, <code>SYS-D-018</code>, <code>SYS-D-023</code></td>
+<td><strong>Battery Replacement Workflow (<code>PCB-02</code>, <code>CPP-05</code>)</strong></td>
+<td><strong>Powered-off between-experiment battery replacement:</strong> stop experiment, power off, replace depleted battery pack with a charged pack in ≤ 120 s (<code>CPP-05</code>), and power on to start the next experiment without waiting to recharge. Setup configuration and calibration already persist in <strong>EEPROM / SPIFFS</strong> from the setup phase.</td>
+<td>Live powered replacement with auxiliary UPS hold-up rail (unnecessary complexity, cost, and safety risk).</td>
+<td style="text-align: center;"><strong>Accepted</strong> — Retire/simplify volatile-storage wording in <code>STR-13</code> / <code>SYS-D-023</code> during next StRS/SyRS review</td>
+<td><code>AC-05</code>, <code>CPP-05</code>, <code>SYS-D-023</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-06</span></td>
@@ -1098,9 +1098,9 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AR-06</span></td>
-<td><strong>Unflushed Log Loss During Battery Replacement:</strong> Powering off the robot to swap a depleted battery before flushing buffered telemetry could lose recent experiment data.</td>
-<td style="text-align: center;">Low / Medium</td>
-<td>Commit telemetry buffers periodically to non-volatile flash/SD (<code>SYS-D-018</code>) and provide a clean "Stop &amp; Save" command before power-off battery replacement (<code>ADR-05</code>).</td>
+<td><strong>Unflushed Experiment Log Loss on Abrupt Power-Off:</strong> Powering off a robot mid-experiment before stopping telemetry recording could lose buffered samples.</td>
+<td style="text-align: center;">Low / Low</td>
+<td>Flush telemetry buffers cleanly when stopping an experiment (<code>SYS-D-018</code>); setup configuration and calibration are already persisted in EEPROM / SPIFFS during setup.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1334,7 +1334,7 @@
 <tr>
 <td><strong>Data (4)</strong></td>
 <td><code>SYS-D-009</code>, <code>SYS-D-010</code>, <code>SYS-D-011</code>, <code>SYS-D-023</code></td>
-<td>Robot-ID/timestamped battery V/I/T logging for endurance analysis and safe data preservation across between-experiment battery replacement (<code>ADR-05</code>).</td>
+<td>Robot-ID/timestamped battery V/I/T logging for endurance analysis (<code>SYS-D-023</code> noted for retirement/simplification under <code>ADR-05</code> since setup config/calibration persists in EEPROM/SPIFFS).</td>
 </tr>
 <tr>
 <td><strong>Interfaces (3)</strong></td>
