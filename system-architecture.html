@@ -187,7 +187,7 @@
 <li><strong>Mobile Phone &amp; Web App Level (Basic Operator Control):</strong> Browser-based web application on mobile phones or laptops communicating directly with the robot over <strong>Web BLE</strong> (Web Bluetooth) for basic teleoperation, status monitoring, and quick testing.</li>
 <li><strong>High-Level Control API Level (Research &amp; Fleet Control):</strong> Programmatic API utilizing the <strong>ESP32 integrated radio interfaces — Wi-Fi, Bluetooth/BLE, and ESP-NOW</strong> — for high-level autonomy, multi-agent coordination, and research experimentation.</li>
 </ol>
-<p>The current development phase focuses on designing, fabricating, and validating the <strong>three core PCBs</strong> (<code>PCB-01</code>, <code>PCB-02</code>, <code>PCB-03</code>) while defining a standardized expansion bus for future <code>PCB-04</code> AUX modules.</p>
+<p>The current development phase focuses on designing, fabricating, and validating the <strong>three core PCBs</strong> (<code>PCB-01</code>, <code>PCB-02</code>, <code>PCB-03</code>) while defining a standardized expansion bus for future <code>PCB-04</code> AUX modules — including an optional <strong>plug-in Companion Single-Board Computer (SBC)</strong> (e.g., Raspberry Pi / Orange Pi / Jetson-class) for future onboard Linux/ROS 2, vision, or edge-AI workloads without redesigning the base platform.</p>
 <h3 id="12-outcomes">1.2 Outcomes</h3>
 <p>In alignment with ISO/IEC/IEEE 15288:2023 Clause 6.4.4.2, the expected outcomes of this process are:</p>
 <ol>
@@ -505,10 +505,10 @@
 </tr>
 <tr>
 <td><span class="id-badge">AE-05</span></td>
-<td><strong>AUX Expansion Module Slot (<code>PCB-04</code>)</strong></td>
+<td><strong>AUX Expansion Module Slot (<code>PCB-04</code> — Future, SBC-Ready)</strong></td>
 <td style="text-align: center;">Tier 1 · <code>PCB-04</code> <em>(Future)</em></td>
 <td style="text-align: center;"><code>SE-01</code>, <code>SE-03</code></td>
-<td>Reserved standardized mechanical and electrical expansion slot (regulated power + I2C/SPI/UART/GPIO) for future task-specific hardware (custom grippers, extra sensors, cooperative linkages, or optional companion compute).</td>
+<td>Reserved standardized mechanical and electrical expansion slot for future modules, explicitly supporting a <strong>plug-in Companion SBC module</strong> (e.g., Raspberry Pi / Orange Pi / Jetson for onboard ROS 2, SLAM, or vision) as well as custom grippers, sensors, or cooperative linkages. Connects via high-speed UART/USB/SPI + regulated power bus while the ESP32 (<code>PCB-01</code>) remains the real-time low-level controller.</td>
 </tr>
 <tr>
 <td><span class="id-badge">AE-06</span></td>
@@ -610,10 +610,10 @@
 </tr>
 <tr>
 <td><span class="id-badge">IIF-06</span></td>
-<td><code>AE-05</code> (<code>PCB-04</code> AUX) ↔ <code>AE-01</code>/<code>AE-02</code></td>
+<td><code>AE-05</code> (<code>PCB-04</code> AUX / Future SBC) ↔ <code>AE-01</code>/<code>AE-02</code></td>
 <td style="text-align: center;">Mech / Elec / Bus</td>
-<td>Reserved <strong>AUX Header</strong>: fused power rail + I2C/SPI/UART/GPIO + access to <code>PCB-01</code> 2× DC on/off &amp; 2× RC servo channels.</td>
-<td>Future-proof expansion without redesigning <code>PCB-01</code> (<code>STR-05</code>).</td>
+<td>Reserved <strong>AUX Header</strong>: fused high-current power rail (sized for optional SBC buck regulation, e.g., 5 V / 3 A) + high-speed UART (≥ 1 Mbps) / USB / SPI / I2C / GPIO + access to <code>PCB-01</code> 2× DC on/off &amp; 2× RC servo channels.</td>
+<td>Enables plug-in Companion SBC or custom payload without redesigning <code>PCB-01</code> (<code>STR-05</code>); uses same command/telemetry contract as <code>ICD-API</code>.</td>
 </tr>
 <tr>
 <td><span class="id-badge">IIF-07</span></td>
@@ -809,7 +809,7 @@
 <li><strong>Inter-Board Stack Interface (<code>ICD-STACK</code>, <code>PCB-01</code> ↔ <code>PCB-02</code> / <code>PCB-03</code> / <code>PCB-04</code>):</strong> Lock down board outline dimensions, mounting-hole grid, keyed power/signal header pinouts (regulated power, GND, I2C, SPI, UART, E-stop, sync GPIO), and mechanical clearances for ≤ 15 min module swaps (<code>CPP-10</code>).</li>
 <li><strong>Smart Power, Charging &amp; Safety Interface (<code>ICD-PWR</code>, <code>PCB-02</code> &amp; <code>AE-06</code>):</strong> Define the regulated supply rail voltage(s) and current rating, parallel DC charger input range and per-module current limit, cell-balancing &amp; OVP/UVP/OTP/OCP thresholds, BMS I2C register map, hardware E-stop ≤ 100 ms motor-power cutoff, and <code>PCB-01</code> unregulated-input protection/interlock.</li>
 <li><strong>Web BLE Operator Protocol (<code>ICD-BLE</code>, <code>AE-02</code> ↔ <code>AE-08</code>):</strong> Define the BLE GATT Service UUIDs and Characteristics for manual drive control, 2× DC channel toggles, 2× RC servo angles, mode switch, E-stop trigger, and telemetry notifications (input V/I, motor current/predicted torque, IMU, battery SoC/faults).</li>
-<li><strong>High-Level Radio Control API (<code>ICD-API</code>, <code>AE-07</code> ↔ <code>AE-09</code>):</strong> Define the packet schema, framing, and command/telemetry endpoints across <strong>Wi-Fi</strong> (UDP/WebSocket/micro-ROS), <strong>BLE</strong>, and <strong>ESP-NOW</strong> (peer-to-peer &amp; broadcast) so researchers and external collaborators (<code>ST5</code>) can script multi-agent experiments cleanly.</li>
+<li><strong>High-Level Control API (<code>ICD-API</code>, <code>AE-07</code> ↔ <code>AE-09</code> &amp; Future <code>PCB-04</code> SBC):</strong> Define a transport-agnostic command/telemetry packet schema and control arbitration hierarchy (<code>E-Stop &gt; Web BLE Manual &gt; High-Level API / Companion SBC</code>) usable across <strong>Wi-Fi</strong>, <strong>BLE</strong>, <strong>ESP-NOW</strong>, and the wired <strong><code>PCB-04</code> AUX high-speed UART/USB link</strong> for a future plug-in Companion SBC.</li>
 </ol>
 <hr>
 <h3 id="25-assess-architecture-candidates-clause-6443-e">2.5 Assess Architecture Candidates (Clause 6.4.4.3 e)</h3>
@@ -1026,11 +1026,11 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-07</span></td>
-<td><strong><code>PCB-03</code> Navigation Hat &amp; <code>PCB-04</code> AUX Bus Standard</strong></td>
-<td>Unified stackable pin header carrying regulated 5 V &amp; 3.3 V, GND, I2C (with auto-ID EEPROM optional), SPI, UART, and 2–4 GPIOs so <strong>Overhead Projector</strong>, <strong>UWB</strong>, <strong>OptiTrack</strong>, and future <strong>AUX</strong> boards are plug-compatible.</td>
-<td>Custom cable harness per sensor (fails <code>CPP-09</code> ≤ 4 h integration target).</td>
-<td style="text-align: center;"><strong>Proposed</strong> — Freeze pinout in <code>ICD-STACK</code> before <code>PCB-01</code> layout</td>
-<td><code>AC-02</code>, <code>CPP-09</code>, <code>CPP-10</code></td>
+<td><strong><code>PCB-03</code> Navigation Hat &amp; <code>PCB-04</code> AUX / Future SBC Bus</strong></td>
+<td>Unified stackable pin header carrying regulated main bus + 5 V / 3.3 V, GND, I2C, SPI, <strong>high-speed UART (≥ 1 Mbps) / USB</strong>, and 2–4 GPIOs so <strong>Overhead Projector</strong>, <strong>UWB</strong>, <strong>OptiTrack</strong>, and a future <strong>plug-in Companion SBC (<code>PCB-04</code> AUX)</strong> can attach without modifying <code>PCB-01</code> or <code>PCB-02</code>.</td>
+<td>Custom cable harness per sensor or fixed onboard SBC on all 10 units (fails <code>CPP-09</code> or <code>SC-06</code> 100k THB cap).</td>
+<td style="text-align: center;"><strong>Proposed</strong> — Freeze pinout &amp; AUX power budget in <code>ICD-STACK</code> before <code>PCB-01</code> layout</td>
+<td><code>AC-01</code>, <code>AC-02</code>, <code>CPP-09</code>, <code>CPP-10</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-08</span></td>
