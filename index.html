@@ -20,7 +20,9 @@
           <a href="business-analysis.html">01 Business Analysis</a>
           <a href="stakeholder-requirements.html">02 Stakeholder Req.</a>
           <a href="system-requirements.html">03 System Req. (SyRS)</a>
-          <a href="system-architecture.html">04 System Arch.</a>
+          <a href="system-architecture.html">04 System Arch. (SAD)</a>
+          <a href="architecture-decisions.html">05 Arch. Decisions (ADR)</a>
+          <a href="system-design.html">06 System Design (SDD)</a>
       </nav>
     </div>
     <div class="topbar-right">
@@ -32,15 +34,15 @@
     <section class="hero">
       <div class="hero-badges">
         <span class="hero-badge">REVISION 2.3</span>
-        <span class="hero-badge">ISO/IEC/IEEE 29148 &amp; 15288</span>
+        <span class="hero-badge">ISO/IEC/IEEE 29148, 15288 &amp; 42010:2022</span>
         <span class="hero-badge">BRAIN ROBOTICS LAB · IST · VISTEC</span>
       </div>
       <h1>Mobile Robot Platform for Multi-Agent Robotic System Research</h1>
       <p>
         Unified Systems Engineering documentation suite covering Business Analysis,
         Stakeholder Needs &amp; Requirements (StRS), System Requirements Specification (SyRS),
-        and System Architecture Definition (SAD). Every document is searchable online and formatted
-        for publication-grade A4 PDF export.
+        System Architecture Description (SAD, ISO/IEC/IEEE 42010:2022), and Architecture Decision
+        Records (ADR). Every document is searchable online and formatted for publication-grade A4 PDF export.
       </p>
     </section>
 
@@ -129,16 +131,48 @@
         <div>
           <div class="doc-card-top">
             <span class="doc-code">DOC-04 / SAD</span>
-            <span class="rev-pill">Rev 0.1</span>
+            <span class="rev-pill">Rev 1.0</span>
           </div>
-          <h2>System Architecture Definition Process Worksheet</h2>
-          <p>Defines the ISO/IEC/IEEE 15288:2023 Clause 6.4.4 three-tier architecture (ESP32 MCU, Mobile/Web BLE App, High-Level Wi-Fi/BLE/ESP-NOW API) and 3+1 modular PCB stack (Base PCB-01, Smart Power PCB-02 with parallel charging &amp; OVP/UVP/OTP/OCP, Navigation Hat PCB-03 for Projector/UWB/OptiTrack, and future AUX PCB-04).</p>
-          <div class="doc-stats"><span class="stat-chip">3+1 PCB Stack</span><span class="stat-chip">Web BLE</span><span class="stat-chip">ESP32 Multi-Radio</span><span class="stat-chip">ADR-01–08</span><span class="stat-chip">19 sections</span><span class="stat-chip">20 tables</span></div>
+          <h2>System Architecture Description (SAD)</h2>
+          <p>ISO/IEC/IEEE 42010:2022 conformant Architecture Description defining Stakeholder Perspectives (SP-01–06), interrogative Concerns (AC-01–08), Aspects (ASP-01–07), 7 versioned Viewpoints &amp; Views (VP/VW-01–07), 14 View Components (VCMP-01–14), Correspondences (CM/COR), 3+1 PCB stack, and 176-requirement milestone allocation.</p>
+          <div class="doc-stats"><span class="stat-chip">ISO 42010:2022</span><span class="stat-chip">SP/AC/ASP</span><span class="stat-chip">VP/VW-01–07</span><span class="stat-chip">3+1 PCB Stack</span><span class="stat-chip">36 sections</span><span class="stat-chip">38 tables</span></div>
         </div>
         <div class="doc-actions">
           <a class="btn btn-primary" href="system-architecture.html">Open Web View</a>
-          <a class="btn" href="pdf/04-system-architecture-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="pdf/04-system-architecture-rev1.0.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
           <a class="btn" href="docs/system-architecture.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-05 / ADR</span>
+            <span class="rev-pill">Rev 1.0</span>
+          </div>
+          <h2>Architecture Decision Records (ADR)</h2>
+          <p>ISO/IEC/IEEE 42010:2022 Clause 6.10 companion decision catalog recording ADR-01–10 with decision authority, constraints, rejected alternatives, trade-offs, inter-decision relationships, consequences, timestamps, and AD rationale.</p>
+          <div class="doc-stats"><span class="stat-chip">ISO 42010 §6.10</span><span class="stat-chip">ADR-01–10</span><span class="stat-chip">Trade-Offs</span><span class="stat-chip">Decision Graph</span><span class="stat-chip">19 sections</span><span class="stat-chip">11 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="architecture-decisions.html">Open Web View</a>
+          <a class="btn" href="pdf/05-architecture-decisions-rev1.0.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/architecture-decisions.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-06 / SDD</span>
+            <span class="rev-pill">Rev 0.1</span>
+          </div>
+          <h2>System Design Description (SDD) — Base Module PCB-01</h2>
+          <p>ISO/IEC/IEEE 15288 Clause 6.4.5 hardware design description &amp; SAD audit for PCB-01 (ESP32-S3-WROOM-1, 2x DRV8833 for 4x 6V N20 encoders, 6V/5A buck-boost, V_bat FET drivers, 2x RC servos, INA219 + torque sense, 6-axis IMU, OLED, NeoPixel, soft power &amp; E-stop).</p>
+          <div class="doc-stats"><span class="stat-chip">PCB-01 Design</span><span class="stat-chip">SAD Audit</span><span class="stat-chip">ESP32-S3 Pinout</span><span class="stat-chip">2x DRV8833</span><span class="stat-chip">20 sections</span><span class="stat-chip">7 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="system-design.html">Open Web View</a>
+          <a class="btn" href="pdf/06-system-design-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/system-design.md" target="_blank" rel="noopener">Raw .md</a>
         </div>
       </article>
     </section>
@@ -166,7 +200,7 @@
     </section>
 
     <footer class="portal-footer">
-      <strong>BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</strong> · Revision 2.3 (Working Draft) · Updated 2026-12-02<br />
+      <strong>BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</strong> · Revision 2.3 (Working Draft) · Updated 2026-12-18<br />
       Click <strong>Download PDF</strong> on any document to open a pre-rendered, print-ready A4 PDF with 20 mm / 18 mm margins and full table borders.
     </footer>
   </main>

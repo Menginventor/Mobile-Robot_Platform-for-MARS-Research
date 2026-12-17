@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture Decision Records (ADR) — Rev 1.0 | MARS Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=2.3.6" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-05 / ADR — Architecture Decision Records (ADR)";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 1.0 · MARS Research";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MARS</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="business-analysis.html">01 Business Analysis</a>
+          <a href="stakeholder-requirements.html">02 Stakeholder Req.</a>
+          <a href="system-requirements.html">03 System Req. (SyRS)</a>
+          <a href="system-architecture.html">04 System Arch. (SAD)</a>
+          <a href="architecture-decisions.html" class="active">05 Arch. Decisions (ADR)</a>
+          <a href="system-design.html">06 System Design (SDD)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/architecture-decisions.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/05-architecture-decisions-rev1.0.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF with 20mm margins">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-decision-recording-strategy-governance-selection-criteria-iso-42010-6101">1. Decision Recording Strategy, Governance &amp; Selection Criteria (ISO 42010 §6.10.1)</a></li>
+          <li><a class="toc-level-3" href="#11-purpose-scope">1.1 Purpose &amp; Scope</a></li>
+          <li><a class="toc-level-3" href="#12-decision-selection-criteria-6101">1.2 Decision Selection Criteria (§6.10.1)</a></li>
+          <li><a class="toc-level-3" href="#13-lifecycle-states-authority-relationship-vocabulary">1.3 Lifecycle States, Authority &amp; Relationship Vocabulary</a></li>
+          <li><a class="toc-level-2" href="#2-decision-register-inter-decision-relationship-matrix">2. Decision Register &amp; Inter-Decision Relationship Matrix</a></li>
+          <li><a class="toc-level-3" href="#21-master-decision-register">2.1 Master Decision Register</a></li>
+          <li><a class="toc-level-3" href="#22-inter-decision-relationship-map-6101">2.2 Inter-Decision Relationship Map (§6.10.1)</a></li>
+          <li><a class="toc-level-2" href="#3-detailed-architecture-decision-records-adr-01adr-10">3. Detailed Architecture Decision Records (ADR-01–ADR-10)</a></li>
+          <li><a class="toc-level-3" href="#adr-01-selection-of-baseline-system-architecture-arch-1-modular-31-pcb-esp32-stack">ADR-01: Selection of Baseline System Architecture (ARCH-1: Modular 3+1 PCB ESP32 Stack)</a></li>
+          <li><a class="toc-level-3" href="#adr-02-primary-mcu-selection-on-pcb-01-esp32-s3">ADR-02: Primary MCU Selection on PCB-01 (ESP32-S3)</a></li>
+          <li><a class="toc-level-3" href="#adr-03-motor-current-sensing-torque-prediction-topology-pcb-01">ADR-03: Motor Current Sensing &amp; Torque Prediction Topology (PCB-01)</a></li>
+          <li><a class="toc-level-3" href="#adr-04-pcb-01-unregulated-input-protection-keyed-power-interlock">ADR-04: PCB-01 Unregulated-Input Protection &amp; Keyed Power Interlock</a></li>
+          <li><a class="toc-level-3" href="#adr-05-pcb-02-smart-power-battery-topology-parallel-cc-cv-charger-protection-ic">ADR-05: PCB-02 Smart Power Battery Topology, Parallel CC-CV Charger &amp; Protection IC</a></li>
+          <li><a class="toc-level-3" href="#adr-06-powered-off-between-experiment-battery-replacement-workflow-cpp-05">ADR-06: Powered-Off Between-Experiment Battery Replacement Workflow (CPP-05)</a></li>
+          <li><a class="toc-level-3" href="#adr-07-esp32-24-ghz-radio-coexistence-strategy-wi-fi-ble-esp-now">ADR-07: ESP32 2.4 GHz Radio Coexistence Strategy (Wi-Fi + BLE + ESP-NOW)</a></li>
+          <li><a class="toc-level-3" href="#adr-08-standardized-pcb-03-navigation-hat-pcb-04-aux-future-sbc-expansion-bus-icd-stack">ADR-08: Standardized PCB-03 Navigation Hat &amp; PCB-04 AUX / Future SBC Expansion Bus (ICD-STACK)</a></li>
+          <li><a class="toc-level-3" href="#adr-09-independent-hardware-e-stop-motor-power-cutoff-ae-06-100-ms">ADR-09: Independent Hardware E-Stop Motor-Power Cutoff (AE-06, ≤ 100 ms)</a></li>
+          <li><a class="toc-level-3" href="#adr-10-purpose-built-isoiecieee-420102022-viewpoint-set-gitmarkdown-adl">ADR-10: Purpose-Built ISO/IEC/IEEE 42010:2022 Viewpoint Set &amp; Git/Markdown ADL</a></li>
+          <li><a class="toc-level-2" href="#4-rationale-for-ad-limitations-viewpoints-adfadl-selection-iso-42010-6102">4. Rationale for AD Limitations, Viewpoints &amp; ADF/ADL Selection (ISO 42010 §6.10.2)</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-05 / ADR</span>
+            <span class="rev-pill">Revision 1.0 · Working Draft</span>
+          </div>
+          <h1>Architecture Decision Records (ADR)</h1>
+          <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 1.0 (Working Draft)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-18</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/architecture-decisions.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-decision-recording-strategy-governance-selection-criteria-iso-42010-6101">1. Decision Recording Strategy, Governance &amp; Selection Criteria (ISO 42010 §6.10.1)</a></li>
+          <li class="toc-p-3"><a href="#11-purpose-scope">1.1 Purpose &amp; Scope</a></li>
+          <li class="toc-p-3"><a href="#12-decision-selection-criteria-6101">1.2 Decision Selection Criteria (§6.10.1)</a></li>
+          <li class="toc-p-3"><a href="#13-lifecycle-states-authority-relationship-vocabulary">1.3 Lifecycle States, Authority &amp; Relationship Vocabulary</a></li>
+          <li class="toc-p-2"><a href="#2-decision-register-inter-decision-relationship-matrix">2. Decision Register &amp; Inter-Decision Relationship Matrix</a></li>
+          <li class="toc-p-3"><a href="#21-master-decision-register">2.1 Master Decision Register</a></li>
+          <li class="toc-p-3"><a href="#22-inter-decision-relationship-map-6101">2.2 Inter-Decision Relationship Map (§6.10.1)</a></li>
+          <li class="toc-p-2"><a href="#3-detailed-architecture-decision-records-adr-01adr-10">3. Detailed Architecture Decision Records (ADR-01–ADR-10)</a></li>
+          <li class="toc-p-3"><a href="#adr-01-selection-of-baseline-system-architecture-arch-1-modular-31-pcb-esp32-stack">ADR-01: Selection of Baseline System Architecture (ARCH-1: Modular 3+1 PCB ESP32 Stack)</a></li>
+          <li class="toc-p-3"><a href="#adr-02-primary-mcu-selection-on-pcb-01-esp32-s3">ADR-02: Primary MCU Selection on PCB-01 (ESP32-S3)</a></li>
+          <li class="toc-p-3"><a href="#adr-03-motor-current-sensing-torque-prediction-topology-pcb-01">ADR-03: Motor Current Sensing &amp; Torque Prediction Topology (PCB-01)</a></li>
+          <li class="toc-p-3"><a href="#adr-04-pcb-01-unregulated-input-protection-keyed-power-interlock">ADR-04: PCB-01 Unregulated-Input Protection &amp; Keyed Power Interlock</a></li>
+          <li class="toc-p-3"><a href="#adr-05-pcb-02-smart-power-battery-topology-parallel-cc-cv-charger-protection-ic">ADR-05: PCB-02 Smart Power Battery Topology, Parallel CC-CV Charger &amp; Protection IC</a></li>
+          <li class="toc-p-3"><a href="#adr-06-powered-off-between-experiment-battery-replacement-workflow-cpp-05">ADR-06: Powered-Off Between-Experiment Battery Replacement Workflow (CPP-05)</a></li>
+          <li class="toc-p-3"><a href="#adr-07-esp32-24-ghz-radio-coexistence-strategy-wi-fi-ble-esp-now">ADR-07: ESP32 2.4 GHz Radio Coexistence Strategy (Wi-Fi + BLE + ESP-NOW)</a></li>
+          <li class="toc-p-3"><a href="#adr-08-standardized-pcb-03-navigation-hat-pcb-04-aux-future-sbc-expansion-bus-icd-stack">ADR-08: Standardized PCB-03 Navigation Hat &amp; PCB-04 AUX / Future SBC Expansion Bus (ICD-STACK)</a></li>
+          <li class="toc-p-3"><a href="#adr-09-independent-hardware-e-stop-motor-power-cutoff-ae-06-100-ms">ADR-09: Independent Hardware E-Stop Motor-Power Cutoff (AE-06, ≤ 100 ms)</a></li>
+          <li class="toc-p-3"><a href="#adr-10-purpose-built-isoiecieee-420102022-viewpoint-set-gitmarkdown-adl">ADR-10: Purpose-Built ISO/IEC/IEEE 42010:2022 Viewpoint Set &amp; Git/Markdown ADL</a></li>
+          <li class="toc-p-2"><a href="#4-rationale-for-ad-limitations-viewpoints-adfadl-selection-iso-42010-6102">4. Rationale for AD Limitations, Viewpoints &amp; ADF/ADL Selection (ISO 42010 §6.10.2)</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-decision-recording-strategy-governance-selection-criteria-iso-42010-6101">1. Decision Recording Strategy, Governance &amp; Selection Criteria (ISO 42010 §6.10.1)</h2>
+<h3 id="11-purpose-scope">1.1 Purpose &amp; Scope</h3>
+<p>In accordance with <strong>ISO/IEC/IEEE 42010:2022 Clause 6.10.1 and 6.10.2</strong>, this document records all <strong>essential architecture decisions</strong>, <strong>alternatives considered and rejected</strong>, <strong>inter-decision relationships</strong>, and <strong>architecture rationale</strong> governing the Mobile Robot Platform for Multi-Agent Robotic System (MARS) Research.</p>
+<p>This ADR catalog acts as a first-class companion AD work product linked to <code>DOC-04 / SAD</code> via Correspondence <code>COR-07</code> (<code>CM-06</code>). Separating detailed ADRs into <code>DOC-05 / ADR</code> keeps <code>DOC-04 / SAD</code> concise while giving hardware, firmware, and software engineers a dedicated, version-controlled decision log.</p>
+<h3 id="12-decision-selection-criteria-6101">1.2 Decision Selection Criteria (§6.10.1)</h3>
+<p>A technical or programmatic choice shall be recorded as an ADR when it satisfies one or more of the following ISO/IEC/IEEE 42010:2022 Clause 6.10.1 criteria:</p>
+<ol>
+<li><strong>Architecturally Significant Requirements:</strong> Directly governs satisfaction of Critical Performance Parameters (<code>CPP-01</code>–<code>CPP-10</code>) or hard system constraints (<code>SC-01</code>–<code>SC-07</code>).</li>
+<li><strong>Fundamental Concerns:</strong> Addresses safety (<code>AC-04</code>), affordability (<code>AC-01</code>), modularity (<code>AC-02</code>), wireless scalability (<code>AC-03</code>), endurance (<code>AC-05</code>), or data integrity (<code>AC-06</code>).</li>
+<li><strong>High Cost of Change:</strong> Decisions that become costly to reverse once PCB Gerbers (<code>PCB-01</code>–<code>PCB-03</code>) are sent for fabrication or 10-robot hardware is procured.</li>
+<li><strong>Cross-Stakeholder Impact:</strong> Affects multiple stakeholders (<code>ST1</code>–<code>ST5</code>) or alters operational workflows (e.g., powered-off battery replacement, Web BLE pairing).</li>
+<li><strong>System Vulnerability &amp; Hazard Mitigation:</strong> Mitigates lithium battery thermal runaway, unregulated-input damage, or emergency-stop failure (<code>AR-01</code>–<code>AR-06</code>).</li>
+<li><strong>Standards, ADFs, ADLs &amp; Tooling:</strong> Governs the architecture description method itself (<code>ADR-10</code>).</li>
+</ol>
+<h3 id="13-lifecycle-states-authority-relationship-vocabulary">1.3 Lifecycle States, Authority &amp; Relationship Vocabulary</h3>
+<ul>
+<li><strong>Lifecycle States:</strong></li>
+<li><code>Open</code> — Trade study or bench measurement in progress; must be closed prior to Revision A PCB layout freeze.</li>
+<li><code>Proposed</code> — Direction selected by Engineering (<code>ST3</code>); awaiting formal review/sign-off by Lab Advisor (<code>ST1</code>) and Project Owner (<code>ST2</code>).</li>
+<li><code>Accepted</code> — Formally approved baseline decision governing implementation.</li>
+<li><code>Deprecated</code> / <code>Superseded</code> — Replaced by a newer ADR (retained in full for historical rationale per §6.10.1 Note 3).</li>
+<li><strong>Standardized Inter-Decision Relationship Vocabulary (ISO 42010:2022 §6.10.1 Example):</strong>
+  <code>constrains</code> · <code>influences</code> · <code>enables</code> · <code>triggers</code> · <code>forces</code> · <code>subsumes</code> · <code>refines</code> · <code>conflicts with</code> · <code>exposes</code> · <code>is compatible with</code>.</li>
+</ul>
+<hr>
+<h2 id="2-decision-register-inter-decision-relationship-matrix">2. Decision Register &amp; Inter-Decision Relationship Matrix</h2>
+<h3 id="21-master-decision-register">2.1 Master Decision Register</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">ADR ID</th>
+<th>Decision Title</th>
+<th style="text-align: center;">Status</th>
+<th style="text-align: center;">Decision Authority / Owner</th>
+<th style="text-align: center;">Linked Concerns (<code>AC-*</code>)</th>
+<th style="text-align: center;">Linked Aspects (<code>ASP-*</code>)</th>
+<th>Affected AD Elements</th>
+<th style="text-align: center;">Last Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-01</span></td>
+<td>Selection of Baseline System Architecture (<code>ARCH-1</code>: 3+1 PCB ESP32 Stack)</td>
+<td style="text-align: center;"><strong>Accepted</strong></td>
+<td style="text-align: center;"><code>ST1</code>, <code>ST2</code>, <code>ST3</code></td>
+<td style="text-align: center;"><code>AC-01</code>–<code>AC-08</code></td>
+<td style="text-align: center;"><code>ASP-01</code>–<code>ASP-07</code></td>
+<td><code>VW-01</code>–<code>VW-07</code>, <code>AE-01</code>–<code>AE-12</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-02</span></td>
+<td>Primary MCU Selection on <code>PCB-01</code> (<code>ESP32-S3</code>)</td>
+<td style="text-align: center;"><strong>Proposed</strong></td>
+<td style="text-align: center;"><code>ST3</code></td>
+<td style="text-align: center;"><code>AC-01</code>, <code>AC-03</code>, <code>AC-06</code></td>
+<td style="text-align: center;"><code>ASP-02</code>, <code>ASP-03</code>, <code>ASP-05</code></td>
+<td><code>AE-01</code>, <code>AE-02</code>, <code>AE-07</code>, <code>IIF-01</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-03</span></td>
+<td>Motor Current Sensing &amp; Torque Prediction Topology (<code>PCB-01</code>)</td>
+<td style="text-align: center;"><strong>Open</strong></td>
+<td style="text-align: center;"><code>ST3</code></td>
+<td style="text-align: center;"><code>AC-06</code></td>
+<td style="text-align: center;"><code>ASP-02</code>, <code>ASP-04</code></td>
+<td><code>AE-01</code>, <code>AE-02</code>, <code>IIF-01</code>, <code>VW-03</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-04</span></td>
+<td><code>PCB-01</code> Unregulated-Input Protection &amp; Keyed Power Interlock</td>
+<td style="text-align: center;"><strong>Proposed</strong></td>
+<td style="text-align: center;"><code>ST3</code></td>
+<td style="text-align: center;"><code>AC-04</code>, <code>AC-07</code></td>
+<td style="text-align: center;"><code>ASP-02</code>, <code>ASP-06</code></td>
+<td><code>AE-01</code>, <code>AE-06</code>, <code>IIF-02</code>, <code>VW-06</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-05</span></td>
+<td><code>PCB-02</code> Smart Power Battery Topology, Parallel CC-CV Charger &amp; Protection IC</td>
+<td style="text-align: center;"><strong>Open</strong></td>
+<td style="text-align: center;"><code>ST3</code>, <code>ST2</code></td>
+<td style="text-align: center;"><code>AC-01</code>, <code>AC-04</code>, <code>AC-05</code></td>
+<td style="text-align: center;"><code>ASP-02</code>, <code>ASP-06</code>, <code>ASP-07</code></td>
+<td><code>AE-03</code>, <code>AE-11</code>, <code>IIF-02</code>, <code>IIF-03</code>, <code>IIF-11</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-06</span></td>
+<td>Powered-Off Between-Experiment Battery Replacement Workflow (<code>CPP-05</code>)</td>
+<td style="text-align: center;"><strong>Accepted</strong></td>
+<td style="text-align: center;"><code>ST2</code>, <code>ST3</code>, <code>ST4</code></td>
+<td style="text-align: center;"><code>AC-05</code></td>
+<td style="text-align: center;"><code>ASP-03</code>, <code>ASP-06</code>, <code>ASP-07</code></td>
+<td><code>AE-02</code>, <code>AE-03</code>, <code>AE-11</code>, <code>VW-06</code>, <code>VW-07</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-07</span></td>
+<td>ESP32 2.4 GHz Radio Coexistence Strategy (<code>Wi-Fi</code> + <code>BLE</code> + <code>ESP-NOW</code>)</td>
+<td style="text-align: center;"><strong>Proposed</strong></td>
+<td style="text-align: center;"><code>ST3</code></td>
+<td style="text-align: center;"><code>AC-03</code>, <code>AC-08</code></td>
+<td style="text-align: center;"><code>ASP-03</code>, <code>ASP-05</code></td>
+<td><code>AE-02</code>, <code>AE-07</code>, <code>AE-08</code>, <code>IIF-07</code>–<code>IIF-09</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-08</span></td>
+<td>Standardized <code>PCB-03</code> Nav Hat &amp; <code>PCB-04</code> AUX / Future SBC Expansion Bus</td>
+<td style="text-align: center;"><strong>Proposed</strong></td>
+<td style="text-align: center;"><code>ST3</code>, <code>ST1</code></td>
+<td style="text-align: center;"><code>AC-01</code>, <code>AC-02</code>, <code>AC-07</code></td>
+<td style="text-align: center;"><code>ASP-02</code>, <code>ASP-05</code>, <code>ASP-07</code></td>
+<td><code>AE-01</code>, <code>AE-04</code>, <code>AE-05</code>, <code>IIF-05</code>, <code>IIF-06</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-09</span></td>
+<td>Independent Hardware E-Stop Motor-Power Cutoff (<code>AE-06</code>, ≤ 100 ms)</td>
+<td style="text-align: center;"><strong>Proposed</strong></td>
+<td style="text-align: center;"><code>ST3</code>, <code>ST4</code></td>
+<td style="text-align: center;"><code>AC-04</code></td>
+<td style="text-align: center;"><code>ASP-03</code>, <code>ASP-06</code></td>
+<td><code>AE-01</code>, <code>AE-06</code>, <code>IIF-04</code>, <code>VW-06</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">ADR-10</span></td>
+<td>Purpose-Built ISO/IEC/IEEE 42010:2022 Viewpoint Set &amp; Git/Markdown ADL</td>
+<td style="text-align: center;"><strong>Accepted</strong></td>
+<td style="text-align: center;"><code>ST1</code>, <code>ST3</code></td>
+<td style="text-align: center;"><code>AC-01</code>, <code>AC-07</code>, <code>AC-08</code></td>
+<td style="text-align: center;"><code>ASP-07</code></td>
+<td><code>SAD</code>, <code>ADR</code>, <code>VP-01</code>–<code>VP-07</code>, <code>MK-01</code>–<code>MK-08</code></td>
+<td style="text-align: center;">2026-12-17</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-inter-decision-relationship-map-6101">2.2 Inter-Decision Relationship Map (§6.10.1)</h3>
+<pre><code class="language-text">  [ADR-01: ARCH-1 3+1 PCB ESP32 Stack]
+     |-- enables -----&gt; [ADR-02: ESP32-S3 MCU]
+     |                     |-- constrains --&gt; [ADR-03: Motor Current Sense ADC]
+     |                     |-- triggers ----&gt; [ADR-07: 2.4 GHz Radio Coexistence]
+     |                     +-- constrains --&gt; [ADR-08: PCB-03/04 Stack Bus Pinout]
+     |-- forces ------&gt; [ADR-04: PCB-01 Unregulated-Input Protection]
+     |-- refines -----&gt; [ADR-05: PCB-02 Battery, Parallel Charger &amp; BMS]
+     |                     |-- enables -----&gt; [ADR-06: Powered-Off Battery Swap]
+     |                     +-- constrains --&gt; [ADR-04: Voltage Envelope]
+     |                     +-- influences --&gt; [ADR-09: High-Side E-Stop Cutoff]
+     +-- enables -----&gt; [ADR-08: PCB-03 Nav Hat &amp; PCB-04 AUX / Future SBC]
+
+  [ADR-10: ISO 42010 Viewpoints &amp; Markdown ADL] -- governs --&gt; (All ADRs &amp; SAD Views)
+</code></pre>
+<hr>
+<h2 id="3-detailed-architecture-decision-records-adr-01adr-10">3. Detailed Architecture Decision Records (<code>ADR-01</code>–<code>ADR-10</code>)</h2>
+<h3 id="adr-01-selection-of-baseline-system-architecture-arch-1-modular-31-pcb-esp32-stack">ADR-01: Selection of Baseline System Architecture (<code>ARCH-1</code>: Modular 3+1 PCB ESP32 Stack)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-01</code> · <strong>Accepted</strong></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Lab Advisor (<code>ST1</code>), Project Owner (<code>ST2</code>), Lead Engineer (<code>ST3</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <code>2026-12-17</code> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-01</code>–<code>AC-08</code> · <code>ASP-01</code>–<code>ASP-07</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>VW-01</code>–<code>VW-07</code>, <code>AE-01</code>–<code>AE-12</code>, <code>IIF-01</code>–<code>IIF-12</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>enables</code> <code>ADR-02</code>, <code>ADR-08</code>; <code>forces</code> <code>ADR-04</code>; <code>refines</code> <code>ADR-05</code>; <code>is compatible with</code> <code>ADR-10</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Adopt <strong><code>ARCH-1</code> — Modular 3-PCB ESP32 Stack (<code>PCB-01</code> Base, <code>PCB-02</code> Smart Power, <code>PCB-03</code> Navigation Hat, plus reserved <code>PCB-04</code> AUX slot) + Tier 2 Web BLE Mobile/Web App + Tier 3 High-Level Multi-Radio API (Wi-Fi / BLE / ESP-NOW)</strong> as the baseline system architecture for the MARS Mobile Robot Platform.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must field ≥ 10 active robots plus shared charging/localization/networking infrastructure within <strong>≤ 100,000 THB</strong> (<code>SC-06</code>, <code>SYS-C-001</code>), using in-house 3D printing/laser cutting and 2/4-layer commercial PCBs (<code>SC-02</code>–<code>SC-05</code>). Assumes initial multi-agent navigation workloads can run on ESP32 + offboard host/projector/UWB/OptiTrack without requiring an onboard Linux SBC on all 10 units.</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em><code>ARCH-2</code> — Monolithic Single-PCB ESP32 Robot (Score 3.65/5.00):</em> <strong>Rejected.</strong> Although slightly cheaper (~52k–65k THB total), combining power regulation, battery charging, MCU, motor drivers, and localization sensors onto one board violates <code>ASC3</code> modularity: any change to battery chemistry or localization sensor requires respinning the entire PCB, failing <code>CPP-09</code> (≤ 4 h sensor integration) and <code>CPP-10</code> (≤ 15 min module swap).
+  2. <em><code>ARCH-3</code> — Hybrid Linux SBC + RT-MCU Stack (Score 3.60/5.00):</em> <strong>Rejected for baseline.</strong> Dual compute (e.g., Raspberry Pi + STM32) pushes 10-robot cost to ~92k–115k THB (at risk of breaching <code>SC-06</code>), increases idle power draw (~8–15 W), complicates battery swaps with OS shutdown/boot delays, and removes zero-install Web BLE simplicity. Onboard SBC capability is instead preserved as an optional plug-in via <code>PCB-04</code> AUX (<code>ADR-08</code>).
+  3. <em><code>ARCH-4</code> — Commercial Robot Base + Custom Hat (Score 2.25/5.00):</em> <strong>Rejected.</strong> Costs ~120k–270k THB (violates <code>SC-06</code>), introduces vendor lock-in, and denies full hardware/BoM ownership (<code>STR-03</code>) and custom motor-current torque sensing (<code>STR-14</code>).</li>
+<li><strong>Rationale:</strong> <code>ARCH-1</code> scored <strong>4.90/5.00</strong> in the weighted trade study (<code>SAD §6.1</code>), delivering 22%–40% budget contingency (~60k–78k THB estimated total), strict hardware isolation of safety-critical battery circuits onto <code>PCB-02</code>, and modular localization hats via <code>PCB-03</code>.</li>
+<li><strong>Consequences:</strong> Requires upfront interface discipline (<code>ICD-STACK</code>, <code>ICD-PWR</code>, <code>ICD-BLE</code>, <code>ICD-API</code>) and introduces inter-board connectors (<code>AR-05</code>) and single-radio 2.4 GHz coexistence management (<code>AR-01</code>).</li>
+<li><strong>Source Citations:</strong> <code>BA Rev 2.3 §3.4.4 (ASC3)</code>; <code>SyRS Rev 2.3 (SC-06, CPP-01–10)</code>; <code>SAD Rev 1.0 §6.1</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-02-primary-mcu-selection-on-pcb-01-esp32-s3">ADR-02: Primary MCU Selection on <code>PCB-01</code> (<code>ESP32-S3</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-02</code> · <strong>Proposed</strong> <em>(Confirm GPIO pin budget on <code>PCB-01</code> schematic)</em></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Lead Hardware/Firmware Engineer (<code>ST3</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-01</code>, <code>AC-03</code>, <code>AC-06</code> · <code>ASP-02</code>, <code>ASP-03</code>, <code>ASP-05</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-01</code>, <code>AE-02</code>, <code>AE-07</code>, <code>IIF-01</code>, <code>VW-03</code>, <code>VW-04</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>enabled by</code> <code>ADR-01</code>; <code>constrains</code> <code>ADR-03</code>, <code>ADR-08</code>; <code>triggers</code> <code>ADR-07</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Select the <strong>ESP32-S3</strong> (dual-core Xtensa LX7 @ 240 MHz, native USB-C OTG/JTAG/CDC, integrated Wi-Fi 802.11 b/g/n, BLE 5.0, ESP-NOW, up to 45 GPIOs, dual ADCs, MCPWM/PCNT hardware peripherals) as the primary onboard microcontroller on <code>PCB-01</code>.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must fit within ~150–250 THB module unit cost, support simultaneous quadrature encoder counting, motor PWM, 2× RC servo PWM, 2× DC channel switching, IMU SPI/I2C, BMS I2C, motor-current + input V/I ADC sampling, and <code>PCB-03</code>/<code>PCB-04</code> expansion buses.</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Classic ESP32 (WROOM-32):</em> <strong>Rejected.</strong> Lacks native USB-C JTAG/CDC (requires external USB-UART bridge IC), has fewer usable GPIOs after strapping/flash pins, and only supports BLE 4.2.
+  2. <em>ESP32-C6 (RISC-V):</em> <strong>Rejected.</strong> Single-core architecture increases real-time jitter risk when running closed-loop PID + ADC torque sampling concurrently with Wi-Fi/BLE/ESP-NOW stacks; fewer GPIOs for <code>PCB-03</code>/<code>PCB-04</code> buses.
+  3. <em>STM32 + Separate Wi-Fi/BLE Module:</em> <strong>Rejected.</strong> Increases BOM cost, PCB area, and dual-firmware maintenance complexity without clear benefit for this phase.</li>
+<li><strong>Rationale:</strong> Dual-core FreeRTOS partitioning allows Core 0 to service Wi-Fi/BLE/ESP-NOW while Core 1 runs deterministic motor PID, encoder PCNT, and ADC sampling. Native USB-C JTAG accelerates student debugging (<code>DSN-18</code>, <code>STR-24</code>).</li>
+<li><strong>Consequences:</strong> All 2.4 GHz protocols share a single RF front-end (<code>ADR-07</code>). Pin-multiplexing map must be verified before <code>PCB-01</code> schematic freeze so strapping pins do not conflict with <code>ICD-STACK</code>.</li>
+<li><strong>Source Citations:</strong> Espressif ESP32-S3 Technical Reference Manual; <code>SyRS Rev 2.3 (SYS-F-006, SYS-P-024, SYS-IF-002)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-03-motor-current-sensing-torque-prediction-topology-pcb-01">ADR-03: Motor Current Sensing &amp; Torque Prediction Topology (<code>PCB-01</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-03</code> · <strong>Open — Circuit Selection Trade Study</strong></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Hardware Engineer (<code>ST3</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-06</code> · <code>ASP-02</code>, <code>ASP-04</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-01</code>, <code>AE-02</code>, <code>IIF-01</code>, <code>VW-03</code>, <code>VW-05</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>constrained by</code> <code>ADR-02</code>; <code>is compatible with</code> <code>ADR-09</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Implement <strong>inline or low-side shunt current sensing with a dedicated high-CMRR bidirectional current-sense amplifier</strong> (e.g., INA240 / INA181) OR select a <strong>motor driver IC with an integrated analog current mirror (<code>IPROPI</code>)</strong> on <code>PCB-01</code>, combined with RC anti-aliasing filtering and firmware calibration <code>τ = Kt · (I − I0)</code> for real-time torque prediction.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must match selected drivetrain motor stall current and ESP32-S3 ADC input range (0–3.1 V) with sufficient SNR for ≥ 10 Hz research logging (<code>CPP-06</code>, <code>STR-14</code>) and overcurrent fault detection (<code>SYS-S-008</code>).</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Open-loop voltage/PWM-based torque estimation (no current sensor):</em> <strong>Rejected.</strong> Inaccurate under battery sag, stall, or cooperative object pushing; fails <code>STR-14</code> / <code>SYS-D-002</code>.
+  2. <em>External Hall-effect current sensors (e.g., ACS712):</em> <strong>Rejected.</strong> Bulky PCB footprint, susceptible to stray magnetic fields from nearby motors, and poor low-current resolution.</li>
+<li><strong>Rationale:</strong> Shunt + high-CMRR amplifier or integrated <code>IPROPI</code> driver provides compact, low-cost, linear current measurement directly usable for torque estimation and overcurrent protection.</li>
+<li><strong>Consequences:</strong> Requires careful Kelvin shunt routing on <code>PCB-01</code> and PWM-synchronized ADC sampling to mitigate switching noise (<code>AR-04</code>). Bench calibration of <code>Kt</code> and <code>I0</code> must be stored in EEPROM/SPIFFS.</li>
+<li><strong>Source Citations:</strong> <code>SyRS Rev 2.3 (CR-01, SYS-P-020, SYS-D-002, SYS-S-008)</code>; <code>SAD Rev 1.0 (AR-04)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-04-pcb-01-unregulated-input-protection-keyed-power-interlock">ADR-04: <code>PCB-01</code> Unregulated-Input Protection &amp; Keyed Power Interlock</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-04</code> · <strong>Proposed</strong> <em>(Define safe voltage envelope on <code>PCB-01</code>)</em></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Hardware Engineer (<code>ST3</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-04</code>, <code>AC-07</code> · <code>ASP-02</code>, <code>ASP-06</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-01</code>, <code>AE-06</code>, <code>IIF-02</code>, <code>VW-03</code>, <code>VW-06</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>forced by</code> <code>ADR-01</code>; <code>constrained by</code> <code>ADR-05</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Because <code>PCB-01</code> omits a main battery buck/boost regulator (delegating regulation to <code>PCB-02</code>), <code>PCB-01</code> shall enforce a <strong>keyed polarized power header</strong> strictly mating with <code>PCB-02</code> (or a regulated bench adapter) AND incorporate <strong>on-board reverse-polarity + overvoltage protection (OVP eFuse/TVS/crowbar clamp)</strong> plus explicit silkscreen warning (<code>REGULATED INPUT ONLY — USE PCB-02</code>).</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must protect the ESP32-S3, IMU, and motor drivers against accidental direct connection of a raw 2S/3S/4S battery or reversed bench leads in a multi-student laboratory (<code>SC-07</code>).</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Unprotected standard 2-pin header on <code>PCB-01</code>:</em> <strong>Rejected.</strong> High likelihood of catastrophic board damage during student lab bring-up (<code>AR-03</code>).
+  2. <em>Duplicate full DC-DC main regulator on <code>PCB-01</code>:</em> <strong>Rejected.</strong> Adds redundant BOM cost, heat, and PCB area already provided by <code>PCB-02</code>.</li>
+<li><strong>Rationale:</strong> Low-cost keyed connectors + input protection clamp eliminate single-mistake board destruction while preserving the clean separation of power regulation onto <code>PCB-02</code>.</li>
+<li><strong>Consequences:</strong> Input OVP threshold must be finalized immediately after <code>ADR-05</code> locks the <code>PCB-02</code> regulated bus voltage. Adds ~30–60 THB per <code>PCB-01</code>.</li>
+<li><strong>Source Citations:</strong> <code>SAD Rev 1.0 (AC-04, AR-03, VW-06)</code>; <code>SyRS Rev 2.3 (SC-07, QC-01)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-05-pcb-02-smart-power-battery-topology-parallel-cc-cv-charger-protection-ic">ADR-05: <code>PCB-02</code> Smart Power Battery Topology, Parallel CC-CV Charger &amp; Protection IC</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-05</code> · <strong>Open — Trade Study</strong> <em>(Select 2S vs. 3S, output rail voltage, charger &amp; BMS ICs)</em></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Hardware Engineer (<code>ST3</code>) &amp; Project Owner (<code>ST2</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-01</code>, <code>AC-04</code>, <code>AC-05</code> · <code>ASP-02</code>, <code>ASP-06</code>, <code>ASP-07</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-03</code>, <code>AE-11</code>, <code>IIF-02</code>, <code>IIF-03</code>, <code>IIF-11</code>, <code>VW-03</code>, <code>VW-06</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>refines</code> <code>ADR-01</code>; <code>enables</code> <code>ADR-06</code>; <code>constrains</code> <code>ADR-04</code>; <code>influences</code> <code>ADR-09</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Realize <code>PCB-02</code> as a self-contained <strong>Smart Power Module</strong> combining: (1) a <strong>removable 2S or 3S Li-ion (18650/21700) or LiFePO4 swappable battery pack</strong>, (2) an <strong>integrated CC-CV current-controlled charger IC</strong> permitting multiple <code>PCB-02</code> modules to plug <strong>in parallel</strong> into a single shared lab DC power supply (<code>AE-11</code>), (3) <strong>series-cell balancing</strong>, (4) <strong>autonomous hardware OVP/UVP/OTP/OCP protection FETs</strong> (with NTC thermistor), (5) a <strong>regulated DC-DC output stage</strong> (e.g., 12 V or 8.4 V nominal), and (6) <strong>I2C/SMBus BMS telemetry</strong> to <code>PCB-01</code>.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must deliver <strong>≥ 30 min continuous runtime</strong> (<code>CPP-04</code>), enable <strong>≤ 120 s manual battery swap</strong> (<code>CPP-05</code>), fit within ~1,100–1,500 THB per unit (<code>SC-06</code>), and comply with indoor lithium battery safety controls (<code>SC-07</code>).</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Single-cell 1S Li-ion pack:</em> <strong>Rejected.</strong> Simplifies balancing, but boosting 3.7 V to motor voltage (9–12 V) incurs high boost currents, lower efficiency, and excessive thermal loss under load.
+  2. <em>External standalone hobby balance chargers (no onboard charger on <code>PCB-02</code>):</em> <strong>Rejected.</strong> Requires 10 separate chargers or complex manual balance-lead juggling, failing the requirement for simple parallel plug-in charging from one shared lab DC supply (<code>BA §3.3.2</code>).</li>
+<li><strong>Rationale:</strong> Integrating current-controlled CC-CV charging and hardware protection on every <code>PCB-02</code> allows safe, scalable parallel charging of a 10-robot fleet from one bench DC supply without risk of cross-pack current surges (<code>AR-02</code>).</li>
+<li><strong>Consequences:</strong> Requires formal component trade study (2S vs. 3S cell count, buck vs. buck-boost charger IC, e.g., BQ25792 / IP2368 / MP2672 class + dedicated S-8254 / BQ76920 protection) and thermal verification of ≥ 2 modules charging in parallel (<code>MS-3</code> exit gate).</li>
+<li><strong>Source Citations:</strong> <code>BA Rev 2.3 §3.3.2</code>; <code>SyRS Rev 2.3 (SC-07, CPP-04, CPP-05, SYS-S-009, SYS-S-018)</code>; <code>SAD Rev 1.0 (AR-02)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-06-powered-off-between-experiment-battery-replacement-workflow-cpp-05">ADR-06: Powered-Off Between-Experiment Battery Replacement Workflow (<code>CPP-05</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-06</code> · <strong>Accepted</strong></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Project Owner (<code>ST2</code>), Engineer (<code>ST3</code>), Lead Operator (<code>ST4</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <code>2026-12-17</code> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-05</code> · <code>ASP-03</code>, <code>ASP-06</code>, <code>ASP-07</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-02</code>, <code>AE-03</code>, <code>AE-11</code>, <code>VW-06</code>, <code>VW-07</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>enabled by</code> <code>ADR-05</code>; <code>conflicts with</code> legacy wording in <code>StRS:STR-13</code> / <code>SyRS:SYS-D-023</code> (tracked as <code>INC-01</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Execute battery replacement as a <strong>powered-off between-experiment workflow</strong>: when a low-battery alert fires, the operator stops the experiment (flushing onboard logs cleanly), powers off the robot, swaps the depleted battery pack on <code>PCB-02</code> for a charged pack from <code>AE-11</code> in <strong>≤ 120 s</strong> (<code>CPP-05</code>), and powers on to resume experimentation. All setup parameters and calibration data persist in <strong>EEPROM / SPIFFS</strong> from the setup phase.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Robots operate in bounded laboratory experimental runs (≥ 30 min endurance, <code>CPP-04</code>); mid-run hot-swap without stopping the robot is not required for lab research.</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Live hot-swap with auxiliary UPS/supercapacitor hold-up rail:</em> <strong>Rejected.</strong> Adds significant BOM cost, PCB complexity, inrush-current switching hazards, and zero practical research value since robots must be stationary during physical battery handling (<code>SYS-S-011</code>).</li>
+<li><strong>Rationale:</strong> Eliminates hot-swap electrical/safety hazards while easily meeting the ≤ 120 s turnaround target (<code>CPP-05</code>) and preserving all calibration/configuration state in non-volatile flash.</li>
+<li><strong>Consequences:</strong> Creates tracked documentation inconsistency <code>INC-01</code> (<code>CM-07</code>): legacy volatile-state preservation wording in <code>StRS:STR-13</code> and <code>SyRS:SYS-D-023</code> must be simplified in Rev 2.4. Requires clean log-flush routine on experiment stop (<code>AR-06</code>, <code>SYS-D-018</code>).</li>
+<li><strong>Source Citations:</strong> <code>SyRS Rev 2.3 (CPP-05, SYS-S-011, SYS-D-018, SYS-D-023)</code>; <code>SAD Rev 1.0 §5.1 (INC-01)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-07-esp32-24-ghz-radio-coexistence-strategy-wi-fi-ble-esp-now">ADR-07: ESP32 2.4 GHz Radio Coexistence Strategy (<code>Wi-Fi</code> + <code>BLE</code> + <code>ESP-NOW</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-07</code> · <strong>Proposed</strong> <em>(Benchmark 10-robot 10 Hz throughput &amp; latency)</em></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Firmware &amp; Comms Engineer (<code>ST3</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-03</code>, <code>AC-08</code> · <code>ASP-03</code>, <code>ASP-05</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-02</code>, <code>AE-07</code>, <code>AE-08</code>, <code>IIF-07</code>, <code>IIF-08</code>, <code>IIF-09</code>, <code>VW-04</code>, <code>VW-05</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>triggered by</code> <code>ADR-02</code>; <code>is compatible with</code> <code>ADR-08</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Support <strong>Web BLE</strong> (Tier 2 mobile/web control) alongside <strong>Wi-Fi and ESP-NOW</strong> (Tier 3 high-level API &amp; peer-to-peer multi-agent links) on the single ESP32-S3 radio by enabling the <strong>ESP-IDF Software Coexistence Manager</strong> AND enforcing <strong>explicit operating-mode radio profiles</strong>:</li>
+<li><em>Manual / Setup Mode:</em> <strong>BLE Priority</strong> (low-latency Web BLE GATT teleoperation).</li>
+<li><em>Single-Agent Mode:</em> <strong>Balanced Wi-Fi + BLE Coexistence</strong>.</li>
+<li><em>Full-Fleet Mode (≥ 10 robots):</em> <strong>Wi-Fi / ESP-NOW Priority</strong> (BLE advertising/polling throttled or paused unless operator triggers local override), backed by lossless onboard flash/SD telemetry logging (<code>AE-10</code>).</li>
+<li><strong>Constraints &amp; Assumptions:</strong> ESP32-S3 has one shared 2.4 GHz RF transceiver/antenna. Full-fleet runs require ≥ 10 active robots communicating at ≥ 10 Hz across a 30 m lab arena (<code>CPP-01</code>, <code>CPP-06</code>, <code>CPP-08</code>).</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Unthrottled simultaneous Wi-Fi + BLE + ESP-NOW in all modes:</em> <strong>Rejected.</strong> Causes severe time-division contention, telemetry jitter, and packet loss at ≥ 10 robots (<code>AR-01</code>).
+  2. <em>Add a second dedicated RF transceiver IC (e.g., separate nRF52 or Sub-GHz radio):</em> <strong>Rejected.</strong> Increases BOM cost, antenna tuning complexity, and firmware maintenance.</li>
+<li><strong>Rationale:</strong> Mode-aware radio profiling delivers zero-install Web BLE convenience during manual testing while dedicating maximum airtime to ESP-NOW/Wi-Fi during 10-robot fleet experiments.</li>
+<li><strong>Consequences:</strong> Operators cannot expect high-rate Web BLE streaming simultaneously during peak 10-robot ESP-NOW bursts; fleet monitoring in Full-Fleet Mode is routed through the Fleet Host (<code>AE-09</code>). Requires empirical 10-robot packet-delivery test (<code>MS-5</code> exit gate).</li>
+<li><strong>Source Citations:</strong> Espressif ESP-IDF RF Coexistence Guide; <code>SyRS Rev 2.3 (CPP-01, CPP-06–08)</code>; <code>SAD Rev 1.0 (AR-01)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-08-standardized-pcb-03-navigation-hat-pcb-04-aux-future-sbc-expansion-bus-icd-stack">ADR-08: Standardized <code>PCB-03</code> Navigation Hat &amp; <code>PCB-04</code> AUX / Future SBC Expansion Bus (<code>ICD-STACK</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-08</code> · <strong>Proposed</strong> <em>(Freeze pinout &amp; AUX power budget in <code>ICD-STACK</code> before <code>PCB-01</code> layout)</em></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Hardware Engineer (<code>ST3</code>) &amp; Lab Advisor (<code>ST1</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-01</code>, <code>AC-02</code>, <code>AC-07</code> · <code>ASP-02</code>, <code>ASP-05</code>, <code>ASP-07</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-01</code>, <code>AE-04</code>, <code>AE-05</code>, <code>IIF-05</code>, <code>IIF-06</code>, <code>VW-03</code>, <code>VW-05</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>enabled by</code> <code>ADR-01</code>; <code>constrained by</code> <code>ADR-02</code>; <code>is compatible with</code> <code>ADR-07</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Define a <strong>unified, keyed mechanical &amp; electrical stack interface (<code>ICD-STACK</code>)</strong> on <code>PCB-01</code> comprising:
+  1. <strong><code>PCB-03</code> Navigation Hat Header (<code>IIF-05</code>):</strong> Regulated 3.3 V / 5 V, GND, SPI, I2C, UART, and interrupt/sync GPIOs for interchangeable <strong>Overhead Projector</strong>, <strong>UWB</strong>, or <strong>OptiTrack</strong> hats.
+  2. <strong><code>PCB-04</code> AUX Expansion Header (<code>IIF-06</code>):</strong> Fused high-current power rail (sized to feed an optional 5 V / 3 A SBC buck regulator), <strong>high-speed UART (≥ 1 Mbps) / USB</strong>, SPI, I2C, GPIOs, and passthrough access to <code>PCB-01</code>'s 2× DC on/off &amp; 2× RC servo channels, enabling a future <strong>plug-in Companion SBC</strong> (Raspberry Pi / Orange Pi / Jetson) using the same <code>ICD-API</code> protocol.
+  3. <strong>Mechanical Retention:</strong> Standardized M3 brass standoff grid and shrouded/keyed headers to prevent pin misalignment (<code>AR-05</code>).</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must support ≤ 4 h new localization/sensor integration (<code>CPP-09</code>) and ≤ 15 min module replacement (<code>CPP-10</code>) using lab-solderable standard headers (<code>SC-05</code>).</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Ad-hoc point-to-point jumper harnesses per sensor:</em> <strong>Rejected.</strong> Prone to wiring errors, intermittent contacts, and slow reconfiguration across student cohorts.
+  2. <em>Hard-wire a Companion SBC onto all 10 base boards:</em> <strong>Rejected.</strong> Fails <code>SC-06</code> (100,000 THB cap; see <code>ADR-01</code>).</li>
+<li><strong>Rationale:</strong> Locking <code>ICD-STACK</code> before <code>PCB-01</code> layout future-proofs the entire 10-robot fleet for both localization research (<code>PCB-03</code>) and future edge-AI/ROS 2 upgrades (<code>PCB-04</code>) at near-zero marginal cost.</li>
+<li><strong>Consequences:</strong> <code>ICD-STACK</code> pinout becomes an immutable contract across future board revisions; any subsequent change requires a formal ADR revision and adapter board.</li>
+<li><strong>Source Citations:</strong> <code>SyRS Rev 2.3 (STR-05, STR-07, CPP-09, CPP-10, SYS-IF-012–014)</code>; <code>SAD Rev 1.0 (AR-05)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-09-independent-hardware-e-stop-motor-power-cutoff-ae-06-100-ms">ADR-09: Independent Hardware E-Stop Motor-Power Cutoff (<code>AE-06</code>, ≤ 100 ms)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-09</code> · <strong>Proposed</strong> <em>(Verify ≤ 100 ms cutoff on oscilloscope)</em></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Hardware Engineer (<code>ST3</code>) &amp; Lead Operator (<code>ST4</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-04</code> · <code>ASP-03</code>, <code>ASP-06</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>AE-01</code>, <code>AE-06</code>, <code>IIF-04</code>, <code>VW-06</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>influenced by</code> <code>ADR-05</code>; <code>is compatible with</code> <code>ADR-03</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Implement a <strong>dedicated high-side P-MOSFET / load-switch cutoff</strong> on the <code>PCB-01</code> motor power rail (<code>IIF-04</code>) driven by a hardware-AND gate combining the <strong>physical E-stop switch</strong> and the <strong>ESP32-S3 safety-watchdog enable pin</strong>, physically disconnecting motor and DC-channel power in <strong>≤ 100 ms</strong> while keeping the ESP32-S3 logic rail, LEDs, and diagnostic telemetry powered.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Must satisfy <code>STR-29</code> / <code>SYS-P-019</code> (≤ 100 ms motor power cut), prevent unauthorized auto-restart upon E-stop release (<code>SYS-S-002</code>), and operate even if ESP32 firmware hangs.</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Software-only PWM zeroing via ESP32 firmware:</em> <strong>Rejected.</strong> Non-compliant with <code>STR-29</code> / <code>SYS-S-001</code>; fails if firmware deadlocks or a motor driver logic pin latches high.
+  2. <em>Cut total robot power (including ESP32 logic):</em> <strong>Rejected.</strong> Immediately kills fault telemetry, remote E-stop execution confirmation (<code>SYS-S-003</code>), and onboard log flushing (<code>SYS-D-018</code>).</li>
+<li><strong>Rationale:</strong> Splitting the regulated input into an always-on logic rail and a hardware-gated motor rail achieves deterministic ≤ 100 ms physical motion cutoff while preserving full diagnostic visibility.</li>
+<li><strong>Consequences:</strong> Requires explicit hardware-latched or firmware-verified reset sequence (<code>SYS-S-002</code>) before re-energizing motors. Oscilloscope cutoff timing test is a mandatory <code>MS-1</code> exit gate.</li>
+<li><strong>Source Citations:</strong> <code>SyRS Rev 2.3 (STR-29, SYS-S-001–005, SYS-P-019)</code>; <code>SAD Rev 1.0 (VW-06)</code>.</li>
+</ul>
+<hr>
+<h3 id="adr-10-purpose-built-isoiecieee-420102022-viewpoint-set-gitmarkdown-adl">ADR-10: Purpose-Built ISO/IEC/IEEE 42010:2022 Viewpoint Set &amp; Git/Markdown ADL</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unique ID / Status</strong></td>
+<td><code>ADR-10</code> · <strong>Accepted</strong></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
+<td>Lab Advisor (<code>ST1</code>) &amp; Lead Systems Engineer (<code>ST3</code>)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>Created: <code>2026-12-17</code> · Approved: <code>2026-12-17</code> · Modified: <code>2026-12-17</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
+<td><code>AC-01</code>, <code>AC-07</code>, <code>AC-08</code> · <code>ASP-07</code></td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Affected AD Elements</strong></td>
+<td><code>SAD</code>, <code>ADR</code>, <code>VP-01</code>–<code>VP-07</code>, <code>MK-01</code>–<code>MK-08</code>, <code>LEG-01</code>–<code>LEG-03</code></td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td><code>is compatible with</code> <code>ADR-01</code>; governs documentation structure of all AD elements</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Statement of Decision:</strong> Express the MARS Architecture Description (<code>DOC-04 / SAD</code>) and Architecture Decision Records (<code>DOC-05 / ADR</code>) using a <strong>purpose-built 7-viewpoint set (<code>VP-01</code>–<code>VP-07</code>)</strong> conforming directly to <strong>ISO/IEC/IEEE 42010:2022 Clauses 6 and 8</strong> (with no heavy enterprise ADF), authored in <strong>Git-versioned GitHub-Flavored Markdown</strong> with tabular metamodels (<code>MK-01</code>–<code>MK-08</code>) and ASCII block diagrams, automatically compiled to interactive HTML and A4 PDFs via <code>scripts/build_site.py</code>.</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Academic robotics laboratory with zero budget for commercial MBSE licenses (<code>SC-02</code>, <code>SC-06</code>) and recurring student cohort turnover (<code>DSN-16</code>).</li>
+<li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
+  1. <em>Enterprise ADF (DoDAF / UAF / TOGAF) in Cameo/Enterprise Architect:</em> <strong>Rejected.</strong> Prohibitive licensing cost, steep learning curve for incoming graduate students, and binary/XML model files that impede lightweight Git diffing and web publishing.
+  2. <em>Informal ad-hoc wiki pages without ISO 42010 viewpoints or correspondences:</em> <strong>Rejected.</strong> Leads to undocumented trade-offs, broken traceability to <code>SyRS</code>, and knowledge loss across student cohorts (<code>DSN-16</code>).</li>
+<li><strong>Rationale:</strong> ISO/IEC/IEEE 42010:2022 explicitly permits custom viewpoint sets without an ADF (§7.1) and informal/text-based model kinds (§6.1 Note 2 &amp; 4). Git/Markdown + automated web/PDF publishing provides rigorous traceability, zero tool cost, and effortless onboarding for <code>ST1</code>–<code>ST5</code>.</li>
+<li><strong>Consequences:</strong> Complex electrical schematics and mechanical CAD remain in KiCad and lab CAD tools, linked into the AD via <code>AE-12</code> and <code>DOC-INFO</code> rather than embedded in a unified MBSE repository.</li>
+<li><strong>Source Citations:</strong> <code>ISO/IEC/IEEE 42010:2022 (§6.1, §6.10.2, §7.1, §8.1–8.2)</code>; <code>StRS Rev 2.3 (DSN-16, SC-02)</code>.</li>
+</ul>
+<hr>
+<h2 id="4-rationale-for-ad-limitations-viewpoints-adfadl-selection-iso-42010-6102">4. Rationale for AD Limitations, Viewpoints &amp; ADF/ADL Selection (ISO 42010 §6.10.2)</h2>
+<p>To satisfy <strong>ISO/IEC/IEEE 42010:2022 Clause 6.10.2</strong>, rationale is consolidated across all four required categories:</p>
+<ol>
+<li><strong>Rationale for Each Architecture Viewpoint Selected (<code>VP-01</code>–<code>VP-07</code>):</strong> Documented per-viewpoint in <code>DOC-04 / SAD §3.1</code> (each viewpoint maps to a cohesive subset of perspectives <code>SP-*</code>, concerns <code>AC-*</code>, and aspects <code>ASP-*</code> with explicit out-of-scope boundaries to prevent misuse).</li>
+<li><strong>Rationale for ADF &amp; ADL Selection:</strong> Documented in <code>DOC-04 / SAD §1.6</code> and formalized in <strong><code>ADR-10</code></strong> above.</li>
+<li><strong>Rationale &amp; Evidence of Alternatives for Essential Architecture Decisions:</strong> Documented in <code>DOC-04 / SAD §6.1</code> (weighted trade study <code>ARCH-1</code>–<code>ARCH-4</code>) and in <strong><code>ADR-01</code>–<code>ADR-10</code></strong> above (including rejected alternatives and rejection rationale per §6.10.1).</li>
+<li><strong>Rationale for AD Limitations:</strong>
+   * <em>Deferred Detailed Circuit &amp; Part-Number Values (<code>ADR-03</code>, <code>ADR-05</code>):</em> Intentionally left open at Rev 1.0 Working Draft so hardware engineers can complete Revision A bench trade studies (shunt amplifier SNR, 2S vs. 3S thermal/endurance test) before committing 10-robot procurement funds (<code>SC-06</code>).
+   * <em>Non-MBSE Tooling (<code>SC-02</code>):</em> Documented in <code>ADR-10</code> — avoids commercial license costs and preserves universal Git/Web/PDF accessibility across laboratory cohorts.</li>
+</ol>
+<hr>
+<p><strong>End of Architecture Decision Records (ADR) — Revision 1.0 (Working Draft)</strong></p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=2.3.6"></script>
+</body>
+</html>

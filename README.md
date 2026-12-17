@@ -12,7 +12,9 @@ This repository hosts the three synchronized Systems Engineering documents (Revi
 | 01 | **Business Analysis Process Worksheet** | Rev 2.3 | [docs/business-analysis.md](docs/business-analysis.md) | `business-analysis.html` | [PDF](pdf/01-business-analysis-rev2.3.pdf) |
 | 02 | **Stakeholder Needs and Requirements Definition Process Worksheet (StRS)** | Rev 2.3 | [docs/stakeholder-requirements.md](docs/stakeholder-requirements.md) | `stakeholder-requirements.html` | [PDF](pdf/02-stakeholder-requirements-rev2.3.pdf) |
 | 03 | **System Requirements Specification (SyRS)** | Rev 2.3 | [docs/system-requirements.md](docs/system-requirements.md) | `system-requirements.html` | [PDF](pdf/03-system-requirements-rev2.3.pdf) |
-| 04 | **System Architecture Definition Process Worksheet (SAD)** | Rev 0.1 *(Draft)* | [docs/system-architecture.md](docs/system-architecture.md) | `system-architecture.html` | [PDF](pdf/04-system-architecture-rev0.1.pdf) |
+| 04 | **System Architecture Description (SAD — ISO/IEC/IEEE 42010:2022)** | Rev 1.0 *(Draft)* | [docs/system-architecture.md](docs/system-architecture.md) | `system-architecture.html` | [PDF](pdf/04-system-architecture-rev1.0.pdf) |
+| 05 | **Architecture Decision Records (ADR — ISO/IEC/IEEE 42010:2022 §6.10)** | Rev 1.0 *(Draft)* | [docs/architecture-decisions.md](docs/architecture-decisions.md) | `architecture-decisions.html` | [PDF](pdf/05-architecture-decisions-rev1.0.pdf) |
+| 06 | **System Design Description (SDD — Base Module `PCB-01`)** | Rev 0.1 *(Draft)* | [docs/system-design.md](docs/system-design.md) | `system-design.html` | [PDF](pdf/06-system-design-rev0.1.pdf) |
 
 ## Web Portal & GitHub Pages
 

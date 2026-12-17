@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design Description (SDD) — Base Module PCB-01 — Rev 0.1 | MARS Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=2.3.6" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-06 / SDD — System Design Description (SDD) — Base Module PCB-01";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 0.1 · MARS Research";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MARS</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="business-analysis.html">01 Business Analysis</a>
+          <a href="stakeholder-requirements.html">02 Stakeholder Req.</a>
+          <a href="system-requirements.html">03 System Req. (SyRS)</a>
+          <a href="system-architecture.html">04 System Arch. (SAD)</a>
+          <a href="architecture-decisions.html">05 Arch. Decisions (ADR)</a>
+          <a href="system-design.html" class="active">06 System Design (SDD)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/system-design.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/06-system-design-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF with 20mm margins">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-general">1. General</a></li>
+          <li><a class="toc-level-3" href="#11-purpose-scope">1.1 Purpose &amp; Scope</a></li>
+          <li><a class="toc-level-2" href="#2-architecture-audit-proposed-pcb-01-concept-vs-sad-adr-syrs">2. Architecture Audit: Proposed PCB-01 Concept vs. SAD / ADR / SyRS</a></li>
+          <li><a class="toc-level-2" href="#3-power-distribution-soft-power-hardware-e-stop-design-pcb-01">3. Power Distribution, Soft Power &amp; Hardware E-Stop Design (PCB-01)</a></li>
+          <li><a class="toc-level-3" href="#31-power-rail-architecture-amended-adr-04-adr-05">3.1 Power Rail Architecture (Amended ADR-04 / ADR-05)</a></li>
+          <li><a class="toc-level-3" href="#32-power-budget-thermal-sizing-cpp-04-30-min">3.2 Power Budget &amp; Thermal Sizing (CPP-04 ≥ 30 min)</a></li>
+          <li><a class="toc-level-3" href="#33-soft-power-switch-hardware-e-stop-co-design-adr-06-adr-09">3.3 Soft Power Switch &amp; Hardware E-Stop Co-Design (ADR-06, ADR-09)</a></li>
+          <li><a class="toc-level-2" href="#4-esp32-s3-pinout-allocation-bus-architecture-adr-02">4. ESP32-S3 Pinout Allocation &amp; Bus Architecture (ADR-02)</a></li>
+          <li><a class="toc-level-3" href="#41-resolved-gpio-pin-budget-wi-fiadc2-compliance">4.1 Resolved GPIO Pin Budget &amp; Wi-Fi/ADC2 Compliance</a></li>
+          <li><a class="toc-level-3" href="#42-esp32-s3-wroom-1-unusable-reserved-strapping-pins-reference">4.2 ESP32-S3-WROOM-1 Unusable, Reserved &amp; Strapping Pins Reference</a></li>
+          <li><a class="toc-level-3" href="#43-shared-i2c-bus-address-map-400-khz-fast-mode">4.3 Shared I2C Bus Address Map (400 kHz Fast Mode)</a></li>
+          <li><a class="toc-level-2" href="#5-detailed-circuit-block-specifications-pcb-01">5. Detailed Circuit Block Specifications (PCB-01)</a></li>
+          <li><a class="toc-level-3" href="#51-drivetrain-dual-drv8833-per-motor-torque-sensing">5.1 Drivetrain, Dual DRV8833 &amp; Per-Motor Torque Sensing</a></li>
+          <li><a class="toc-level-3" href="#52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (2× RC Servo + 2× V_bat FET Drivers)</a></li>
+          <li><a class="toc-level-3" href="#53-onboard-sensing-hmi-usb-c-programming">5.3 Onboard Sensing, HMI &amp; USB-C Programming</a></li>
+          <li><a class="toc-level-3" href="#54-standardized-expansion-headers-icd-stack-pcb-03-pcb-04">5.4 Standardized Expansion Headers (ICD-STACK — PCB-03 &amp; PCB-04)</a></li>
+          <li><a class="toc-level-2" href="#6-preliminary-pcb-01-unit-bom-budget-verification-sc-06">6. Preliminary PCB-01 Unit BOM &amp; Budget Verification (SC-06)</a></li>
+          <li><a class="toc-level-2" href="#7-traceability-open-design-actions-prior-to-schematic-freeze">7. Traceability &amp; Open Design Actions Prior to Schematic Freeze</a></li>
+          <li><a class="toc-level-3" href="#71-traceability-to-sad-adr">7.1 Traceability to SAD &amp; ADR</a></li>
+          <li><a class="toc-level-3" href="#72-action-items-to-close-before-pcb-01-schematic-freeze">7.2 Action Items to Close Before PCB-01 Schematic Freeze</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-06 / SDD</span>
+            <span class="rev-pill">Revision 0.1 · Initial Draft</span>
+          </div>
+          <h1>System Design Description (SDD) — Base Module PCB-01</h1>
+          <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 0.1 (Initial Draft)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-18</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/system-design.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-general">1. General</a></li>
+          <li class="toc-p-3"><a href="#11-purpose-scope">1.1 Purpose &amp; Scope</a></li>
+          <li class="toc-p-2"><a href="#2-architecture-audit-proposed-pcb-01-concept-vs-sad-adr-syrs">2. Architecture Audit: Proposed PCB-01 Concept vs. SAD / ADR / SyRS</a></li>
+          <li class="toc-p-2"><a href="#3-power-distribution-soft-power-hardware-e-stop-design-pcb-01">3. Power Distribution, Soft Power &amp; Hardware E-Stop Design (PCB-01)</a></li>
+          <li class="toc-p-3"><a href="#31-power-rail-architecture-amended-adr-04-adr-05">3.1 Power Rail Architecture (Amended ADR-04 / ADR-05)</a></li>
+          <li class="toc-p-3"><a href="#32-power-budget-thermal-sizing-cpp-04-30-min">3.2 Power Budget &amp; Thermal Sizing (CPP-04 ≥ 30 min)</a></li>
+          <li class="toc-p-3"><a href="#33-soft-power-switch-hardware-e-stop-co-design-adr-06-adr-09">3.3 Soft Power Switch &amp; Hardware E-Stop Co-Design (ADR-06, ADR-09)</a></li>
+          <li class="toc-p-2"><a href="#4-esp32-s3-pinout-allocation-bus-architecture-adr-02">4. ESP32-S3 Pinout Allocation &amp; Bus Architecture (ADR-02)</a></li>
+          <li class="toc-p-3"><a href="#41-resolved-gpio-pin-budget-wi-fiadc2-compliance">4.1 Resolved GPIO Pin Budget &amp; Wi-Fi/ADC2 Compliance</a></li>
+          <li class="toc-p-3"><a href="#42-esp32-s3-wroom-1-unusable-reserved-strapping-pins-reference">4.2 ESP32-S3-WROOM-1 Unusable, Reserved &amp; Strapping Pins Reference</a></li>
+          <li class="toc-p-3"><a href="#43-shared-i2c-bus-address-map-400-khz-fast-mode">4.3 Shared I2C Bus Address Map (400 kHz Fast Mode)</a></li>
+          <li class="toc-p-2"><a href="#5-detailed-circuit-block-specifications-pcb-01">5. Detailed Circuit Block Specifications (PCB-01)</a></li>
+          <li class="toc-p-3"><a href="#51-drivetrain-dual-drv8833-per-motor-torque-sensing">5.1 Drivetrain, Dual DRV8833 &amp; Per-Motor Torque Sensing</a></li>
+          <li class="toc-p-3"><a href="#52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (2× RC Servo + 2× V_bat FET Drivers)</a></li>
+          <li class="toc-p-3"><a href="#53-onboard-sensing-hmi-usb-c-programming">5.3 Onboard Sensing, HMI &amp; USB-C Programming</a></li>
+          <li class="toc-p-3"><a href="#54-standardized-expansion-headers-icd-stack-pcb-03-pcb-04">5.4 Standardized Expansion Headers (ICD-STACK — PCB-03 &amp; PCB-04)</a></li>
+          <li class="toc-p-2"><a href="#6-preliminary-pcb-01-unit-bom-budget-verification-sc-06">6. Preliminary PCB-01 Unit BOM &amp; Budget Verification (SC-06)</a></li>
+          <li class="toc-p-2"><a href="#7-traceability-open-design-actions-prior-to-schematic-freeze">7. Traceability &amp; Open Design Actions Prior to Schematic Freeze</a></li>
+          <li class="toc-p-3"><a href="#71-traceability-to-sad-adr">7.1 Traceability to SAD &amp; ADR</a></li>
+          <li class="toc-p-3"><a href="#72-action-items-to-close-before-pcb-01-schematic-freeze">7.2 Action Items to Close Before PCB-01 Schematic Freeze</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-general">1. General</h2>
+<h3 id="11-purpose-scope">1.1 Purpose &amp; Scope</h3>
+<p>This System Design Description (SDD) translates the <strong>System Architecture Description (<code>DOC-04 / SAD</code>, Rev 1.0)</strong> and <strong>Architecture Decision Records (<code>DOC-05 / ADR</code>, Rev 1.0)</strong> into an implementable hardware and low-level electrical design for <strong>Milestone <code>MS-1</code> (Base Module Electronics — <code>PCB-01</code>)</strong>, along with its electrical and mechanical boundaries to <code>PCB-02</code> (Smart Power Module), <code>PCB-03</code> (Navigation Hat), and <code>PCB-04</code> (AUX / Future SBC).</p>
+<p>Specifically, this document:
+1. <strong>Audits</strong> the proposed <code>PCB-01</code> hardware concept against <code>SAD</code>, <code>ADR</code>, and <code>SyRS</code> requirements, identifying alignments, architectural amendments, and critical electrical/safety fixes prior to KiCad schematic capture.
+2. <strong>Defines</strong> the power distribution tree, soft power switch, and <strong>≤ 100 ms hardware E-stop</strong> (decoupled from MCU reset).
+3. <strong>Resolves</strong> the <strong>ESP32-S3 GPIO pin budget</strong> (preventing pin exhaustion and Wi-Fi/ADC2 conflicts) and defines the shared I2C address map.
+4. <strong>Specifies</strong> every <code>PCB-01</code> circuit block (dual <code>DRV8833</code> 4-motor drive, quadrature encoders, <code>INA219</code> + per-motor current sensing, 6-axis IMU, 2× RC servos, 2× <code>V_bat</code> inductive-safe FET drivers, I2C OLED, NeoPixel, USB-C programming, and <code>PCB-03</code>/<code>PCB-04</code> headers).
+5. <strong>Validates</strong> the per-unit <code>PCB-01</code> BOM against the 100,000 THB 10-robot budget cap (<code>SC-06</code>).</p>
+<hr>
+<h2 id="2-architecture-audit-proposed-pcb-01-concept-vs-sad-adr-syrs">2. Architecture Audit: Proposed <code>PCB-01</code> Concept vs. <code>SAD</code> / <code>ADR</code> / <code>SyRS</code></h2>
+<p>The table below audits every proposed <code>PCB-01</code> design idea against <code>DOC-04 / SAD</code>, <code>DOC-05 / ADR</code>, and <code>DOC-03 / SyRS</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Audit ID</th>
+<th>Proposed <code>PCB-01</code> Design Idea</th>
+<th style="text-align: center;">Audit Verdict</th>
+<th>Findings, Risks &amp; Required Design Action</th>
+<th style="text-align: center;">Linked Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-01</span></td>
+<td><strong>Base MCU: <code>ESP32-S3</code> + USB programmable + Reset</strong></td>
+<td style="text-align: center;"><strong>Aligned</strong></td>
+<td>Matches <code>ADR-02</code> (<code>ESP32-S3</code>). Dual-core + native USB-C JTAG/CDC + 4 hardware PCNT units for 4 quadrature encoders. <strong>Pin Budget Resolved:</strong> Removing the 4 projector light sensors from <code>PCB-01</code> (relocating them to <code>PCB-03</code> Navigation Hat over I2C) brings <code>PCB-01</code> down to <strong>35 GPIOs</strong> — fitting directly on <code>ESP32-S3-WROOM-1-N16R2</code> (36 usable GPIOs) with the 2 remaining analog sensors placed strictly on Wi-Fi-safe <code>ADC1</code> (<code>GPIO1</code>/<code>GPIO2</code>).</td>
+<td style="text-align: center;"><code>ADR-02</code>, <code>ADR-07</code>, <code>SYS-IF-006</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-02</span></td>
+<td><strong>4× 6 V 300 RPM N20 Motors w/ Quadrature Encoders + 2× <code>DRV8833</code> (2 A peak/motor, OTP/OCP)</strong></td>
+<td style="text-align: center;"><strong>Aligned</strong></td>
+<td>Strong match for <code>AE-01</code>, <code>SYS-P-004</code> (≥ 0.5 m/s), <code>SYS-P-005</code> (4WD/holonomic option), and <code>SC-06</code> budget. <code>DRV8833</code> supports 2.7–10.8 V, 1.5 A RMS / 2.0 A peak per H-bridge, built-in OCP/OTP, and <code>AISEN</code>/<code>BISEN</code> current-sense pins. <em>Caution:</em> <code>DRV8833</code> absolute max is <strong>10.8 V</strong> — MUST be powered exclusively from the regulated <strong>6.0 V</strong> rail, never raw 3S <code>V_bat</code>!</td>
+<td style="text-align: center;"><code>AE-01</code>, <code>CPP-02</code>, <code>SYS-P-005</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-03</span></td>
+<td><strong>6-Axis I2C IMU + <code>INA219</code> Current Monitor</strong></td>
+<td style="text-align: center;"><strong>Partial — Gap</strong></td>
+<td><code>INA219</code> on the input rail satisfies total <strong>Input V/I monitoring</strong> (<code>AE-01</code>, <code>SYS-D-001</code>), and a 6-axis I2C IMU (e.g., ICM-42688-P / BMI270 / MPU6050) satisfies <code>AE-01</code>. <strong>Gap:</strong> A single <code>INA219</code> cannot measure individual motor currents for <strong>per-motor torque prediction</strong> (<code>ADR-03</code>, <code>STR-14</code>, <code>SYS-D-002</code>). <em>Fix:</em> Tap the 4 <code>DRV8833</code> <code>AISEN</code>/<code>BISEN</code> shunt resistors via RC filters + op-amp/ADC to obtain per-motor current alongside the system-level <code>INA219</code> (see §5.1).</td>
+<td style="text-align: center;"><code>ADR-03</code>, <code>AC-06</code>, <code>STR-14</code>, <code>SYS-D-002</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-04</span></td>
+<td><strong>Reset button &amp; external reset button as Emergency Stop</strong></td>
+<td style="text-align: center;"><strong>Non-Compliant (Critical Safety Fix)</strong></td>
+<td><strong>Violates <code>ADR-09</code>, <code>STR-29</code>, <code>SYS-S-001</code>, <code>SYS-S-002</code>, <code>SYS-S-003</code>:</strong> Resetting ESP32 (1) kills Wi-Fi/BLE telemetry &amp; remote E-stop confirmation (<code>SYS-S-003</code>), (2) risks losing unflushed logs (<code>SYS-D-018</code>), (3) does not physically disconnect motor power if a driver latches, and (4) auto-reboots when released (<code>SYS-S-002</code>). <em>Fix:</em> Keep normal <code>RESET</code> for MCU debug, and add a <strong>dedicated latching Hardware E-Stop</strong> that physically cuts the <strong>6 V motor/servo rail &amp; 2× FET enable</strong> in <strong>≤ 100 ms</strong> while keeping ESP32 3.3 V logic alive (see §3.3).</td>
+<td style="text-align: center;"><code>ADR-09</code>, <code>STR-29</code>, <code>SYS-S-001</code>–<code>003</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-05</span></td>
+<td><strong>Buck-Boost Converter on <code>PCB-01</code> (2S Li-ion → 6 V, 5 A) + <code>V_bat</code> direct to 2× FET channels (up to 12 V load)</strong></td>
+<td style="text-align: center;"><strong>SAD Amendment Required</strong></td>
+<td><strong>Voltage Range Note:</strong> 2S Li-ion is <strong>6.0–8.4 V</strong> (not 6–7.4 V max), and a 3S pack for 12 V FET loads is <strong>9.0–12.6 V</strong>. <strong>SAD Delta:</strong> <code>SAD Rev 1.0</code> placed main regulation on <code>PCB-02</code> (<code>ADR-04</code>/<code>ADR-05</code>). Moving the <strong>6 V / 5 A buck-boost (4.5–16 V input)</strong> onto <code>PCB-01</code> is <strong>architecturally advantageous</strong>: it lets <code>PCB-01</code> accept raw 2S or 3S packs directly while feeding <code>V_bat</code> (up to 12.6 V) to the 2× FET channels, simplifying <code>PCB-02</code> to Smart Battery + Parallel Charger + Balancer + OVP/UVP/OTP/OCP + BMS telemetry! <em>Action:</em> Update <code>ADR-04</code> and <code>ADR-05</code> to reflect <code>PCB-01</code> onboard 6 V/5 A buck-boost.</td>
+<td style="text-align: center;"><code>ADR-04</code>, <code>ADR-05</code>, <code>AC-04</code>, <code>AC-05</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-06</span></td>
+<td><strong>2× RC Servo Channels (6 V) + 2× FET Drive Channels (<code>V_bat</code> for airpump, electromagnet, heater)</strong></td>
+<td style="text-align: center;"><strong>Aligned (Add Flyback Protection)</strong></td>
+<td>Directly fulfills <code>AE-01</code> (2× DC on/off + 2× RC servo). Running servos from regulated 6.0 V ensures consistent torque. <strong>Critical Circuit Rule:</strong> Airpumps and electromagnets are <strong>inductive loads</strong> — each FET channel MUST include a <strong>Schottky flyback diode</strong> across the load terminals and a <strong>≥ 30 V logic-level N-MOSFET</strong> (with gate pull-down) to survive 12 V <code>V_bat</code> inductive spikes.</td>
+<td style="text-align: center;"><code>AE-01</code>, <code>SYS-F-024</code>, <code>SYS-S-012</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-07</span></td>
+<td><strong>2 Additional Analog Sensors on <code>PCB-01</code> (4 Projector Light Sensors Removed from <code>PCB-01</code> → <code>PCB-03</code>)</strong></td>
+<td style="text-align: center;"><strong>Aligned</strong></td>
+<td>Keeping only <strong>2 general-purpose analog inputs</strong> on <code>PCB-01</code> (<code>GPIO1</code>/<code>GPIO2</code>, Wi-Fi-safe <code>ADC1</code>) eliminates GPIO overflow and removes any external ADC from <code>PCB-01</code>. The <strong>4–6 projector light sensors</strong> reside cleanly on the interchangeable <strong><code>PCB-03</code> Overhead Projector Navigation Hat (<code>AE-04</code>)</strong> with its own I2C ADC (e.g., <code>ADS7828</code>) communicating over the shared <code>ICD-STACK</code> I2C bus (<code>CPP-09</code>).</td>
+<td style="text-align: center;"><code>ADR-08</code>, <code>AE-04</code>, <code>CPP-09</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-08</span></td>
+<td><strong>Soft Power Switch + I2C OLED + NeoPixel LED</strong></td>
+<td style="text-align: center;"><strong>Aligned (Value-Add)</strong></td>
+<td><strong>NeoPixel (WS2812B)</strong> fulfills <code>SYS-UI-008</code> in 1 GPIO. <strong>I2C OLED</strong> enhances operator diagnostics (<code>AC-08</code>, <code>SYS-UI-003</code>). <strong>Soft Power Switch</strong> solves <code>AR-06</code> (<code>SYS-D-018</code>) by allowing ESP32 to flush flash logs cleanly before cutting power during powered-off battery swaps (<code>ADR-06</code>). <em>Minor addition:</em> Add a tiny piezo buzzer for audible alerts (<code>SYS-UI-013</code>).</td>
+<td style="text-align: center;"><code>ADR-06</code>, <code>AR-06</code>, <code>SYS-UI-008</code>, <code>SYS-UI-013</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="3-power-distribution-soft-power-hardware-e-stop-design-pcb-01">3. Power Distribution, Soft Power &amp; Hardware E-Stop Design (<code>PCB-01</code>)</h2>
+<h3 id="31-power-rail-architecture-amended-adr-04-adr-05">3.1 Power Rail Architecture (Amended <code>ADR-04</code> / <code>ADR-05</code>)</h3>
+<p>To support both <strong>2S Li-ion (6.0–8.4 V)</strong> standard operation and <strong>3S Li-ion / 12 V (9.0–12.6 V)</strong> high-voltage auxiliary FET loads safely without endangering the 6 V motors, servos, or <code>DRV8833</code> (10.8 V max), <code>PCB-01</code> uses a <strong>3-rail power tree</strong>:</p>
+<pre><code class="language-text">[PCB-02 Smart Power / Keyed XT30 Input: V_bat = 6.0V - 12.6V (2S or 3S)]
+       |
+       v
+[Reverse-Polarity P-MOSFET + 15V TVS Clamp + Fuse] -&gt; [INA219 Input V/I Monitor]
+       |
+       v
+[Soft Power Load Switch (Latched by Button + ESP32 PWR_HOLD)]
+       |
+       +---&gt; [V_BAT_SW Rail (6.0-12.6V)] ---&gt; [E-Stop Gate] ---&gt; [2x FET Drivers (Pump/Mag/Heater)]
+       |
+       +---&gt; [3.3V / 1A Synchronous Buck (e.g., TPS54302 / MP1584 / TLV62569)]
+       |         +---&gt; ALWAYS-ON LOGIC RAIL (Stays powered during E-Stop!)
+       |               ESP32-S3, 6-Axis IMU, INA219, I2C OLED, PCB-03/04 3.3V
+       |
+       +---&gt; [6.0V / 5A Buck-Boost Converter (4.5-16V in -&gt; 6.0V out, e.g., TPS55288 / SC8815)]
+                 |
+                 v
+             [AE-06 Hardware E-Stop Cutoff (P-MOSFET / Buck-Boost EN + DRV8833 nSLEEP)]
+                 |  (Physical Latching E-Stop AND ESP32 SAFETY_EN -&gt; Cut &lt;= 100 ms)
+                 +---&gt; [6.0V_MOT Rail] ---&gt; 2x DRV8833 (4x N20 Motors, &lt;= 4A transient)
+                 +---&gt; [6.0V_SRV Rail] ---&gt; 2x RC Servo Channels + 5V LDO (NeoPixel / PCB-03 5V)
+</code></pre>
+<h3 id="32-power-budget-thermal-sizing-cpp-04-30-min">3.2 Power Budget &amp; Thermal Sizing (<code>CPP-04</code> ≥ 30 min)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Load Rail</th>
+<th>Subsystem</th>
+<th style="text-align: center;">Nominal Current</th>
+<th style="text-align: center;">Peak Current</th>
+<th style="text-align: center;">Regulated Rail</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3.3V_LOGIC</code></td>
+<td>ESP32-S3 (Wi-Fi/BLE TX), IMU, OLED, INA219, ADC</td>
+<td style="text-align: center;">0.25 A</td>
+<td style="text-align: center;">0.60 A</td>
+<td style="text-align: center;">3.3 V / 1.5 A Buck</td>
+<td>Isolated from motor noise; stays alive during E-stop.</td>
+</tr>
+<tr>
+<td><code>6.0V_MOT</code></td>
+<td>4× 6 V 300 RPM N20 Motors via 2× <code>DRV8833</code></td>
+<td style="text-align: center;">0.80 A</td>
+<td style="text-align: center;">3.20 A</td>
+<td style="text-align: center;">6.0 V / 5.0 A Buck-Boost</td>
+<td>6.0 V constant rail ensures repeatable speed/torque across battery discharge.</td>
+</tr>
+<tr>
+<td><code>6.0V_SRV</code></td>
+<td>2× Micro/Standard RC Servos + NeoPixel (via 5 V)</td>
+<td style="text-align: center;">0.30 A</td>
+<td style="text-align: center;">1.50 A</td>
+<td style="text-align: center;">6.0 V / 5.0 A Buck-Boost</td>
+<td>Bulk decoupling (470–1000 µF) near servo headers prevents brownouts.</td>
+</tr>
+<tr>
+<td><code>V_BAT_SW</code></td>
+<td>2× Aux FET Channels (Airpump / Electromagnet / Heater)</td>
+<td style="text-align: center;">0.50 A</td>
+<td style="text-align: center;">3.00 A</td>
+<td style="text-align: center;">Direct <code>V_bat</code> (6–12.6 V)</td>
+<td>Supports 12 V accessories with 3S pack; gated by E-stop.</td>
+</tr>
+<tr>
+<td><strong>Total Typical Draw</strong></td>
+<td><strong>Active Multi-Agent Mission (2S 2600–3500 mAh pack)</strong></td>
+<td style="text-align: center;"><strong>~1.5–1.8 A (~11–13 W)</strong></td>
+<td style="text-align: center;"><strong>~6–8 A burst</strong></td>
+<td style="text-align: center;"><strong>2S 3000 mAh ≈ 22.2 Wh</strong></td>
+<td><strong>Est. Runtime ≈ 80–100 min</strong> (exceeds <code>CPP-04</code> ≥ 30 min by &gt; 2.5×).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-soft-power-switch-hardware-e-stop-co-design-adr-06-adr-09">3.3 Soft Power Switch &amp; Hardware E-Stop Co-Design (<code>ADR-06</code>, <code>ADR-09</code>)</h3>
+<ol>
+<li><strong>Soft Power Switch (Clean Shutdown):</strong>
+   * Pressing the power button pulls the high-side P-MOSFET gate low, powering the 3.3 V rail and booting ESP32-S3.
+   * Within 50 ms of boot, ESP32 asserts <code>PWR_HOLD = HIGH</code> to latch power on.
+   * Pressing and holding the button (≥ 1.5 s) is sensed on <code>PWR_BTN_SENSE</code> → ESP32 halts motors, <strong>flushes all buffered telemetry logs to Flash/SPIFFS (<code>SYS-D-018</code>, <code>AR-06</code>)</strong>, displays <code>"POWER OFF"</code> on OLED, and drives <code>PWR_HOLD = LOW</code> to disconnect battery power cleanly before battery swap (<code>CPP-05</code>).</li>
+<li><strong>Independent Hardware E-Stop (≤ 100 ms, <code>ADR-09</code>, <code>STR-29</code>):</strong>
+   * An onboard latching E-stop switch (in series with an external 2-pin <strong>NC — Normally Closed</strong> E-stop header so unplugging the external switch also fails safe!) feeds a hardware-AND gate with <code>ESP32_SAFETY_EN</code>.
+   * Opening the E-stop loop <strong>immediately (≤ 1 ms hardware, well under ≤ 100 ms limit)</strong>:<ol>
+<li>Pulls the 6.0 V Buck-Boost <code>EN</code> pin LOW (and/or opens the high-side motor load switch), cutting power to all 4 motors and 2 servos;</li>
+<li>Pulls both <code>DRV8833 nSLEEP</code> pins LOW and blocks the 2× FET driver gates;</li>
+<li>Triggers <code>ESTOP_SENSE</code> interrupt on ESP32-S3 (which remains powered on 3.3 V) to flash <strong>NeoPixel Red</strong>, show <code>"E-STOP ACTIVE"</code> on OLED, sound buzzer, and send remote E-stop confirmation (<code>SYS-S-003</code>).
+   * <strong>Re-arming (<code>SYS-S-002</code>):</strong> Closing the physical E-stop does <strong>not</strong> auto-start motors; firmware requires an explicit operator reset command before re-asserting <code>ESP32_SAFETY_EN</code>.</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="4-esp32-s3-pinout-allocation-bus-architecture-adr-02">4. ESP32-S3 Pinout Allocation &amp; Bus Architecture (<code>ADR-02</code>)</h2>
+<h3 id="41-resolved-gpio-pin-budget-wi-fiadc2-compliance">4.1 Resolved GPIO Pin Budget &amp; Wi-Fi/ADC2 Compliance</h3>
+<p>By <strong>removing the 4 projector light sensors from <code>PCB-01</code></strong> (moving them onto the <code>PCB-03</code> Projector Navigation Hat over I2C) and retaining <strong>2 onboard analog sensors directly on Wi-Fi-safe <code>ADC1</code> (<code>GPIO1</code>, <code>GPIO2</code>)</strong>, all <code>PCB-01</code> functions fit directly on <strong><code>ESP32-S3-WROOM-1-N16R2</code></strong> (16 MB Flash, 2 MB Quad PSRAM, 36 usable GPIOs) with <strong>no external sensor ADC required on <code>PCB-01</code></strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function Group</th>
+<th>Signals</th>
+<th>ESP32-S3 Pins Used</th>
+<th style="text-align: center;">Pin Count</th>
+<th>Design Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col"><strong>USB-C Programming &amp; JTAG</strong></td>
+<td><code>USB_D-</code>, <code>USB_D+</code></td>
+<td><code>GPIO19</code>, <code>GPIO20</code></td>
+<td style="text-align: center;">2</td>
+<td>Native USB CDC/JTAG (no external CH340/CP2102 needed).</td>
+</tr>
+<tr>
+<td><strong>Shared I2C Bus</strong></td>
+<td><code>I2C_SDA</code>, <code>I2C_SCL</code></td>
+<td><code>GPIO8</code>, <code>GPIO9</code></td>
+<td style="text-align: center;">2</td>
+<td>Shared by IMU, INA219, OLED, optional motor-current I2C ADC, <code>PCB-02</code> BMS, and <code>PCB-03</code> Projector Hat ADC (4.7 kΩ pull-ups to 3.3 V).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Motor Driver 1 &amp; 2 (<code>2× DRV8833</code>)</strong></td>
+<td><code>M1_A/B</code>, <code>M2_A/B</code>, <code>M3_A/B</code>, <code>M4_A/B</code>, <code>DRV_nSLEEP</code></td>
+<td><code>GPIO4</code>–<code>GPIO7</code>, <code>GPIO15</code>–<code>GPIO18</code>, <code>GPIO3</code></td>
+<td style="text-align: center;">9</td>
+<td>Hardware MCPWM/LEDC outputs; <code>DRV_nSLEEP</code> gated by Hardware E-stop.</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>4× Quadrature Encoders</strong></td>
+<td><code>ENC1_A/B</code>, <code>ENC2_A/B</code>, <code>ENC3_A/B</code>, <code>ENC4_A/B</code></td>
+<td><code>GPIO10</code>–<code>GPIO14</code>, <code>GPIO21</code>, <code>GPIO38</code>, <code>GPIO39</code></td>
+<td style="text-align: center;">8</td>
+<td>Mapped 1-to-1 to ESP32-S3's <strong>4 hardware PCNT units</strong> (zero CPU overhead).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>2× Additional Analog Sensors</strong></td>
+<td><code>AIN_1</code>, <code>AIN_2</code></td>
+<td><code>GPIO1</code>, <code>GPIO2</code></td>
+<td style="text-align: center;">2</td>
+<td>Strictly on <strong><code>ADC1</code></strong> (works concurrently with Wi-Fi; zero ADC2 conflict).</td>
+</tr>
+<tr>
+<td><strong>2× RC Servo PWM</strong></td>
+<td><code>SERVO_1</code>, <code>SERVO_2</code></td>
+<td><code>GPIO40</code>, <code>GPIO41</code></td>
+<td style="text-align: center;">2</td>
+<td>50 Hz LEDC PWM outputs (3.3 V logic compatible with standard 6 V servos; optional 1 kΩ series protection).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>2× Aux FET Drivers (<code>V_bat</code>)</strong></td>
+<td><code>FET_1</code>, <code>FET_2</code></td>
+<td><code>GPIO42</code>, <code>GPIO45</code></td>
+<td style="text-align: center;">2</td>
+<td>Logic-level N-MOSFET gates (PWM/ON-OFF) with 100 kΩ pull-down &amp; E-stop hardware inhibit.</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Local HMI (NeoPixel + Buzzer)</strong></td>
+<td><code>NEOPIXEL_DIN</code>, <code>BUZZER</code></td>
+<td><code>GPIO48</code>, <code>GPIO47</code></td>
+<td style="text-align: center;">2</td>
+<td>Single-wire WS2812B (<code>SYS-UI-008</code>) + audible fault/low-batt alert (<code>SYS-UI-013</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Soft Power &amp; E-Stop</strong></td>
+<td><code>PWR_BTN_SENSE</code>, <code>PWR_HOLD</code>, <code>SAFETY_EN</code>, <code>ESTOP_SENSE</code></td>
+<td><code>GPIO0</code> (btn), <code>GPIO35</code>, <code>GPIO36</code>, <code>GPIO37</code></td>
+<td style="text-align: center;">4</td>
+<td>Hardware-latched soft power + independent E-stop status/enable.</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong><code>PCB-03</code> Nav Hat &amp; <code>PCB-04</code> AUX</strong></td>
+<td><code>UART_TX/RX</code> (≥ 1 Mbps for SBC/UWB)</td>
+<td><code>GPIO43</code>, <code>GPIO44</code></td>
+<td style="text-align: center;">2</td>
+<td>High-speed UART for <code>PCB-04</code> Companion SBC (<code>ADR-08</code>); <code>PCB-03</code> Projector Hat uses shared I2C.</td>
+</tr>
+<tr>
+<td><strong>Total Allocated</strong></td>
+<td><strong>All <code>PCB-01</code> Functions</strong></td>
+<td><strong>Fits <code>ESP32-S3-WROOM-1-N16R2</code></strong></td>
+<td style="text-align: center;"><strong>35</strong></td>
+<td><strong>1 spare GPIO left; zero external sensor ADC on <code>PCB-01</code>; zero ADC2+Wi-Fi conflict.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Design Note on SPI vs. 4-Encoder Mode:</strong> If a <code>PCB-03</code> UWB Hat requires dedicated hardware SPI simultaneously with 4 quadrature encoders, offloading <code>FET_1/2</code>, <code>PWR_HOLD</code>, <code>ESTOP_SENSE</code>, and <code>BUZZER</code> to a single 8-bit I2C GPIO expander (<code>TCA9534</code>, ~25 THB) frees <strong>5 GPIOs</strong> immediately for a dedicated <code>PCB-03</code>/<code>PCB-04</code> SPI bus!</p>
+</blockquote>
+<h3 id="42-esp32-s3-wroom-1-unusable-reserved-strapping-pins-reference">4.2 ESP32-S3-WROOM-1 Unusable, Reserved &amp; Strapping Pins Reference</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pin Range / GPIO</th>
+<th style="text-align: center;">Category</th>
+<th>Status on <code>ESP32-S3-WROOM-1</code></th>
+<th>Design Rule for <code>PCB-01</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>GPIO22</code>–<code>GPIO25</code></strong></td>
+<td style="text-align: center;">Non-Existent</td>
+<td>Do not exist on ESP32-S3 silicon</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><strong><code>GPIO26</code>–<code>GPIO32</code></strong></td>
+<td style="text-align: center;"><strong>Unusable</strong></td>
+<td>Internal SPI Flash/PSRAM bus (not broken out on module)</td>
+<td>Cannot be used.</td>
+</tr>
+<tr>
+<td><strong><code>GPIO33</code>–<code>GPIO34</code></strong></td>
+<td style="text-align: center;"><strong>Unusable</strong></td>
+<td>Reserved for Octal Flash/PSRAM (not broken out on <code>WROOM-1</code>)</td>
+<td>Cannot be used.</td>
+</tr>
+<tr>
+<td><strong><code>GPIO35</code>–<code>GPIO37</code></strong></td>
+<td style="text-align: center;"><strong>Conditional</strong></td>
+<td><strong>Unusable on <code>R8</code> (Octal PSRAM, e.g., <code>N16R8</code>)</strong>; free on Quad <code>N8</code>/<code>N16R2</code></td>
+<td>Use <strong><code>N16R2</code></strong> (Quad PSRAM) to keep <code>GPIO35</code>–<code>37</code> free; if switching to <code>N16R8</code>, move 3 slow signals to a <code>TCA9534</code> I2C expander.</td>
+</tr>
+<tr>
+<td><strong><code>GPIO0</code></strong></td>
+<td style="text-align: center;">Strapping</td>
+<td>Boot mode (<code>HIGH</code> = Run, <code>LOW</code> = Download); internal pull-up</td>
+<td>Dedicated to <code>BOOT</code> / Soft-Power button (never held <code>LOW</code> at reset).</td>
+</tr>
+<tr>
+<td><strong><code>GPIO3</code></strong></td>
+<td style="text-align: center;">Strapping</td>
+<td>JTAG source select (floating at boot)</td>
+<td>Safe for <code>DRV_nSLEEP</code> (10 kΩ pull-down keeps drivers asleep during boot).</td>
+</tr>
+<tr>
+<td><strong><code>GPIO45</code></strong></td>
+<td style="text-align: center;"><strong>Strapping (Critical)</strong></td>
+<td><code>VDD_SPI</code> voltage (<code>LOW</code> = 3.3 V flash, <code>HIGH</code> = 1.8 V flash)</td>
+<td><strong>MUST remain <code>LOW</code> at boot</strong> — safe for <code>FET_2</code> because its 100 kΩ pull-down holds it <code>LOW</code>. Never add a pull-up!</td>
+</tr>
+<tr>
+<td><strong><code>GPIO46</code></strong></td>
+<td style="text-align: center;"><strong>Strapping (Critical)</strong></td>
+<td>Boot mode / ROM log (<code>LOW</code> required at boot; internal pull-down)</td>
+<td>Left <strong>unassigned (spare)</strong> on <code>PCB-01</code> to avoid boot issues.</td>
+</tr>
+<tr>
+<td><strong><code>GPIO19</code>, <code>GPIO20</code></strong></td>
+<td style="text-align: center;">Reserved (USB)</td>
+<td>Native USB-C <code>D−</code> / <code>D+</code> (CDC + JTAG)</td>
+<td>Reserved exclusively for USB-C programming/debugging.</td>
+</tr>
+<tr>
+<td><strong><code>GPIO43</code>, <code>GPIO44</code></strong></td>
+<td style="text-align: center;">Boot Console</td>
+<td>Default <code>UART0</code> (<code>TX</code>/<code>RX</code>); emits ROM boot messages on <code>GPIO43</code></td>
+<td>Assigned to <code>PCB-04</code> AUX UART (never connect actuators to <code>GPIO43</code>).</td>
+</tr>
+<tr>
+<td><strong><code>GPIO11</code>–<code>GPIO20</code></strong></td>
+<td style="text-align: center;"><strong>ADC2 Restricted</strong></td>
+<td><code>ADC2</code> <strong>cannot be read while Wi-Fi is active</strong></td>
+<td>Digital use only (encoders, motor PWM, USB); all analog sensors go on <strong><code>ADC1</code> (<code>GPIO1</code>–<code>GPIO10</code>)</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-shared-i2c-bus-address-map-400-khz-fast-mode">4.3 Shared I2C Bus Address Map (400 kHz Fast Mode)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th style="text-align: center;">7-Bit I2C Address</th>
+<th style="text-align: center;">Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col"><strong>6-Axis IMU</strong> (e.g., ICM-42688-P / BMI270 / MPU6050)</td>
+<td style="text-align: center;"><code>0x68</code> (or <code>0x69</code>)</td>
+<td style="text-align: center;"><code>PCB-01</code></td>
+<td>6-DOF acceleration &amp; gyro orientation (<code>SYS-D-014</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Input Power Monitor (<code>INA219</code>)</strong></td>
+<td style="text-align: center;"><code>0x40</code></td>
+<td style="text-align: center;"><code>PCB-01</code></td>
+<td>System input <code>V_bat</code>, total current, and power (<code>SYS-D-001</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>I2C OLED Display (SSD1306 128×64)</strong></td>
+<td style="text-align: center;"><code>0x3C</code></td>
+<td style="text-align: center;"><code>PCB-01</code></td>
+<td>Live Robot ID, Mode, SoC, V/I, Faults, E-stop status (<code>AC-08</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Projector Hat ADC (<code>ADS7828</code>)</strong></td>
+<td style="text-align: center;"><code>0x48</code></td>
+<td style="text-align: center;"><code>PCB-03</code> (<code>IIF-05</code>)</td>
+<td>4–6 Projector light sensors on <code>PCB-03</code> Projector Hat variant (<code>AUD-07</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Per-Motor Current ADC (<code>ADS1115</code> / <code>INA3221</code>)</strong></td>
+<td style="text-align: center;"><code>0x49</code> / <code>0x41</code></td>
+<td style="text-align: center;"><code>PCB-01</code></td>
+<td>4-channel <code>DRV8833 AISEN/BISEN</code> current for torque prediction (<code>ADR-03</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Smart Power BMS / Charger (<code>PCB-02</code>)</strong></td>
+<td style="text-align: center;"><code>0x0B</code> / <code>0x6B</code></td>
+<td style="text-align: center;"><code>PCB-02</code> (<code>IIF-03</code>)</td>
+<td>Per-cell voltages, pack temp, SoC, OVP/UVP/OTP/OCP flags (<code>AE-03</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="5-detailed-circuit-block-specifications-pcb-01">5. Detailed Circuit Block Specifications (<code>PCB-01</code>)</h2>
+<h3 id="51-drivetrain-dual-drv8833-per-motor-torque-sensing">5.1 Drivetrain, Dual <code>DRV8833</code> &amp; Per-Motor Torque Sensing</h3>
+<ul>
+<li><strong>Motors:</strong> 4× <strong>6 V 300 RPM N20 Micro Metal Gearmotors</strong> with magnetic quadrature encoders (Hall-effect A/B outputs powered from 3.3 V so encoder outputs connect directly to ESP32-S3 GPIOs without level shifting!).</li>
+<li><strong>Drivers:</strong> 2× <strong><code>DRV8833PWPR</code></strong> (HTSSOP-16 with thermal pad stitched to GND copper pour for heat dissipation). Each IC drives 2 motors up to 1.5 A continuous / 2.0 A peak with internal overcurrent and overtemperature shutdown.</li>
+<li><strong>Torque Prediction (<code>ADR-03</code>):</strong> Place a <strong>0.15 Ω / 1 W (1%)</strong> sense resistor on each <code>DRV8833</code> <code>AISEN</code> and <code>BISEN</code> pin (sets internal current limit to <code>I_chop = 200 mV / 0.15 Ω ≈ 1.33 A</code> protecting N20 gearboxes from stripping!). Tap each shunt through a 1 kΩ + 100 nF RC low-pass filter (<code>fc ≈ 1.6 kHz</code>) into a quad op-amp (e.g., <code>LMV324</code> gain 10×) feeding the 4-channel ADC so firmware computes <code>τ_i = Kt · (I_i − I0)</code> at ≥ 10 Hz (<code>SYS-D-002</code>).</li>
+</ul>
+<h3 id="52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (<code>2× RC Servo</code> + <code>2× V_bat FET Drivers</code>)</h3>
+<ul>
+<li><strong>2× RC Servo Channels:</strong> 3-pin 2.54 mm headers (<code>GND</code>, <code>6.0V_SRV</code>, <code>SIG</code>) fed from the E-stop-gated 6.0 V rail with local 470 µF electrolytic + 100 nF ceramic decoupling.</li>
+<li><strong>2× FET Drive Channels (<code>V_bat</code> Direct):</strong> Low-side <strong>30 V, ≥ 5 A logic-level N-MOSFETs</strong> (e.g., <code>AOD4184A</code> or <code>IRLML2502</code>/<code>SI2302</code> depending on load current; <code>AOD4184A</code> in TO-252 handles 40 V / 10 A+ easily with tiny Rds(on) &lt; 10 mΩ at 3.3 V gate!). Each channel includes:</li>
+<li><strong>100 kΩ gate-to-source pull-down</strong> (ensures OFF during ESP32 boot/reset);</li>
+<li><strong>Hardware E-stop gate inhibit</strong> (N-MOSFET pull-down on gate when E-stop triggers);</li>
+<li><strong>SS34 (40 V / 3 A) Schottky flyback diode</strong> across the 2-pin load connector (<code>V_BAT_SW</code> to Drain) to clamp inductive kickback from <strong>airpumps and electromagnets</strong>;</li>
+<li>2-pin polarized JST-XH / screw terminal rated ≥ 5 A.</li>
+</ul>
+<h3 id="53-onboard-sensing-hmi-usb-c-programming">5.3 Onboard Sensing, HMI &amp; USB-C Programming</h3>
+<ul>
+<li><strong>USB-C Port:</strong> 16-pin USB-C receptacle with mandatory <strong>5.1 kΩ CC1/CC2 pull-down resistors</strong> (for USB-C-to-C host compatibility), ESD protection diode array (<code>USBLC6-2SC6</code>), feeding ESP32-S3 native <code>D−/D+</code> (<code>GPIO19/20</code>) and a diode-OR'd 5 V→3.3 V LDO so <code>PCB-01</code> can be programmed over USB without a battery connected (while blocking back-powering of the 6 V motor rail!).</li>
+<li><strong>I2C OLED &amp; NeoPixel:</strong> 4-pin header (or soldered module) for 0.96" SSD1306 OLED + 1–4 onboard WS2812B-2020/5050 NeoPixel LEDs (with 330 Ω data series resistor).</li>
+<li><strong>Buttons:</strong> Dedicated tactile <code>BOOT</code> (<code>GPIO0</code>) and <code>RESET</code> (<code>EN</code>) buttons for firmware flashing, physically separated and clearly labeled from the <strong>Hardware E-Stop</strong> switch and <strong>Soft Power</strong> button.</li>
+</ul>
+<h3 id="54-standardized-expansion-headers-icd-stack-pcb-03-pcb-04">5.4 Standardized Expansion Headers (<code>ICD-STACK</code> — <code>PCB-03</code> &amp; <code>PCB-04</code>)</h3>
+<ul>
+<li><strong><code>PCB-03</code> Navigation Hat Header (<code>IIF-05</code>):</strong> Dual-row shrouded 2.54 mm header carrying <code>3.3V_LOGIC</code>, <code>5V</code>, <code>GND</code>, <code>I2C_SDA/SCL</code> (for <code>PCB-03</code> Projector Hat ADC or optical/UWB bridge), <code>UART</code>, and <code>AIN_1</code>/<code>AIN_2</code> (2 onboard <code>ADC1</code> inputs).</li>
+<li><strong><code>PCB-04</code> AUX / Future SBC Header (<code>IIF-06</code>):</strong> Polarized power header (<code>V_BAT_SW</code> fused at 5 A for optional SBC buck converter) + signal header (<code>UART_TX/RX ≥ 1 Mbps</code>, <code>I2C</code>, <code>GND</code>, <code>ESTOP_SENSE</code>) on standardized M3 brass standoff grid.</li>
+</ul>
+<hr>
+<h2 id="6-preliminary-pcb-01-unit-bom-budget-verification-sc-06">6. Preliminary <code>PCB-01</code> Unit BOM &amp; Budget Verification (<code>SC-06</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: center;">Qty</th>
+<th style="text-align: center;">Est. Unit Cost (THB)</th>
+<th style="text-align: center;">Subtotal (THB)</th>
+<th>Source / Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">4-Layer <code>PCB-01</code> Fabrication (JLCPCB, 10-pc batch amortized)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">150</td>
+<td>Standard 4-layer FR4, 1 oz Cu (<code>SC-04</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>ESP32-S3-WROOM-1-N16R2</code> Module</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">180</td>
+<td>Dual-core, 16 MB Flash, 2 MB PSRAM (<code>ADR-02</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col">6.0 V / 5 A Buck-Boost Stage (<code>TPS55288</code> / <code>SC8815</code> + inductor/FETs)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">220</td>
+<td style="text-align: center;">220</td>
+<td>4.5–16 V input → regulated 6.0 V / 5 A</td>
+</tr>
+<tr>
+<td class="wrap-col">3.3 V Buck (<code>TPS54302</code>) + Soft-Power &amp; E-Stop MOSFETs + TVS/USB-C</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">140</td>
+<td style="text-align: center;">140</td>
+<td>Always-on logic rail + ≤ 100 ms motor cutoff</td>
+</tr>
+<tr>
+<td class="wrap-col">2× <code>DRV8833</code> Motor Drivers + 4× Shunts + Quad Op-Amp (<code>LMV324</code>)</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">110</td>
+<td>Drives 4× N20 motors + torque current sensing</td>
+</tr>
+<tr>
+<td class="wrap-col">6-Axis IMU (<code>ICM-42688-P</code> / <code>BMI270</code>) + <code>INA219</code> + <code>ADS1115</code> (motor torque)</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">175</td>
+<td style="text-align: center;">175</td>
+<td>Full sensing (2× <code>ADC1</code> direct on ESP32; projector ADC moved to <code>PCB-03</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col">2× 30 V N-MOSFET (<code>AOD4184A</code>) + Schottky Flyback Diodes + Headers</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">90</td>
+<td>2× <code>V_bat</code> inductive-safe FET channels + 2× Servo</td>
+</tr>
+<tr>
+<td class="wrap-col">0.96" I2C OLED + NeoPixel LEDs + Buzzer + Buttons + Passives</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">150</td>
+<td>Local HMI &amp; passives</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Subtotal — <code>PCB-01</code> Electronics Only</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>~1,215 THB</strong></td>
+<td><strong>Under <code>SAD VCMP-06</code> target (1,400–1,900 THB)</strong></td>
+</tr>
+<tr>
+<td class="wrap-col">4× 6 V 300 RPM N20 Motors w/ Quadrature Encoders + Wheels + Chassis</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">1,250</td>
+<td style="text-align: center;">1,250</td>
+<td>~220–260 THB/motor × 4 + 3D-printed chassis</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Total <code>PCB-01</code> + Drivetrain per Robot</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>~2,465 THB</strong></td>
+<td>Leaves ample headroom for <code>PCB-02</code>, <code>PCB-03</code> &amp; <code>AE-11</code> within <strong>≤ 100,000 THB</strong> (<code>SC-06</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="7-traceability-open-design-actions-prior-to-schematic-freeze">7. Traceability &amp; Open Design Actions Prior to Schematic Freeze</h2>
+<h3 id="71-traceability-to-sad-adr">7.1 Traceability to <code>SAD</code> &amp; <code>ADR</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>SDD</code> Section</th>
+<th>Realizes <code>SAD</code> Entities &amp; Interfaces</th>
+<th>Implements / Amends <code>ADR</code>s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">§3 Power, Soft Power &amp; E-Stop</td>
+<td><code>AE-01</code>, <code>AE-06</code>, <code>IIF-02</code>, <code>IIF-04</code>, <code>VW-06</code></td>
+<td>Implements <code>ADR-06</code>, <code>ADR-09</code>; <strong>Amends <code>ADR-04</code>/<code>ADR-05</code></strong> (6 V/5 A buck-boost on <code>PCB-01</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col">§4 ESP32-S3 Pinout &amp; I2C Bus</td>
+<td><code>AE-02</code>, <code>IIF-01</code>, <code>IIF-03</code>, <code>VW-04</code>, <code>VW-05</code></td>
+<td>Closes <code>ADR-02</code> pin-budget action; aligns with <code>ADR-07</code> (ADC1/I2C Wi-Fi safety)</td>
+</tr>
+<tr>
+<td class="wrap-col">§5.1 Dual <code>DRV8833</code> + Torque Sense</td>
+<td><code>AE-01</code>, <code>IIF-01</code>, <code>VW-03</code></td>
+<td>Proposes closure for <code>ADR-03</code> (<code>DRV8833 AISEN/BISEN</code> shunt + op-amp)</td>
+</tr>
+<tr>
+<td class="wrap-col">§5.2–5.4 Aux Actuators, HMI &amp; Headers</td>
+<td><code>AE-01</code>, <code>AE-04</code>, <code>AE-05</code>, <code>IIF-05</code>, <code>IIF-06</code></td>
+<td>Refines <code>ADR-08</code> (<code>ICD-STACK</code> with 8 analog inputs + UART/I2C)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-action-items-to-close-before-pcb-01-schematic-freeze">7.2 Action Items to Close Before <code>PCB-01</code> Schematic Freeze</h3>
+<ol>
+<li><strong>Confirm <code>ADR-04</code> / <code>ADR-05</code> Amendment:</strong> Approve placing the 6.0 V / 5 A buck-boost (4.5–16 V input) on <code>PCB-01</code> so <code>PCB-01</code> can run from raw 2S (6.0–8.4 V) or 3S (9.0–12.6 V) packs while <code>PCB-02</code> focuses on Smart Battery, Parallel CC-CV Charging, Cell Balancing, and OVP/UVP/OTP/OCP.</li>
+<li><strong>Confirm E-Stop Implementation (<code>AUD-04</code>):</strong> Approve separating the <strong>Hardware E-Stop</strong> (cutting 6.0 V motor/servo &amp; FET enable in ≤ 100 ms while keeping 3.3 V ESP32 alive) from the normal MCU <code>RESET</code> button.</li>
+<li><strong>Select Exact 6 V / 5 A Buck-Boost IC &amp; 6-Axis IMU Part Number:</strong> Verify JLCPCB LCSC stock for <code>TPS55288</code> vs. <code>SC8815</code> (or discrete module) and <code>ICM-42688-P</code> vs. <code>BMI270</code> before schematic capture.</li>
+<li><strong>Confirm <code>ESP32-S3-WROOM-1-N16R2</code> Pinout (35 Pins):</strong> Locks down the 35-pin allocation with 2 direct Wi-Fi-safe <code>ADC1</code> analog inputs (<code>GPIO1</code>/<code>GPIO2</code>), 4 hardware PCNT encoders, and <code>PCB-03</code> projector light sensors offloaded to <code>PCB-03</code> over I2C.</li>
+</ol>
+<hr>
+<p><strong>End of System Design Description (SDD) — Revision 0.1 (Initial Draft)</strong></p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=2.3.6"></script>
+</body>
+</html>

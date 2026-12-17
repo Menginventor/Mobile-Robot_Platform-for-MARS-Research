@@ -24,7 +24,7 @@ ASSET_VER = "2.3.6"
 DOC_STATUS = "Working Draft"
 SYSTEM_NAME = "Mobile Robot Platform for Multi-Agent Robotic System Research"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
-UPDATED_DATE = "2026-12-02"
+UPDATED_DATE = "2026-12-18"
 
 DOCUMENTS = [
     {
@@ -78,20 +78,54 @@ DOCUMENTS = [
     {
         "slug": "system-architecture",
         "code": "DOC-04 / SAD",
-        "short_nav": "04 System Arch.",
-        "title": "System Architecture Definition Process Worksheet",
-        "revision": "0.1",
-        "status": "Initial Draft",
+        "short_nav": "04 System Arch. (SAD)",
+        "title": "System Architecture Description (SAD)",
+        "revision": "1.0",
+        "status": "Working Draft",
         "md_file": "system-architecture.md",
         "html_file": "system-architecture.html",
-        "pdf_file": "pdf/04-system-architecture-rev0.1.pdf",
+        "pdf_file": "pdf/04-system-architecture-rev1.0.pdf",
         "summary": (
-            "Defines the ISO/IEC/IEEE 15288:2023 Clause 6.4.4 three-tier architecture (ESP32 MCU, "
-            "Mobile/Web BLE App, High-Level Wi-Fi/BLE/ESP-NOW API) and 3+1 modular PCB stack "
-            "(Base PCB-01, Smart Power PCB-02 with parallel charging & OVP/UVP/OTP/OCP, Navigation "
-            "Hat PCB-03 for Projector/UWB/OptiTrack, and future AUX PCB-04)."
+            "ISO/IEC/IEEE 42010:2022 conformant Architecture Description defining Stakeholder "
+            "Perspectives (SP-01–06), interrogative Concerns (AC-01–08), Aspects (ASP-01–07), "
+            "7 versioned Viewpoints & Views (VP/VW-01–07), 14 View Components (VCMP-01–14), "
+            "Correspondences (CM/COR), 3+1 PCB stack, and 176-requirement milestone allocation."
         ),
-        "highlights": ["3+1 PCB Stack", "Web BLE", "ESP32 Multi-Radio", "ADR-01–08"],
+        "highlights": ["ISO 42010:2022", "SP/AC/ASP", "VP/VW-01–07", "3+1 PCB Stack"],
+    },
+    {
+        "slug": "architecture-decisions",
+        "code": "DOC-05 / ADR",
+        "short_nav": "05 Arch. Decisions (ADR)",
+        "title": "Architecture Decision Records (ADR)",
+        "revision": "1.0",
+        "status": "Working Draft",
+        "md_file": "architecture-decisions.md",
+        "html_file": "architecture-decisions.html",
+        "pdf_file": "pdf/05-architecture-decisions-rev1.0.pdf",
+        "summary": (
+            "ISO/IEC/IEEE 42010:2022 Clause 6.10 companion decision catalog recording ADR-01–10 "
+            "with decision authority, constraints, rejected alternatives, trade-offs, "
+            "inter-decision relationships, consequences, timestamps, and AD rationale."
+        ),
+        "highlights": ["ISO 42010 §6.10", "ADR-01–10", "Trade-Offs", "Decision Graph"],
+    },
+    {
+        "slug": "system-design",
+        "code": "DOC-06 / SDD",
+        "short_nav": "06 System Design (SDD)",
+        "title": "System Design Description (SDD) — Base Module PCB-01",
+        "revision": "0.1",
+        "status": "Initial Draft",
+        "md_file": "system-design.md",
+        "html_file": "system-design.html",
+        "pdf_file": "pdf/06-system-design-rev0.1.pdf",
+        "summary": (
+            "ISO/IEC/IEEE 15288 Clause 6.4.5 hardware design description & SAD audit for PCB-01 "
+            "(ESP32-S3-WROOM-1, 2x DRV8833 for 4x 6V N20 encoders, 6V/5A buck-boost, V_bat FET "
+            "drivers, 2x RC servos, INA219 + torque sense, 6-axis IMU, OLED, NeoPixel, soft power & E-stop)."
+        ),
+        "highlights": ["PCB-01 Design", "SAD Audit", "ESP32-S3 Pinout", "2x DRV8833"],
     },
 ]
 
@@ -99,8 +133,9 @@ ID_TOKEN_RE = re.compile(
     r"^(?:BO\d+|BP\d+|FC\d+|OC\d+|LC\d+|SC\d+|SLC-\d+|ASC\d+|ST\d+|UI-\d+|"
     r"SN-ST\d+-\d+|DSN-\d+|SCN-\d+|STR-\d+|SC-\d+|CPM-\d+|SE-\d+|"
     r"EE-\d+|IF-\d+|SF-\d+|QC-\d+|CR-\d+|SRC-\d+|SYS-[A-Z]+-\d+|"
-    r"CPP-\d+|VC-[A-Z]+-\d+|AC-\d+|VP-\d+|AE-\d+|IIF-\d+|ARCH-\d+|"
-    r"AEC-\d+|ADR-\d+|AR-\d+|MS-\d+|DOC-INFO)$"
+    r"CPP-\d+|VC-[A-Z]+-\d+|AC-\d+|SP-\d+|ASP-\d+|VP-\d+|VW-\d+|"
+    r"MK-\d+|LEG-\d+|VCMP-\d+|CM-\d+|COR-\d+|INC-\d+|ICD-[A-Z]+|"
+    r"AUD-\d+|AE-\d+|IIF-\d+|ARCH-\d+|AEC-\d+|ADR-\d+|AR-\d+|MS-\d+|DOC-INFO)$"
 )
 
 
@@ -456,15 +491,15 @@ def render_index_page(all_stats: dict[str, dict[str, int]]) -> None:
     <section class="hero">
       <div class="hero-badges">
         <span class="hero-badge">REVISION {REVISION}</span>
-        <span class="hero-badge">ISO/IEC/IEEE 29148 &amp; 15288</span>
+        <span class="hero-badge">ISO/IEC/IEEE 29148, 15288 &amp; 42010:2022</span>
         <span class="hero-badge">BRAIN ROBOTICS LAB · IST · VISTEC</span>
       </div>
       <h1>{html.escape(SYSTEM_NAME)}</h1>
       <p>
         Unified Systems Engineering documentation suite covering Business Analysis,
         Stakeholder Needs &amp; Requirements (StRS), System Requirements Specification (SyRS),
-        and System Architecture Definition (SAD). Every document is searchable online and formatted
-        for publication-grade A4 PDF export.
+        System Architecture Description (SAD, ISO/IEC/IEEE 42010:2022), and Architecture Decision
+        Records (ADR). Every document is searchable online and formatted for publication-grade A4 PDF export.
       </p>
     </section>
 
