@@ -114,18 +114,19 @@ DOCUMENTS = [
         "slug": "system-design",
         "code": "DOC-06 / SDD",
         "short_nav": "06 System Design (SDD)",
-        "title": "System Design Description (SDD) — Base Module PCB-01",
+        "title": "System Design Description (SDD) — PCB-01 & PCB-02",
         "revision": "0.1",
         "status": "Initial Draft",
         "md_file": "system-design.md",
         "html_file": "system-design.html",
         "pdf_file": "pdf/06-system-design-rev0.1.pdf",
         "summary": (
-            "ISO/IEC/IEEE 15288 Clause 6.4.5 hardware design description & SAD audit for PCB-01 "
-            "(ESP32-S3-WROOM-1, 2x DRV8833 for 4x 6V N20 encoders, 6V/5A buck-boost, V_bat FET "
-            "drivers, 2x RC servos, INA219 + torque sense, 6-axis IMU, OLED, NeoPixel, soft power & E-stop)."
+            "ISO/IEC/IEEE 15288 Clause 6.4.5 hardware design & SAD audit for Base Module PCB-01 "
+            "(ESP32-S3-WROOM-1, 2x DRV8833, 6V/5A buck-boost, V_bat FETs, IMU, INA219, OLED, "
+            "soft power & E-stop) and Smart Power Module PCB-02 (2S–3S BMS, BQ25792 parallel charger, "
+            "HY2213 cell balancer, and autonomous OVP/UVP/OTP/OCP)."
         ),
-        "highlights": ["PCB-01 Design", "SAD Audit", "ESP32-S3 Pinout", "2x DRV8833"],
+        "highlights": ["PCB-01 & PCB-02", "SAD Audit", "ESP32-S3 Pinout", "2S–3S BMS/Charger"],
     },
 ]
 

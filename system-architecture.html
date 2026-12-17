@@ -2017,8 +2017,8 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-03</span></td>
-<td>Motor Current Sensing &amp; Torque Prediction Topology (<code>PCB-01</code>)</td>
-<td style="text-align: center;"><strong>Open</strong></td>
+<td>Total 4-Motor Bus Current Monitoring via <code>INA219</code> (<code>PCB-01</code>)</td>
+<td style="text-align: center;"><strong>Accepted</strong></td>
 <td style="text-align: center;"><code>ST3</code></td>
 <td><code>AE-01</code>, <code>AE-02</code>, <code>IIF-01</code>, <code>VW-03</code></td>
 <td style="text-align: center;"><code>AC-06</code></td>
@@ -2116,9 +2116,9 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AR-04</span></td>
-<td><strong>Noisy Motor Current Sensing Degrading Torque Prediction:</strong> PWM switching noise from DC motor drivers can corrupt ADC readings.</td>
-<td style="text-align: center;">Medium / Medium</td>
-<td>Kelvin-routed shunt resistors, high-CMRR current-sense amplifiers, RC anti-aliasing filters, and PWM-synchronized ADC sampling.</td>
+<td><strong>Motor-Bus Current Measurement Noise:</strong> PWM switching transients on the shared <code>6.0V_MOT</code> rail can introduce ripple into aggregate 4-motor current readings.</td>
+<td style="text-align: center;">Low / Low</td>
+<td>Mitigated by <code>ADR-03</code>: digital I2C <code>INA219</code> with built-in averaging/conversion filtering on the regulated <code>6.0V_MOT</code> bus (per-motor analog torque sensing removed).</td>
 <td style="text-align: center;"><code>ADR-03</code></td>
 </tr>
 <tr>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Design Description (SDD) — Base Module PCB-01 — Rev 0.1 | MARS Research</title>
+  <title>System Design Description (SDD) — PCB-01 &amp; PCB-02 — Rev 0.1 | MARS Research</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       size: A4 portrait;
       margin: 22mm 18mm 20mm 18mm;
       @top-left {
-        content: "DOC-06 / SDD — System Design Description (SDD) — Base Module PCB-01";
+        content: "DOC-06 / SDD — System Design Description (SDD) — PCB-01 & PCB-02";
         font-family: "Inter", "Segoe UI", Arial, sans-serif;
         font-size: 7.5pt;
         font-weight: 600;
@@ -111,7 +111,7 @@
           <li><a class="toc-level-3" href="#42-esp32-s3-wroom-1-unusable-reserved-strapping-pins-reference">4.2 ESP32-S3-WROOM-1 Unusable, Reserved &amp; Strapping Pins Reference</a></li>
           <li><a class="toc-level-3" href="#43-shared-i2c-bus-address-map-400-khz-fast-mode">4.3 Shared I2C Bus Address Map (400 kHz Fast Mode)</a></li>
           <li><a class="toc-level-2" href="#5-detailed-circuit-block-specifications-pcb-01">5. Detailed Circuit Block Specifications (PCB-01)</a></li>
-          <li><a class="toc-level-3" href="#51-drivetrain-dual-drv8833-per-motor-torque-sensing">5.1 Drivetrain, Dual DRV8833 &amp; Per-Motor Torque Sensing</a></li>
+          <li><a class="toc-level-3" href="#51-drivetrain-dual-drv8833-total-4-motor-current-monitoring">5.1 Drivetrain, Dual DRV8833 &amp; Total 4-Motor Current Monitoring</a></li>
           <li><a class="toc-level-3" href="#52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (2× RC Servo + 2× V_bat FET Drivers)</a></li>
           <li><a class="toc-level-3" href="#53-onboard-sensing-hmi-usb-c-programming">5.3 Onboard Sensing, HMI &amp; USB-C Programming</a></li>
           <li><a class="toc-level-3" href="#54-standardized-expansion-headers-icd-stack-pcb-03-pcb-04">5.4 Standardized Expansion Headers (ICD-STACK — PCB-03 &amp; PCB-04)</a></li>
@@ -119,6 +119,11 @@
           <li><a class="toc-level-2" href="#7-traceability-open-design-actions-prior-to-schematic-freeze">7. Traceability &amp; Open Design Actions Prior to Schematic Freeze</a></li>
           <li><a class="toc-level-3" href="#71-traceability-to-sad-adr">7.1 Traceability to SAD &amp; ADR</a></li>
           <li><a class="toc-level-3" href="#72-action-items-to-close-before-pcb-01-schematic-freeze">7.2 Action Items to Close Before PCB-01 Schematic Freeze</a></li>
+          <li><a class="toc-level-2" href="#8-smart-power-module-pcb-02-audit-detailed-design-ms-3">8. Smart Power Module (PCB-02) Audit &amp; Detailed Design (MS-3)</a></li>
+          <li><a class="toc-level-3" href="#81-architecture-audit-proposed-pcb-02-concept-vs-sad-adr-syrs">8.1 Architecture Audit: Proposed PCB-02 Concept vs. SAD / ADR / SyRS</a></li>
+          <li><a class="toc-level-3" href="#82-pcb-02-power-charging-protection-block-diagram-vw-06">8.2 PCB-02 Power, Charging &amp; Protection Block Diagram (VW-06)</a></li>
+          <li><a class="toc-level-3" href="#83-pcb-02-protection-thresholds-telemetry-specification">8.3 PCB-02 Protection Thresholds &amp; Telemetry Specification</a></li>
+          <li><a class="toc-level-3" href="#84-preliminary-pcb-02-unit-bom-budget-verification-sc-06">8.4 Preliminary PCB-02 Unit BOM &amp; Budget Verification (SC-06)</a></li>
       </ul>
     </aside>
 
@@ -129,7 +134,7 @@
             <span class="doc-code">DOC-06 / SDD</span>
             <span class="rev-pill">Revision 0.1 · Initial Draft</span>
           </div>
-          <h1>System Design Description (SDD) — Base Module PCB-01</h1>
+          <h1>System Design Description (SDD) — PCB-01 &amp; PCB-02</h1>
           <p class="doc-cover-subtitle">Mobile Robot Platform for Multi-Agent Robotic System Research</p>
           <div class="meta-grid">
             <div class="meta-item">
@@ -166,7 +171,7 @@
           <li class="toc-p-3"><a href="#42-esp32-s3-wroom-1-unusable-reserved-strapping-pins-reference">4.2 ESP32-S3-WROOM-1 Unusable, Reserved &amp; Strapping Pins Reference</a></li>
           <li class="toc-p-3"><a href="#43-shared-i2c-bus-address-map-400-khz-fast-mode">4.3 Shared I2C Bus Address Map (400 kHz Fast Mode)</a></li>
           <li class="toc-p-2"><a href="#5-detailed-circuit-block-specifications-pcb-01">5. Detailed Circuit Block Specifications (PCB-01)</a></li>
-          <li class="toc-p-3"><a href="#51-drivetrain-dual-drv8833-per-motor-torque-sensing">5.1 Drivetrain, Dual DRV8833 &amp; Per-Motor Torque Sensing</a></li>
+          <li class="toc-p-3"><a href="#51-drivetrain-dual-drv8833-total-4-motor-current-monitoring">5.1 Drivetrain, Dual DRV8833 &amp; Total 4-Motor Current Monitoring</a></li>
           <li class="toc-p-3"><a href="#52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (2× RC Servo + 2× V_bat FET Drivers)</a></li>
           <li class="toc-p-3"><a href="#53-onboard-sensing-hmi-usb-c-programming">5.3 Onboard Sensing, HMI &amp; USB-C Programming</a></li>
           <li class="toc-p-3"><a href="#54-standardized-expansion-headers-icd-stack-pcb-03-pcb-04">5.4 Standardized Expansion Headers (ICD-STACK — PCB-03 &amp; PCB-04)</a></li>
@@ -174,13 +179,18 @@
           <li class="toc-p-2"><a href="#7-traceability-open-design-actions-prior-to-schematic-freeze">7. Traceability &amp; Open Design Actions Prior to Schematic Freeze</a></li>
           <li class="toc-p-3"><a href="#71-traceability-to-sad-adr">7.1 Traceability to SAD &amp; ADR</a></li>
           <li class="toc-p-3"><a href="#72-action-items-to-close-before-pcb-01-schematic-freeze">7.2 Action Items to Close Before PCB-01 Schematic Freeze</a></li>
+          <li class="toc-p-2"><a href="#8-smart-power-module-pcb-02-audit-detailed-design-ms-3">8. Smart Power Module (PCB-02) Audit &amp; Detailed Design (MS-3)</a></li>
+          <li class="toc-p-3"><a href="#81-architecture-audit-proposed-pcb-02-concept-vs-sad-adr-syrs">8.1 Architecture Audit: Proposed PCB-02 Concept vs. SAD / ADR / SyRS</a></li>
+          <li class="toc-p-3"><a href="#82-pcb-02-power-charging-protection-block-diagram-vw-06">8.2 PCB-02 Power, Charging &amp; Protection Block Diagram (VW-06)</a></li>
+          <li class="toc-p-3"><a href="#83-pcb-02-protection-thresholds-telemetry-specification">8.3 PCB-02 Protection Thresholds &amp; Telemetry Specification</a></li>
+          <li class="toc-p-3"><a href="#84-preliminary-pcb-02-unit-bom-budget-verification-sc-06">8.4 Preliminary PCB-02 Unit BOM &amp; Budget Verification (SC-06)</a></li>
           </ul>
         </nav>
 
         <div id="doc-content" class="doc-content">
 <h2 id="1-general">1. General</h2>
 <h3 id="11-purpose-scope">1.1 Purpose &amp; Scope</h3>
-<p>This System Design Description (SDD) translates the <strong>System Architecture Description (<code>DOC-04 / SAD</code>, Rev 1.0)</strong> and <strong>Architecture Decision Records (<code>DOC-05 / ADR</code>, Rev 1.0)</strong> into an implementable hardware and low-level electrical design for <strong>Milestone <code>MS-1</code> (Base Module Electronics — <code>PCB-01</code>)</strong>, along with its electrical and mechanical boundaries to <code>PCB-02</code> (Smart Power Module), <code>PCB-03</code> (Navigation Hat), and <code>PCB-04</code> (AUX / Future SBC).</p>
+<p>This System Design Description (SDD) translates the <strong>System Architecture Description (<code>DOC-04 / SAD</code>, Rev 1.0)</strong> and <strong>Architecture Decision Records (<code>DOC-05 / ADR</code>, Rev 1.0)</strong> into implementable hardware and low-level electrical designs for <strong>Milestone <code>MS-1</code> (Base Module Electronics — <code>PCB-01</code>)</strong> and <strong>Milestone <code>MS-3</code> (Smart Power Module — <code>PCB-02</code>)</strong>, along with their electrical and mechanical boundaries to <code>PCB-03</code> (Navigation Hat) and <code>PCB-04</code> (AUX / Future SBC).</p>
 <p>Specifically, this document:
 1. <strong>Audits</strong> the proposed <code>PCB-01</code> hardware concept against <code>SAD</code>, <code>ADR</code>, and <code>SyRS</code> requirements, identifying alignments, architectural amendments, and critical electrical/safety fixes prior to KiCad schematic capture.
 2. <strong>Defines</strong> the power distribution tree, soft power switch, and <strong>≤ 100 ms hardware E-stop</strong> (decoupled from MCU reset).
@@ -217,10 +227,10 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AUD-03</span></td>
-<td><strong>6-Axis I2C IMU + <code>INA219</code> Current Monitor</strong></td>
-<td style="text-align: center;"><strong>Partial — Gap</strong></td>
-<td><code>INA219</code> on the input rail satisfies total <strong>Input V/I monitoring</strong> (<code>AE-01</code>, <code>SYS-D-001</code>), and a 6-axis I2C IMU (e.g., ICM-42688-P / BMI270 / MPU6050) satisfies <code>AE-01</code>. <strong>Gap:</strong> A single <code>INA219</code> cannot measure individual motor currents for <strong>per-motor torque prediction</strong> (<code>ADR-03</code>, <code>STR-14</code>, <code>SYS-D-002</code>). <em>Fix:</em> Tap the 4 <code>DRV8833</code> <code>AISEN</code>/<code>BISEN</code> shunt resistors via RC filters + op-amp/ADC to obtain per-motor current alongside the system-level <code>INA219</code> (see §5.1).</td>
-<td style="text-align: center;"><code>ADR-03</code>, <code>AC-06</code>, <code>STR-14</code>, <code>SYS-D-002</code></td>
+<td><strong>6-Axis I2C IMU + <code>INA219</code> Total 4-Motor &amp; Input Current Monitoring</strong></td>
+<td style="text-align: center;"><strong>Aligned (Updates <code>ADR-03</code>)</strong></td>
+<td>Per-motor torque current sensing is <strong>removed</strong> to simplify <code>PCB-01</code> (eliminating op-amps and external motor-current ADCs). Instead, <strong><code>INA219</code> (<code>0x40</code>)</strong> monitors total system input <code>V_bat</code> V/I (<code>SYS-D-001</code>) and a second <strong><code>INA219</code> (<code>0x41</code>)</strong> (or single <code>INA219</code> on <code>6.0V_MOT</code>) measures the <strong>total current consumption of all 4 motors</strong> (<code>ADR-03</code> updated). <code>DRV8833</code> <code>AISEN</code>/<code>BISEN</code> shunts are retained purely for hardware current-chop gearbox protection (~1.33 A/motor).</td>
+<td style="text-align: center;"><code>ADR-03</code>, <code>AC-06</code>, <code>SYS-D-001</code>, <code>SYS-D-002</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AUD-04</span></td>
@@ -282,9 +292,12 @@
                  v
              [AE-06 Hardware E-Stop Cutoff (P-MOSFET / Buck-Boost EN + DRV8833 nSLEEP)]
                  |  (Physical Latching E-Stop AND ESP32 SAFETY_EN -&gt; Cut &lt;= 100 ms)
-                 +---&gt; [6.0V_MOT Rail] ---&gt; 2x DRV8833 (4x N20 Motors, &lt;= 4A transient)
+                 +---&gt; [INA219 #2 (0x41)] ---&gt; [6.0V_MOT Rail] ---&gt; 2x DRV8833 (4x N20 Motors)
                  +---&gt; [6.0V_SRV Rail] ---&gt; 2x RC Servo Channels + 5V LDO (NeoPixel / PCB-03 5V)
 </code></pre>
+<blockquote>
+<p><strong>Standalone Bring-Up Note (<code>PCB-01</code> Independent of <code>PCB-02</code>):</strong> Because <code>PCB-01</code> integrates the <strong>4.5–16 V → 6.0 V / 5 A buck-boost</strong>, <strong>3.3 V logic buck</strong>, <strong>reverse-polarity + 15 V TVS input protection</strong>, and <strong><code>INA219</code> input voltage monitor</strong>, <strong><code>PCB-01</code> can operate standalone directly from a raw 2S (6.0–8.4 V) or 3S (9.0–12.6 V) lithium battery (or bench DC supply)</strong> — development, firmware bring-up (<code>MS-1</code>/<code>MS-2</code>), and early mobility tests do <strong>not</strong> need to wait for <code>PCB-02</code>. When running on an unprotected raw battery before <code>PCB-02</code> is installed, firmware shall enforce a software low-voltage cutoff via <code>INA219</code> (e.g., 6.6 V for 2S / 9.9 V for 3S) and operators must charge the pack externally. Once <code>PCB-02</code> is ready (<code>MS-3</code>), it plugs into the same keyed XT30 input + I2C header to add autonomous hardware OVP/UVP/OTP/OCP, parallel DC charging, cell balancing, and per-cell BMS telemetry.</p>
+</blockquote>
 <h3 id="32-power-budget-thermal-sizing-cpp-04-30-min">3.2 Power Budget &amp; Thermal Sizing (<code>CPP-04</code> ≥ 30 min)</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -383,7 +396,7 @@
 <td><code>I2C_SDA</code>, <code>I2C_SCL</code></td>
 <td><code>GPIO8</code>, <code>GPIO9</code></td>
 <td style="text-align: center;">2</td>
-<td>Shared by IMU, INA219, OLED, optional motor-current I2C ADC, <code>PCB-02</code> BMS, and <code>PCB-03</code> Projector Hat ADC (4.7 kΩ pull-ups to 3.3 V).</td>
+<td>Shared by IMU, <code>INA219</code> (#1 Input + #2 Total 4-Motor), OLED, <code>PCB-02</code> BMS, and <code>PCB-03</code> Projector Hat ADC (4.7 kΩ pull-ups to 3.3 V).</td>
 </tr>
 <tr>
 <td class="wrap-col"><strong>Motor Driver 1 &amp; 2 (<code>2× DRV8833</code>)</strong></td>
@@ -550,10 +563,16 @@
 <td>6-DOF acceleration &amp; gyro orientation (<code>SYS-D-014</code>).</td>
 </tr>
 <tr>
-<td class="wrap-col"><strong>Input Power Monitor (<code>INA219</code>)</strong></td>
+<td class="wrap-col"><strong>Input Power Monitor (<code>INA219</code> #1)</strong></td>
 <td style="text-align: center;"><code>0x40</code></td>
 <td style="text-align: center;"><code>PCB-01</code></td>
 <td>System input <code>V_bat</code>, total current, and power (<code>SYS-D-001</code>).</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Total 4-Motor Current Monitor (<code>INA219</code> #2)</strong></td>
+<td style="text-align: center;"><code>0x41</code></td>
+<td style="text-align: center;"><code>PCB-01</code></td>
+<td>Total current consumption of all 4 DC motors on <code>6.0V_MOT</code> (<code>ADR-03</code>, <code>SYS-D-002</code>).</td>
 </tr>
 <tr>
 <td class="wrap-col"><strong>I2C OLED Display (SSD1306 128×64)</strong></td>
@@ -568,12 +587,6 @@
 <td>4–6 Projector light sensors on <code>PCB-03</code> Projector Hat variant (<code>AUD-07</code>).</td>
 </tr>
 <tr>
-<td class="wrap-col"><strong>Per-Motor Current ADC (<code>ADS1115</code> / <code>INA3221</code>)</strong></td>
-<td style="text-align: center;"><code>0x49</code> / <code>0x41</code></td>
-<td style="text-align: center;"><code>PCB-01</code></td>
-<td>4-channel <code>DRV8833 AISEN/BISEN</code> current for torque prediction (<code>ADR-03</code>).</td>
-</tr>
-<tr>
 <td class="wrap-col"><strong>Smart Power BMS / Charger (<code>PCB-02</code>)</strong></td>
 <td style="text-align: center;"><code>0x0B</code> / <code>0x6B</code></td>
 <td style="text-align: center;"><code>PCB-02</code> (<code>IIF-03</code>)</td>
@@ -583,11 +596,11 @@
 </table></div>
 <hr>
 <h2 id="5-detailed-circuit-block-specifications-pcb-01">5. Detailed Circuit Block Specifications (<code>PCB-01</code>)</h2>
-<h3 id="51-drivetrain-dual-drv8833-per-motor-torque-sensing">5.1 Drivetrain, Dual <code>DRV8833</code> &amp; Per-Motor Torque Sensing</h3>
+<h3 id="51-drivetrain-dual-drv8833-total-4-motor-current-monitoring">5.1 Drivetrain, Dual <code>DRV8833</code> &amp; Total 4-Motor Current Monitoring</h3>
 <ul>
 <li><strong>Motors:</strong> 4× <strong>6 V 300 RPM N20 Micro Metal Gearmotors</strong> with magnetic quadrature encoders (Hall-effect A/B outputs powered from 3.3 V so encoder outputs connect directly to ESP32-S3 GPIOs without level shifting!).</li>
-<li><strong>Drivers:</strong> 2× <strong><code>DRV8833PWPR</code></strong> (HTSSOP-16 with thermal pad stitched to GND copper pour for heat dissipation). Each IC drives 2 motors up to 1.5 A continuous / 2.0 A peak with internal overcurrent and overtemperature shutdown.</li>
-<li><strong>Torque Prediction (<code>ADR-03</code>):</strong> Place a <strong>0.15 Ω / 1 W (1%)</strong> sense resistor on each <code>DRV8833</code> <code>AISEN</code> and <code>BISEN</code> pin (sets internal current limit to <code>I_chop = 200 mV / 0.15 Ω ≈ 1.33 A</code> protecting N20 gearboxes from stripping!). Tap each shunt through a 1 kΩ + 100 nF RC low-pass filter (<code>fc ≈ 1.6 kHz</code>) into a quad op-amp (e.g., <code>LMV324</code> gain 10×) feeding the 4-channel ADC so firmware computes <code>τ_i = Kt · (I_i − I0)</code> at ≥ 10 Hz (<code>SYS-D-002</code>).</li>
+<li><strong>Drivers:</strong> 2× <strong><code>DRV8833PWPR</code></strong> (HTSSOP-16 with thermal pad stitched to GND copper pour for heat dissipation). Each IC drives 2 motors up to 1.5 A continuous / 2.0 A peak with internal overcurrent and overtemperature shutdown. Place a <strong>0.15 Ω / 1 W</strong> sense resistor on each <code>AISEN</code>/<code>BISEN</code> pin to set internal hardware current chopping (<code>I_chop = 200 mV / 0.15 Ω ≈ 1.33 A</code>) to protect N20 gearboxes from stripping.</li>
+<li><strong>Total 4-Motor Current Monitoring (<code>ADR-03</code>):</strong> Per-motor torque current sensing is <strong>removed</strong> to eliminate op-amps and external ADCs. Instead, a single <strong><code>INA219</code> (<code>0x41</code>, 0.05 Ω shunt)</strong> on the <code>6.0V_MOT</code> bus measures the <strong>aggregate current consumption and power of all 4 motors</strong> at ≥ 10 Hz (<code>SYS-D-002</code>, <code>SYS-S-008</code>), while <code>INA219</code> (<code>0x40</code>) monitors total <code>V_bat</code> system input.</li>
 </ul>
 <h3 id="52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (<code>2× RC Servo</code> + <code>2× V_bat FET Drivers</code>)</h3>
 <ul>
@@ -651,18 +664,18 @@
 <td>Always-on logic rail + ≤ 100 ms motor cutoff</td>
 </tr>
 <tr>
-<td class="wrap-col">2× <code>DRV8833</code> Motor Drivers + 4× Shunts + Quad Op-Amp (<code>LMV324</code>)</td>
+<td class="wrap-col">2× <code>DRV8833</code> Motor Drivers + 4× Current-Chop Shunts</td>
 <td style="text-align: center;">1 set</td>
-<td style="text-align: center;">110</td>
-<td style="text-align: center;">110</td>
-<td>Drives 4× N20 motors + torque current sensing</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">80</td>
+<td>Drives 4× N20 motors w/ ~1.33 A hardware gearbox protection</td>
 </tr>
 <tr>
-<td class="wrap-col">6-Axis IMU (<code>ICM-42688-P</code> / <code>BMI270</code>) + <code>INA219</code> + <code>ADS1115</code> (motor torque)</td>
+<td class="wrap-col">6-Axis IMU (<code>ICM-42688-P</code> / <code>BMI270</code>) + 2× <code>INA219</code> (Input + 4-Motor Bus)</td>
 <td style="text-align: center;">1 set</td>
-<td style="text-align: center;">175</td>
-<td style="text-align: center;">175</td>
-<td>Full sensing (2× <code>ADC1</code> direct on ESP32; projector ADC moved to <code>PCB-03</code>)</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">150</td>
+<td>IMU + total input V/I + total 4-motor current (no op-amps/ADC needed)</td>
 </tr>
 <tr>
 <td class="wrap-col">2× 30 V N-MOSFET (<code>AOD4184A</code>) + Schottky Flyback Diodes + Headers</td>
@@ -682,7 +695,7 @@
 <td class="wrap-col"><strong>Subtotal — <code>PCB-01</code> Electronics Only</strong></td>
 <td style="text-align: center;"><strong>1</strong></td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;"><strong>~1,215 THB</strong></td>
+<td style="text-align: center;"><strong>~1,160 THB</strong></td>
 <td><strong>Under <code>SAD VCMP-06</code> target (1,400–1,900 THB)</strong></td>
 </tr>
 <tr>
@@ -696,7 +709,7 @@
 <td class="wrap-col"><strong>Total <code>PCB-01</code> + Drivetrain per Robot</strong></td>
 <td style="text-align: center;"><strong>1</strong></td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;"><strong>~2,465 THB</strong></td>
+<td style="text-align: center;"><strong>~2,410 THB</strong></td>
 <td>Leaves ample headroom for <code>PCB-02</code>, <code>PCB-03</code> &amp; <code>AE-11</code> within <strong>≤ 100,000 THB</strong> (<code>SC-06</code>)</td>
 </tr>
 </tbody>
@@ -724,9 +737,9 @@
 <td>Closes <code>ADR-02</code> pin-budget action; aligns with <code>ADR-07</code> (ADC1/I2C Wi-Fi safety)</td>
 </tr>
 <tr>
-<td class="wrap-col">§5.1 Dual <code>DRV8833</code> + Torque Sense</td>
+<td class="wrap-col">§5.1 Dual <code>DRV8833</code> + Total 4-Motor Current</td>
 <td><code>AE-01</code>, <code>IIF-01</code>, <code>VW-03</code></td>
-<td>Proposes closure for <code>ADR-03</code> (<code>DRV8833 AISEN/BISEN</code> shunt + op-amp)</td>
+<td>Closes <code>ADR-03</code> (replaces per-motor torque sensing with total 4-motor <code>INA219</code>)</td>
 </tr>
 <tr>
 <td class="wrap-col">§5.2–5.4 Aux Actuators, HMI &amp; Headers</td>
@@ -737,11 +750,213 @@
 </table></div>
 <h3 id="72-action-items-to-close-before-pcb-01-schematic-freeze">7.2 Action Items to Close Before <code>PCB-01</code> Schematic Freeze</h3>
 <ol>
-<li><strong>Confirm <code>ADR-04</code> / <code>ADR-05</code> Amendment:</strong> Approve placing the 6.0 V / 5 A buck-boost (4.5–16 V input) on <code>PCB-01</code> so <code>PCB-01</code> can run from raw 2S (6.0–8.4 V) or 3S (9.0–12.6 V) packs while <code>PCB-02</code> focuses on Smart Battery, Parallel CC-CV Charging, Cell Balancing, and OVP/UVP/OTP/OCP.</li>
+<li><strong>Confirm <code>ADR-04</code> / <code>ADR-05</code> Amendment:</strong> Approve placing the 6.0 V / 5 A buck-boost (4.5–16 V input) on <code>PCB-01</code> so <strong><code>PCB-01</code> can operate standalone from a raw 2S (6.0–8.4 V) or 3S (9.0–12.6 V) battery without waiting for <code>PCB-02</code></strong>, while <code>PCB-02</code> adds Smart Battery, Parallel CC-CV Charging, Cell Balancing, and autonomous hardware OVP/UVP/OTP/OCP.</li>
 <li><strong>Confirm E-Stop Implementation (<code>AUD-04</code>):</strong> Approve separating the <strong>Hardware E-Stop</strong> (cutting 6.0 V motor/servo &amp; FET enable in ≤ 100 ms while keeping 3.3 V ESP32 alive) from the normal MCU <code>RESET</code> button.</li>
 <li><strong>Select Exact 6 V / 5 A Buck-Boost IC &amp; 6-Axis IMU Part Number:</strong> Verify JLCPCB LCSC stock for <code>TPS55288</code> vs. <code>SC8815</code> (or discrete module) and <code>ICM-42688-P</code> vs. <code>BMI270</code> before schematic capture.</li>
 <li><strong>Confirm <code>ESP32-S3-WROOM-1-N16R2</code> Pinout (35 Pins):</strong> Locks down the 35-pin allocation with 2 direct Wi-Fi-safe <code>ADC1</code> analog inputs (<code>GPIO1</code>/<code>GPIO2</code>), 4 hardware PCNT encoders, and <code>PCB-03</code> projector light sensors offloaded to <code>PCB-03</code> over I2C.</li>
 </ol>
+<hr>
+<h2 id="8-smart-power-module-pcb-02-audit-detailed-design-ms-3">8. Smart Power Module (<code>PCB-02</code>) Audit &amp; Detailed Design (<code>MS-3</code>)</h2>
+<h3 id="81-architecture-audit-proposed-pcb-02-concept-vs-sad-adr-syrs">8.1 Architecture Audit: Proposed <code>PCB-02</code> Concept vs. <code>SAD</code> / <code>ADR</code> / <code>SyRS</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Audit ID</th>
+<th>Proposed <code>PCB-02</code> Design Idea</th>
+<th style="text-align: center;">Audit Verdict</th>
+<th>Findings, Risks &amp; Required Design Action</th>
+<th>Linked Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-09</span></td>
+<td><strong>Support 2S–3S Lithium Battery</strong></td>
+<td style="text-align: center;"><strong>Aligned (Add Cell-Count Keying)</strong></td>
+<td>Perfectly complements <code>PCB-01</code>'s 4.5–16 V → 6.0 V / 5 A buck-boost (<code>AUD-05</code>): 2S (6.0–8.4 V) for standard fleet operation, 3S (9.0–12.6 V) when 12 V FET loads are needed. <strong>Critical Safety Rule:</strong> Hardware <code>CELL</code> strap + physically keyed balance connectors (<code>JST-XH 3-pin</code> for 2S vs. <code>4-pin</code> for 3S) MUST prevent a 2S pack from ever being charged to 12.6 V!</td>
+<td><code>ADR-05</code>, <code>SC-07</code>, <code>CPP-04</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-10</span></td>
+<td><strong>BMS &amp; Per-Cell Voltage Monitoring</strong></td>
+<td style="text-align: center;"><strong>Aligned (IC Selection Note)</strong></td>
+<td>Directly satisfies <code>AE-03</code>, <code>IIF-03</code>, <code>SYS-F-022</code>, <code>SYS-F-030</code>, and <code>SYS-D-009</code>–<code>011</code>. <strong>Datasheet Catch:</strong> Common protector ICs like <code>BQ76920</code> are <strong>3S minimum</strong> (no native 2S). Use either a true <strong>2S–4S Smart BMS (<code>BQ40Z50-R2</code>)</strong> or a <strong>zero-programmer lab-friendly stack</strong> (<code>BQ25792</code> + 2S/3S hardware protector + <code>INA3221</code> I2C per-cell monitor; see §8.2).</td>
+<td><code>AE-03</code>, <code>IIF-03</code>, <code>SYS-F-022</code>, <code>SYS-F-030</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-11</span></td>
+<td><strong>Onboard Charge Controller &amp; Cell Balancer (Charge from Raw Power Supply)</strong></td>
+<td style="text-align: center;"><strong>Aligned</strong></td>
+<td>Directly satisfies <code>AE-03</code>, <code>AE-11</code>, <code>IIF-11</code>, and <code>AR-02</code> (parallel charging of ≥ 2 modules from one raw lab DC supply). Using a wide-input buck-boost CC-CV charger (<code>BQ25792</code>, 3.6–24 V input) with <strong>input current limiting (IINDPM)</strong> and <strong>blocking FET (<code>ACDRV</code>)</strong> prevents back-feeding between parallel modules and prevents overloading the shared DC supply.</td>
+<td><code>ADR-05</code>, <code>AR-02</code>, <code>IIF-11</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="id-badge">AUD-12</span></td>
+<td><strong>Over-Charge (OVP), Over-Discharge (UVP), Over-Temp (OTP) &amp; Over-Current (OCP) Protection</strong></td>
+<td style="text-align: center;"><strong>Aligned (Autonomous Hardware Rule)</strong></td>
+<td>Directly satisfies <code>AC-04</code>, <code>SC-07</code>, <code>SYS-S-009</code>, and <code>SYS-S-018</code>. <strong>Mandatory Rule:</strong> All four protections (OVP, UVP, OTP, OCP/SCD) MUST operate <strong>autonomously in hardware</strong> (back-to-back CHG/DSG MOSFETs + 10 kΩ NTC thermistor on cells) with zero reliance on ESP32 firmware.</td>
+<td><code>AC-04</code>, <code>SC-07</code>, <code>SYS-S-009</code>, <code>SYS-S-018</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-pcb-02-power-charging-protection-block-diagram-vw-06">8.2 <code>PCB-02</code> Power, Charging &amp; Protection Block Diagram (<code>VW-06</code>)</h3>
+<pre><code class="language-text">[AE-11 Raw Lab DC Supply (12V-19V Parallel Bus)]
+       | [IIF-11 Keyed DC Barrel / XT30 Charge Input]
+       v
+[3A Input Fuse + Reverse-Polarity / Blocking FET (ACDRV)]
+       |
+       v
++-------------------------------------------------------------------------+
+| ONBOARD CC-CV BUCK-BOOST CHARGER: TI BQ25792 (3.6V-24V in -&gt; 2S or 3S) |
+|  * Hardware CELL strap (2S=8.4V / 3S=12.6V) | IINDPM Parallel Limit     |
+|  * Programmable CC Charge Current (1.0-1.5A) | JEITA NTC (0-45 deg C)   |
+|  * I2C Telemetry (Addr 0x6B): Vbus, Ibus, Vbat, Ibat, Charge State      |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| SWAPPABLE 2S / 3S LITHIUM PACK (XT30 + Keyed Balance/NTC Connector)     |
+|   [Cell 1]---[Cell 2]---([Cell 3]) + [10k NTC Thermistor on Cells]      |
+|      |          |           |                                           |
+|      +----------+-----------+---&gt; [Per-Cell Passive Balancer: HY2213]   |
+|      |          |           |       (4.20V +/- 25mV bleed per cell)     |
+|      +----------+-----------+---&gt; [Per-Cell Voltage Monitor: INA3221]   |
+|                                     (I2C Addr 0x41 -&gt; PCB-01 [IIF-03])  |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| AUTONOMOUS HARDWARE PROTECTION STAGE (Zero MCU Dependency)              |
+|  * 2S Build: ABLIC S-8252 / HY2120 | 3S Build: ABLIC S-8254A / BQ77915  |
+|  * Back-to-Back Low-Rds(on) N-MOSFETs (CHG + DSG) + Current Sense Shunt |
+|  * Hardware OVP (4.25V), UVP (2.9-3.0V), OCP (~8-10A), SCD, OTP (60 C)  |
++------------------------------------+------------------------------------+
+                                     | [IIF-02 Keyed XT30 Output: V_bat]
+                                     v
+                    [To PCB-01 Base Module Input (6.0-12.6V)]
+</code></pre>
+<h3 id="83-pcb-02-protection-thresholds-telemetry-specification">8.3 <code>PCB-02</code> Protection Thresholds &amp; Telemetry Specification</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: center;">Target Threshold (Li-Ion 18650/21700)</th>
+<th>Enforcement Mechanism</th>
+<th>Telemetry to <code>PCB-01</code> (<code>IIF-03</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col"><strong>Over-Charge Protection (OVP)</strong></td>
+<td style="text-align: center;"><strong>4.25 V ± 25 mV</strong> per cell (charge cutoff)</td>
+<td>Autonomous hardware CHG FET cutoff + <code>BQ25792</code> CV cap (4.20 V/cell)</td>
+<td>Per-cell voltages (<code>INA3221</code> @ <code>0x41</code>) + Fault flag</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Over-Discharge Protection (UVP)</strong></td>
+<td style="text-align: center;"><strong>2.90–3.00 V</strong> per cell (discharge cutoff)</td>
+<td>Autonomous hardware DSG FET cutoff; firmware warns at <strong>3.30 V/cell</strong> (<code>SYS-F-030</code>)</td>
+<td>Low-battery alert → OLED / NeoPixel / Web BLE</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Cell Balancing Threshold</strong></td>
+<td style="text-align: center;"><strong>4.20 V ± 25 mV</strong> per cell (~60–100 mA bleed)</td>
+<td>Dedicated <code>HY2213</code> per-cell passive balancer (works identically for 2S &amp; 3S)</td>
+<td>Balance active inferred from per-cell delta</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Over-Temperature (OTP)</strong></td>
+<td style="text-align: center;"><strong>Charge:</strong> 0–45 °C (JEITA) · <strong>Discharge:</strong> ≤ 60 °C</td>
+<td>10 kΩ NTC thermistor wired to <code>BQ25792</code> TS pin &amp; hardware protector OTP</td>
+<td>Pack temperature (<code>BQ25792</code> ADC @ <code>0x6B</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Over-Current / Short-Circuit (OCP/SCD)</strong></td>
+<td style="text-align: center;"><strong>Discharge OCP:</strong> ~8–10 A · <strong>Charge CC:</strong> 1.0–1.5 A</td>
+<td>Hardware DSG shunt trip (&lt; 10 ms) + <code>BQ25792</code> CC-CV regulation</td>
+<td>Pack current (<code>BQ25792</code> / <code>PCB-01 INA219</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Parallel Charging Input (<code>IIF-11</code>)</strong></td>
+<td style="text-align: center;"><strong>12–19 V DC</strong> raw lab supply (<code>IINDPM</code> ≤ 1.5 A/board)</td>
+<td><code>BQ25792</code> <code>ACDRV</code> blocking FET prevents inter-module back-feed</td>
+<td><code>Vbus</code>, <code>Ibus</code>, Charging/Done/Fault status</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Alternative Integrated Option (<code>BQ40Z50-R2</code>):</strong> If the lab acquires a TI EV2400 SMBus programmer, <code>BQ40Z50-R2</code> (SMBus <code>0x0B</code>) can replace the discrete protector + <code>HY2213</code> balancer + <code>INA3221</code> with a single 2S–4S chip providing impedance-track SoC/SoH. The discrete baseline above is recommended for Revision A because it requires <strong>zero proprietary programming tools</strong> and functions autonomously immediately after reflow.</p>
+</blockquote>
+<h3 id="84-preliminary-pcb-02-unit-bom-budget-verification-sc-06">8.4 Preliminary <code>PCB-02</code> Unit BOM &amp; Budget Verification (<code>SC-06</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: center;">Qty</th>
+<th style="text-align: center;">Est. Unit Cost (THB)</th>
+<th style="text-align: center;">Subtotal (THB)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="wrap-col">2-Layer / 4-Layer <code>PCB-02</code> Fabrication (JLCPCB, 10-pc amortized)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td>Heavy 2 oz Cu recommended for power/charge paths</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>TI BQ25792</code> Buck-Boost 1S–4S Charger IC + Inductor + Caps</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">240</td>
+<td style="text-align: center;">240</td>
+<td>3.6–24 V raw DC input, I2C <code>0x6B</code>, JEITA NTC</td>
+</tr>
+<tr>
+<td class="wrap-col">Hardware Protector IC (<code>S-8252</code>/<code>S-8254A</code>) + Back-to-Back N-MOSFETs</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">90</td>
+<td>Autonomous OVP/UVP/OCP/SCD/OTP</td>
+</tr>
+<tr>
+<td class="wrap-col">Per-Cell Passive Balancers (2–3× <code>HY2213</code> + 47 Ω bleed resistors)</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">45</td>
+<td>Works for both 2S and 3S builds</td>
+</tr>
+<tr>
+<td class="wrap-col"><code>INA3221</code> 3-Ch I2C Cell Voltage Monitor + NTC Thermistor</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">75</td>
+<td style="text-align: center;">75</td>
+<td>Per-cell voltage telemetry (<code>0x41</code>) to <code>PCB-01</code></td>
+</tr>
+<tr>
+<td class="wrap-col">Keyed XT30 + JST-XH Balance Connectors + Battery Holder/Sled + Fuse</td>
+<td style="text-align: center;">1 set</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">110</td>
+<td>Tool-free ≤ 120 s swap (<code>CPP-05</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col">2S or 3S Li-Ion Cells (e.g., 2× Samsung 35E / Molicel 18650 3000–3500 mAh)</td>
+<td style="text-align: center;">2–3</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">300–450</td>
+<td>≥ 22 Wh (2S) / ≥ 33 Wh (3S); ≥ 80 min runtime (<code>CPP-04</code>)</td>
+</tr>
+<tr>
+<td class="wrap-col"><strong>Total <code>PCB-02</code> Smart Power Module (incl. Battery Pack)</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>~960–1,110 THB</strong></td>
+<td><strong>Under <code>SAD VCMP-06</code> target (1,100–1,500 THB)</strong></td>
+</tr>
+</tbody>
+</table></div>
 <hr>
 <p><strong>End of System Design Description (SDD) — Revision 0.1 (Initial Draft)</strong></p>
         </div>

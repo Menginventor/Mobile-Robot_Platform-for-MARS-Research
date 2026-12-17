@@ -109,7 +109,7 @@
           <li><a class="toc-level-2" href="#3-detailed-architecture-decision-records-adr-01adr-10">3. Detailed Architecture Decision Records (ADR-01–ADR-10)</a></li>
           <li><a class="toc-level-3" href="#adr-01-selection-of-baseline-system-architecture-arch-1-modular-31-pcb-esp32-stack">ADR-01: Selection of Baseline System Architecture (ARCH-1: Modular 3+1 PCB ESP32 Stack)</a></li>
           <li><a class="toc-level-3" href="#adr-02-primary-mcu-selection-on-pcb-01-esp32-s3">ADR-02: Primary MCU Selection on PCB-01 (ESP32-S3)</a></li>
-          <li><a class="toc-level-3" href="#adr-03-motor-current-sensing-torque-prediction-topology-pcb-01">ADR-03: Motor Current Sensing &amp; Torque Prediction Topology (PCB-01)</a></li>
+          <li><a class="toc-level-3" href="#adr-03-total-4-motor-bus-current-monitoring-via-ina219-pcb-01">ADR-03: Total 4-Motor Bus Current Monitoring via INA219 (PCB-01)</a></li>
           <li><a class="toc-level-3" href="#adr-04-pcb-01-unregulated-input-protection-keyed-power-interlock">ADR-04: PCB-01 Unregulated-Input Protection &amp; Keyed Power Interlock</a></li>
           <li><a class="toc-level-3" href="#adr-05-pcb-02-smart-power-battery-topology-parallel-cc-cv-charger-protection-ic">ADR-05: PCB-02 Smart Power Battery Topology, Parallel CC-CV Charger &amp; Protection IC</a></li>
           <li><a class="toc-level-3" href="#adr-06-powered-off-between-experiment-battery-replacement-workflow-cpp-05">ADR-06: Powered-Off Between-Experiment Battery Replacement Workflow (CPP-05)</a></li>
@@ -163,7 +163,7 @@
           <li class="toc-p-2"><a href="#3-detailed-architecture-decision-records-adr-01adr-10">3. Detailed Architecture Decision Records (ADR-01–ADR-10)</a></li>
           <li class="toc-p-3"><a href="#adr-01-selection-of-baseline-system-architecture-arch-1-modular-31-pcb-esp32-stack">ADR-01: Selection of Baseline System Architecture (ARCH-1: Modular 3+1 PCB ESP32 Stack)</a></li>
           <li class="toc-p-3"><a href="#adr-02-primary-mcu-selection-on-pcb-01-esp32-s3">ADR-02: Primary MCU Selection on PCB-01 (ESP32-S3)</a></li>
-          <li class="toc-p-3"><a href="#adr-03-motor-current-sensing-torque-prediction-topology-pcb-01">ADR-03: Motor Current Sensing &amp; Torque Prediction Topology (PCB-01)</a></li>
+          <li class="toc-p-3"><a href="#adr-03-total-4-motor-bus-current-monitoring-via-ina219-pcb-01">ADR-03: Total 4-Motor Bus Current Monitoring via INA219 (PCB-01)</a></li>
           <li class="toc-p-3"><a href="#adr-04-pcb-01-unregulated-input-protection-keyed-power-interlock">ADR-04: PCB-01 Unregulated-Input Protection &amp; Keyed Power Interlock</a></li>
           <li class="toc-p-3"><a href="#adr-05-pcb-02-smart-power-battery-topology-parallel-cc-cv-charger-protection-ic">ADR-05: PCB-02 Smart Power Battery Topology, Parallel CC-CV Charger &amp; Protection IC</a></li>
           <li class="toc-p-3"><a href="#adr-06-powered-off-between-experiment-battery-replacement-workflow-cpp-05">ADR-06: Powered-Off Between-Experiment Battery Replacement Workflow (CPP-05)</a></li>
@@ -239,13 +239,13 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-03</span></td>
-<td>Motor Current Sensing &amp; Torque Prediction Topology (<code>PCB-01</code>)</td>
-<td style="text-align: center;"><strong>Open</strong></td>
+<td>Total 4-Motor Bus Current Monitoring via <code>INA219</code> (<code>PCB-01</code>)</td>
+<td style="text-align: center;"><strong>Accepted</strong></td>
 <td style="text-align: center;"><code>ST3</code></td>
 <td style="text-align: center;"><code>AC-06</code></td>
 <td style="text-align: center;"><code>ASP-02</code>, <code>ASP-04</code></td>
 <td><code>AE-01</code>, <code>AE-02</code>, <code>IIF-01</code>, <code>VW-03</code></td>
-<td style="text-align: center;">2026-12-17</td>
+<td style="text-align: center;">2026-12-18</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">ADR-04</span></td>
@@ -430,7 +430,7 @@
 <li><strong>Source Citations:</strong> Espressif ESP32-S3 Technical Reference Manual; <code>SyRS Rev 2.3 (SYS-F-006, SYS-P-024, SYS-IF-002)</code>.</li>
 </ul>
 <hr>
-<h3 id="adr-03-motor-current-sensing-torque-prediction-topology-pcb-01">ADR-03: Motor Current Sensing &amp; Torque Prediction Topology (<code>PCB-01</code>)</h3>
+<h3 id="adr-03-total-4-motor-bus-current-monitoring-via-ina219-pcb-01">ADR-03: Total 4-Motor Bus Current Monitoring via <code>INA219</code> (<code>PCB-01</code>)</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -441,7 +441,7 @@
 <tbody>
 <tr>
 <td><strong>Unique ID / Status</strong></td>
-<td><code>ADR-03</code> · <strong>Open — Circuit Selection Trade Study</strong></td>
+<td><code>ADR-03</code> · <strong>Accepted</strong> <em>(Replaces per-motor torque current sensing)</em></td>
 </tr>
 <tr>
 <td class="wrap-col"><strong>Decision Authority / Owner</strong></td>
@@ -449,7 +449,7 @@
 </tr>
 <tr>
 <td><strong>Timestamps</strong></td>
-<td>Created: <code>2026-12-02</code> · Approved: <em>Pending</em> · Modified: <code>2026-12-17</code></td>
+<td>Created: <code>2026-12-02</code> · Approved: <code>2026-12-18</code> · Modified: <code>2026-12-18</code></td>
 </tr>
 <tr>
 <td class="wrap-col"><strong>Linked Concerns &amp; Aspects</strong></td>
@@ -466,14 +466,14 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>Statement of Decision:</strong> Implement <strong>inline or low-side shunt current sensing with a dedicated high-CMRR bidirectional current-sense amplifier</strong> (e.g., INA240 / INA181) OR select a <strong>motor driver IC with an integrated analog current mirror (<code>IPROPI</code>)</strong> on <code>PCB-01</code>, combined with RC anti-aliasing filtering and firmware calibration <code>τ = Kt · (I − I0)</code> for real-time torque prediction.</li>
-<li><strong>Constraints &amp; Assumptions:</strong> Must match selected drivetrain motor stall current and ESP32-S3 ADC input range (0–3.1 V) with sufficient SNR for ≥ 10 Hz research logging (<code>CPP-06</code>, <code>STR-14</code>) and overcurrent fault detection (<code>SYS-S-008</code>).</li>
+<li><strong>Statement of Decision:</strong> Remove per-motor torque current sensing from <code>PCB-01</code> and instead monitor the <strong>aggregate current consumption of all 4 DC motors</strong> on the <code>6.0V_MOT</code> rail using a single <strong><code>INA219</code> I2C power monitor (<code>0x41</code>)</strong>, alongside <code>INA219</code> (<code>0x40</code>) for total <code>V_bat</code> input monitoring. Retain <code>DRV8833</code> <code>AISEN</code>/<code>BISEN</code> shunts purely for internal hardware current chopping (~1.33 A/motor gearbox protection).</li>
+<li><strong>Constraints &amp; Assumptions:</strong> Minimizes <code>PCB-01</code> BOM cost, PCB routing area, and ESP32-S3 GPIO/ADC load while still providing ≥ 10 Hz motor-bus current telemetry (<code>SYS-D-002</code>) and overcurrent fault detection (<code>SYS-S-008</code>).</li>
 <li><strong>Alternatives Considered &amp; Rejection Rationale:</strong>
-  1. <em>Open-loop voltage/PWM-based torque estimation (no current sensor):</em> <strong>Rejected.</strong> Inaccurate under battery sag, stall, or cooperative object pushing; fails <code>STR-14</code> / <code>SYS-D-002</code>.
-  2. <em>External Hall-effect current sensors (e.g., ACS712):</em> <strong>Rejected.</strong> Bulky PCB footprint, susceptible to stray magnetic fields from nearby motors, and poor low-current resolution.</li>
-<li><strong>Rationale:</strong> Shunt + high-CMRR amplifier or integrated <code>IPROPI</code> driver provides compact, low-cost, linear current measurement directly usable for torque estimation and overcurrent protection.</li>
-<li><strong>Consequences:</strong> Requires careful Kelvin shunt routing on <code>PCB-01</code> and PWM-synchronized ADC sampling to mitigate switching noise (<code>AR-04</code>). Bench calibration of <code>Kt</code> and <code>I0</code> must be stored in EEPROM/SPIFFS.</li>
-<li><strong>Source Citations:</strong> <code>SyRS Rev 2.3 (CR-01, SYS-P-020, SYS-D-002, SYS-S-008)</code>; <code>SAD Rev 1.0 (AR-04)</code>.</li>
+  1. <em>Per-motor shunt + quad op-amp + 4-channel ADC (for per-wheel torque estimation):</em> <strong>Rejected.</strong> Adds analog conditioning components, Kelvin-routing noise sensitivity (<code>AR-04</code>), and PCB area not justified for the current research phase.
+  2. <em>External Hall-effect current sensors (e.g., ACS712):</em> <strong>Rejected.</strong> Bulky PCB footprint and poor low-current resolution.</li>
+<li><strong>Rationale:</strong> A single <code>INA219</code> on the shared <code>6.0V_MOT</code> bus delivers clean digital 12-bit I2C current/voltage/power readings with zero analog noise conditioning or extra ESP32 GPIOs.</li>
+<li><strong>Consequences:</strong> Individual wheel torque cannot be inferred independently during simultaneous 4-motor motion; aggregate drivetrain load and stall events remain fully observable. Saves ~55 THB/unit and eliminates <code>AR-04</code> analog noise risk.</li>
+<li><strong>Source Citations:</strong> <code>SDD Rev 0.1 (§5.1, AUD-03)</code>; <code>SyRS Rev 2.3 (CR-01, SYS-P-020, SYS-D-002, SYS-S-008)</code>.</li>
 </ul>
 <hr>
 <h3 id="adr-04-pcb-01-unregulated-input-protection-keyed-power-interlock">ADR-04: <code>PCB-01</code> Unregulated-Input Protection &amp; Keyed Power Interlock</h3>
