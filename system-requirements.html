@@ -1287,7 +1287,7 @@
 </tr>
 <tr>
 <td><span class="id-badge">SYS-F-026</span></td>
-<td>The system shall provide current measurements for each individual motor.</td>
+<td>The system shall provide total current consumption measurements across all drive motors.</td>
 </tr>
 <tr>
 <td><span class="id-badge">SYS-F-027</span></td>
@@ -1432,8 +1432,8 @@
 </tr>
 <tr>
 <td><span class="id-badge">SYS-P-020</span></td>
-<td>The system shall acquire individual motor-current measurements at a sampling rate sufficient to capture the defined motor operating behaviour.</td>
-<td>Supports motor analysis.</td>
+<td>The system shall acquire total motor-bus current measurements across all drive motors at a sampling rate sufficient to capture the defined drivetrain operating behaviour.</td>
+<td>Supports drivetrain load analysis.</td>
 </tr>
 <tr>
 <td><span class="id-badge">SYS-P-021</span></td>
@@ -1575,18 +1575,18 @@
 </tr>
 <tr>
 <td><span class="id-badge">SYS-D-013</span></td>
-<td>The system shall acquire and record current measurements for each individual motor.</td>
-<td>Supports motor loading and actuator performance analysis.</td>
+<td>The system shall acquire and record total current consumption measurements across all drive motors.</td>
+<td>Supports drivetrain loading and power-consumption analysis.</td>
 </tr>
 <tr>
 <td><span class="id-badge">SYS-D-014</span></td>
-<td>Each recorded motor-current measurement shall be associated with the corresponding robot identity, motor identity, and timestamp.</td>
-<td>Enables motor-level and temporal analysis.</td>
+<td>Each recorded total motor-bus current measurement shall be associated with the corresponding robot identity and timestamp.</td>
+<td>Enables robot-level drivetrain and temporal analysis.</td>
 </tr>
 <tr>
 <td><span class="id-badge">SYS-D-015</span></td>
-<td>The system shall provide access to recorded motor-current measurements for subsequent analysis.</td>
-<td>Supports actuator performance evaluation.</td>
+<td>The system shall provide access to recorded total motor-bus current measurements for subsequent analysis.</td>
+<td>Supports drivetrain performance and energy evaluation.</td>
 </tr>
 <tr>
 <td><span class="id-badge">SYS-D-016</span></td>
@@ -1688,7 +1688,7 @@
 </tr>
 <tr>
 <td><span class="id-badge">SYS-UI-010</span></td>
-<td>The system shall provide battery and individual motor status information.</td>
+<td>The system shall provide battery, drivetrain status, and total motor-bus current information.</td>
 <td>Supports operational monitoring.</td>
 </tr>
 <tr>
@@ -1947,8 +1947,8 @@
 </tr>
 <tr>
 <td><span class="id-badge">SYS-S-010</span></td>
-<td>The system shall identify and report motor-current conditions that exceed defined operating limits.</td>
-<td>Supports motor protection.</td>
+<td>The system shall identify and report total motor-bus current conditions that exceed defined operating limits.</td>
+<td>Supports drivetrain overcurrent protection.</td>
 </tr>
 <tr>
 <td><span class="id-badge">SYS-S-011</span></td>
@@ -2747,7 +2747,7 @@
 <li>STR-10 is decomposed into electrical, thermal, mechanical, and operational safety requirements, including human-shared speed limits (SYS-S-017) and battery risk-control measures (SYS-S-018). Detailed protective-device specifications and applicable safety criteria remain to be defined.</li>
 <li>STR-12 is decomposed into fleet capacity, robot communication, communication coverage, interruption handling, telemetry sampling, packet delivery, and communication interface requirements.</li>
 <li>STR-13 is decomposed into battery replacement performance, compatibility, safe motion prevention during replacement (SYS-S-011), and preservation of recorded operational information. SYS-D-018 addresses non-volatile operational logging, whereas SYS-D-023 separately addresses preservation of volatile storage data during battery replacement. These capabilities shall be verified separately.</li>
-<li>STR-14 supports the acquisition of electrical, motor, encoder, and IMU measurements, including robot/motor identity, timestamps, synchronization, and sampling/accuracy requirements. SYS-F-004 and derived orientation information provide additional capabilities for navigation and motion research.</li>
+<li>STR-14 supports the acquisition of electrical bus, total motor-bus current, encoder, and IMU measurements, including robot identity, timestamps, synchronization, and sampling/accuracy requirements. SYS-F-004 and derived orientation information provide additional capabilities for navigation and motion research.</li>
 <li>STR-21 is decomposed into software release identification, configuration management, fleet version identification (SYS-CM-006), and experimental configuration traceability.</li>
 <li>STR-29 distinguishes emergency-stop initiation, confirmation, remote interface, comms-loss failsafe, and motor power disconnection from separate mechanical stopping performance.</li>
 <li>STR-30 is decomposed into linear velocity, waypoint positioning accuracy, and associated motion-control capabilities.</li>

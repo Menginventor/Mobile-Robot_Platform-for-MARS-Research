@@ -105,7 +105,7 @@ In accordance with **ISO/IEC/IEEE 42010:2022 Clause 6.1**, this Architecture Des
 
 * **ISO 42010:2022 Clause 4 Conformance Note:** ISO/IEC/IEEE 42010:2022 does not permit "tailoring" for claims of conformance. Accordingly, this AD satisfies all normative requirements of Clauses 6 and 8, and transparently discloses the following **resource limitations** (per §6.2):
   1. *Laboratory Budget & Tooling (`SC-02`, `SC-06`):* No commercial MBSE tool (e.g., Cameo/Capella) is used; models are expressed using Markdown tabular metamodels and ASCII block diagrams, supplemented by KiCad schematics during detailed design.
-  2. *Prototype Stage Open Hardware Parameters:* Exact component part numbers for motor current-sense amplifiers (`ADR-03`) and 2S vs. 3S battery/charger ICs (`ADR-05`) remain open pending bench trade studies on Revision A prototypes.
+  2. *Prototype Stage Open Hardware Parameters:* Exact component part numbers for 2S vs. 3S battery/charger ICs (`ADR-05`) remain open pending bench trade studies on Revision A prototypes.
   3. *Known Non-Conformances:* **None** with respect to ISO/IEC/IEEE 42010:2022 Clause 6 (AD), Clause 8.1 (Viewpoints), or Clause 8.2 (Model Kinds). One upstream document consistency discrepancy (`STR-13` / `SYS-D-023` volatile-storage wording vs. `ADR-06`) is explicitly recorded in Section 5.1 (Consistency Analysis).
 
 ---
@@ -136,7 +136,7 @@ Per ISO/IEC/IEEE 42010:2022 Clause 6.4 Note 3, each concern is formulated as an 
 | AC-03 | **Multi-Modal Wireless Control & Scalability:** *How does the system simultaneously support zero-install Web BLE basic control and scalable Wi-Fi / BLE / ESP-NOW high-level APIs for ≥ 10 coordinated robots over 30 m?* | `ST1`, `ST3`, `ST4`, `ST5` | `SP-02`, `SP-03`, `SP-05` | `ASP-01`, `ASP-03`, `ASP-05` | `QC-04`, `QC-09`, `CR-03`, `CR-05`, `CPP-01`, `CPP-06`–`CPP-08` |
 | AC-04 | **Battery Safety, Parallel Charging & Unregulated-Input Protection:** *How does `PCB-02` enforce per-cell OVP/UVP/OTP/OCP, current-controlled parallel charging, and balancing, while preventing raw-battery damage to `PCB-01` and ensuring ≤ 100 ms E-stop cutoff?* | `ST4`, `ST3`, `ST2`, `ST1` | `SP-06` | `ASP-02`, `ASP-03`, `ASP-06` | `SC-07`, `QC-01`, `CR-02`, `CR-08`, `STR-10`, `STR-29` |
 | AC-05 | **Continuous Lab Operations & Quick Battery Swap:** *How does the platform achieve ≥ 30 min continuous runtime (`CPP-04`) and ≤ 120 s manual battery replacement (`CPP-05`) between experiments without waiting to recharge?* | `ST4`, `ST2` | `SP-02`, `SP-06` | `ASP-03`, `ASP-06`, `ASP-07` | `QC-03`, `QC-05`, `CR-02`, `CR-10`, `CPP-04`, `CPP-05` |
-| AC-06 | **Onboard Sensing, Torque Estimation & Data Integrity:** *How are input V/I, motor current (for torque prediction), IMU, encoders, and pose acquired, synchronized, and logged at ≥ 10 Hz with reproducible version tagging?* | `ST1`, `ST3`, `ST5` | `SP-01`, `SP-03`, `SP-05` | `ASP-01`, `ASP-04`, `ASP-05` | `QC-06`, `QC-10`, `CR-06`, `CR-09`, `STR-14`, `STR-15`, `STR-21` |
+| AC-06 | **Onboard Sensing, Motor Current Monitoring & Data Integrity:** *How are input V/I, total 4-motor bus current consumption, IMU, encoders, and pose acquired, synchronized, and logged at ≥ 10 Hz with reproducible version tagging?* | `ST1`, `ST3`, `ST5` | `SP-01`, `SP-03`, `SP-05` | `ASP-01`, `ASP-04`, `ASP-05` | `QC-06`, `QC-10`, `CR-06`, `CR-09`, `STR-14`, `STR-15`, `STR-21` |
 | AC-07 | **In-House PCB Manufacturability & Maintainability:** *How are `PCB-01`–`PCB-03` and mechanical assemblies designed for rapid 2/4-layer PCB fabrication (`SC-04`), lab assembly (`SC-02`–`SC-05`), and ≤ 15 min module swap (`CPP-10`)?* | `ST3`, `ST4` | `SP-04`, `SP-06` | `ASP-02`, `ASP-07` | `SC-02`–`SC-05`, `QC-07`, `CR-07`, `CPP-10` |
 | AC-08 | **Zero-Friction Operator & Collaborator Usability:** *How can any operator or external collaborator connect from a phone or laptop browser via Web BLE or a documented SDK with minimal setup friction?* | `ST4`, `ST5` | `SP-02`, `SP-05` | `ASP-01`, `ASP-03`, `ASP-05` | `QC-11`, `STR-08`, `STR-18`, `STR-19`, `STR-28`, `STR-32` |
 
@@ -151,7 +151,7 @@ Seven domain aspects partition the character of the EoI and map to applicable co
 | ASP-01 | **Functional Aspect** | Capabilities, system functions (`SF-01`–`SF-28`), and allocation to architectural entities (`AE-01`–`AE-12`). | `AC-02`, `AC-03`, `AC-06`, `AC-08` | `VW-01`, `VW-02`, `VW-04` |
 | ASP-02 | **Structural Aspect** | Physical/logical partitioning into 3+1 PCBs, chassis, offboard nodes, and mechanical/electrical interfaces. | `AC-01`, `AC-02`, `AC-04`, `AC-07` | `VW-01`, `VW-02`, `VW-03` |
 | ASP-03 | **Behavioural Aspect** | Control loops, operating-mode arbitration (`E-Stop > Web BLE > High-Level API`), radio coexistence schedules, and operational workflows. | `AC-03`, `AC-04`, `AC-05`, `AC-08` | `VW-04`, `VW-06`, `VW-07` |
-| ASP-04 | **Informational Aspect** | Telemetry schemas (V/I, motor current/torque, IMU, encoders, BMS, pose), time synchronization, onboard/host storage, and configuration versioning. | `AC-06` | `VW-04`, `VW-05` |
+| ASP-04 | **Informational Aspect** | Telemetry schemas (V/I, total 4-motor current, IMU, encoders, BMS, pose), time synchronization, onboard/host storage, and configuration versioning. | `AC-06` | `VW-04`, `VW-05` |
 | ASP-05 | **Connectivity Aspect** | Internal buses (`IIF-01`–`IIF-12`), external interfaces (`IF-01`–`IF-08`), Web BLE GATT, Wi-Fi, and ESP-NOW peer-to-peer links. | `AC-03`, `AC-06`, `AC-08` | `VW-01`, `VW-05` |
 | ASP-06 | **Energy & Safety Aspect** | Regulated DC-DC distribution, parallel CC-CV charging, cell balancing, OVP/UVP/OTP/OCP hardware protection, unregulated-input interlock, and ≤ 100 ms E-stop. | `AC-04`, `AC-05` | `VW-06`, `VW-07` |
 | ASP-07 | **Programmatic & Life-Cycle Aspect** | BOM cost envelope (`≤ 100k THB`), lab manufacturability, milestone phasing (`MS-1`–`MS-5`), spare battery pool, and configuration management (`DOC-INFO`). | `AC-01`, `AC-02`, `AC-05`, `AC-07` | `VW-03`, `VW-07`, `§7` |
@@ -235,8 +235,8 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 |   +------------------------------------+--------------------------------------+   |
 |                                        | [IIF-05 Hat Header]                      |
 |   +------------------------------------v--------------------------------------+   |
-|   | [AE-01/AE-02 PCB-01 Base Module] (ESP32-S3, IMU, Motor Drivers + Current/ |   |
-|   |  Torque Sense, Input V/I, 2x DC, 2x Servo) <--> [AE-07 Radio & API]       |   |
+|   | [AE-01/AE-02 PCB-01 Base Module] (ESP32-S3, IMU, Motor Drivers + Total    |   |
+|   |  Motor Current, Input V/I, 2x DC, 2x Servo) <--> [AE-07 Radio & API]      |   |
 |   |  <--> [AE-05 PCB-04 AUX / Future SBC Slot]  |  [AE-06 Safety & E-Stop]    |   |
 |   +------------------------------------^--------------------------------------+   |
 |                                        | [IIF-02/03 Regulated Power + BMS I2C]    |
@@ -282,16 +282,16 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 
 | Entity ID | Architectural Entity | Tier / Hardware Board | Parent SyRS SE | Architectural Responsibilities |
 | :---: | ----- | :---: | :---: | ----- |
-| AE-01 | **Base Module Hardware & Mobility (`PCB-01`)** | Tier 1 · `PCB-01` | `SE-01`, `SE-03` | Modular chassis, motors/encoders, **motor driver(s)**, **motor current sensing (torque prediction)**, **input voltage & current monitor**, **onboard IMU**, **2× switched ON/OFF DC channels**, **2× RC servo PWM channels**, and inter-module stack headers. *Contains no main power regulator — requires `PCB-02` (or regulated bench supply) for regulated operation.* |
-| AE-02 | **ESP32 MCU & Main Robot Firmware (`PCB-01`)** | Tier 1 · `PCB-01` | `SE-01`, `SE-02`, `SE-05` | Runs primary onboard firmware on **ESP32-S3**: closed-loop motor velocity/position control, **real-time torque estimation from motor current**, IMU fusion, input V/I reporting, 2× DC + 2× servo actuation, mode state machine, setup-phase configuration & calibration persistence in **EEPROM / SPIFFS**, and module bus management. |
+| AE-01 | **Base Module Hardware & Mobility (`PCB-01`)** | Tier 1 · `PCB-01` | `SE-01`, `SE-03` | Modular chassis, motors/encoders, **motor driver(s)**, **total 4-motor bus current monitor (`INA219`)**, **input voltage & current monitor (`INA219`)**, **onboard IMU**, **2× switched ON/OFF DC channels**, **2× RC servo PWM channels**, and inter-module stack headers. |
+| AE-02 | **ESP32 MCU & Main Robot Firmware (`PCB-01`)** | Tier 1 · `PCB-01` | `SE-01`, `SE-02`, `SE-05` | Runs primary onboard firmware on **ESP32-S3**: closed-loop motor velocity/position control, **total 4-motor bus current & input V/I reporting**, IMU fusion, 2× DC + 2× servo actuation, mode state machine, setup-phase configuration & calibration persistence in **EEPROM / SPIFFS**, and module bus management. |
 | AE-03 | **Smart Power Module (`PCB-02`)** | Tier 1 · `PCB-02` | `SE-01`, `SE-06`, `SE-09` | **Smart battery pack with stable regulated DC-DC supply voltage** for the stack; **swappable battery** design enabling quick between-experiment replacement; **integrated current-controlled charger** allowing parallel connection to one DC supply; **series-cell balancer**; hardware **OVP, UVP, OTP, and OCP** protection per cell; battery telemetry reporting (V, I, SoC, temp, faults) to `PCB-01`. |
 | AE-04 | **High-Level Navigation Hat (`PCB-03`)** | Tier 1 · `PCB-03` | `SE-01`, `SE-03`, `SE-05` | Interchangeable top **"hat" PCB** providing research-task-specific localization/navigation sensing: supports interchangeable variants for **overhead projector navigation** (optical sensors), **UWB** ranging, **OptiTrack** motion-capture integration, or future research sensors over the standardized `PCB-01` hat interface. |
 | AE-05 | **AUX Expansion Module Slot (`PCB-04` — Future, SBC-Ready)** | Tier 1 · `PCB-04` *(Future)* | `SE-01`, `SE-03` | Reserved standardized mechanical and electrical expansion slot explicitly supporting a **plug-in Companion SBC module** (e.g., Raspberry Pi / Orange Pi / Jetson for onboard ROS 2, SLAM, or vision) as well as custom grippers, sensors, or cooperative linkages. Connects via high-speed UART/USB/SPI + fused power bus while ESP32 (`PCB-01`) remains the real-time low-level controller. |
 | AE-06 | **Safety, E-Stop & Diagnostics Subsystem** | Cross-Cut (`PCB-01`/`02`) | `SE-01`, `SE-09` | Hardware E-stop + software safety trip disconnecting motor power in **≤ 100 ms** (`STR-29`), `PCB-02` per-cell OVP/UVP/OTP/OCP cutoff, unregulated-input caution/interlock on `PCB-01`, startup POST self-diagnostics (`STR-18`), and visual/audible fault alerts (≤ 500 ms, `STR-25`). |
-| AE-07 | **ESP32 Radio & High-Level Control API** | Tier 3 · Onboard/SDK | `SE-02`, `SE-04` | Unified high-level control API built over the **ESP32 radio stack (Wi-Fi, Bluetooth/BLE, ESP-NOW)**: exposes velocity/waypoint/servo/DC-channel commands, torque/V/I/IMU/battery telemetry, and low-latency **ESP-NOW** peer-to-peer multi-agent messaging. |
-| AE-08 | **Mobile Phone & Web App (`Web BLE`)** | Tier 2 · Browser App | `SE-08` | Zero-install responsive **Web App** (phone & desktop browser) communicating directly with `PCB-01` over **Web BLE** for basic manual joystick control, 2× DC channel & 2× servo toggles, mode switching, remote E-stop, and live battery/V/I/torque/IMU readout. |
+| AE-07 | **ESP32 Radio & High-Level Control API** | Tier 3 · Onboard/SDK | `SE-02`, `SE-04` | Unified high-level control API built over the **ESP32 radio stack (Wi-Fi, Bluetooth/BLE, ESP-NOW)**: exposes velocity/waypoint/servo/DC-channel commands, total motor-bus current/V/I/IMU/battery telemetry, and low-latency **ESP-NOW** peer-to-peer multi-agent messaging. |
+| AE-08 | **Mobile Phone & Web App (`Web BLE`)** | Tier 2 · Browser App | `SE-08` | Zero-install responsive **Web App** (phone & desktop browser) communicating directly with `PCB-01` over **Web BLE** for basic manual joystick control, 2× DC channel & 2× servo toggles, mode switching, remote E-stop, and live battery/V/I/motor-current/IMU readout. |
 | AE-09 | **Fleet Coordination & Research Host** | Tier 3 · Offboard PC | `SE-04`, `SE-05`, `SE-06`, `SE-08` | Offboard lab workstation/server communicating with ≥ 10 robots via **Wi-Fi** or an **ESP-NOW USB gateway** for multi-agent mission execution, task allocation, external OptiTrack/projector pose relay (`IF-08`), fleet monitoring, and multi-operator control (`STR-32`). |
-| AE-10 | **Research Data Acquisition & Logging** | Tier 1 + Tier 3 | `SE-07` | Synchronized acquisition and logging of input V/I, motor current & predicted torque, wheel encoders, IMU, battery BMS state, and navigation pose at ≥ 10 Hz (`CPP-06`) to onboard non-volatile storage (flash/microSD) and/or host CSV/MCAP logs (`STR-15`). |
+| AE-10 | **Research Data Acquisition & Logging** | Tier 1 + Tier 3 | `SE-07` | Synchronized acquisition and logging of input V/I, total 4-motor bus current, wheel encoders, IMU, battery BMS state, and navigation pose at ≥ 10 Hz (`CPP-06`) to onboard non-volatile storage (flash/microSD) and/or host CSV/MCAP logs (`STR-15`). |
 | AE-11 | **Parallel DC Charging Bus & Spare Batteries** | Offboard Hardware | `SE-06`, `SE-09` | Shared lab DC power supply with a **parallel multi-tap charging harness/rail** supplying multiple `PCB-02` Smart Power Modules simultaneously (each module self-regulates charge current), plus a pool of swappable charged batteries (`CPP-05`). |
 | AE-12 | **Configuration, Firmware & PCB Management** | Process / DevOps | `SE-09`, `SE-10` | Git-managed KiCad schematics/PCB Gerbers (`PCB-01`–`PCB-03`), version-tagged ESP32 firmware (`STR-21`), Web BLE app, High-Level API library, batch OTA/USB flashing for ≥ 10 robots, and complete BoM (`STR-03`, `STR-27`). |
 
@@ -348,7 +348,7 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
    +-----------------------------------v-----------------------------------+
    | PCB-01: BASE MODULE [AE-01 / AE-02 / AE-06]                           |
    |   * ESP32-S3 MCU (Wi-Fi, BLE 5.0, ESP-NOW, USB-C JTAG/CDC)            |
-   |   * Motor Drivers + Current-Sense Amps (Torque Prediction) + Encoders |
+   |   * Motor Drivers + Total 4-Motor Bus Current (INA219) + Encoders       |
    |   * Onboard 6/9-DOF IMU | Input Voltage & Current Monitor             |
    |   * 2x Switched DC ON/OFF Channels | 2x RC Servo PWM Channels         |
    |   * Hardware E-Stop Motor-Bus Cutoff (<=100 ms) | Multi-Color LEDs    |
@@ -379,7 +379,7 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 | Lab Wi-Fi AP / ESP-NOW Gateway & Positioning Infrastructure Consumables | — | 1 set | 7,000–6,000 | Reuses existing lab projector/OptiTrack where available |
 | **Total Estimated Initial System Cost (vs. `SC-06` ≤ 100,000 THB Cap)** | — | **10 Robots + Infra** | **60,000–78,000** | **22%–40% Contingency Margin Retained** |
 
-**Known Issues in `VW-03` (§6.7 d):** (1) Exact `PCB-01` GPIO pin assignment for `ESP32-S3` (`ADR-02`) and motor current-sense amplifier selection (`ADR-03`) remain open prior to schematic freeze. (2) Exact 2S vs. 3S cell topology and output rail voltage (`ADR-05`) must be locked before `ICD-STACK` connector current ratings are finalized.
+**Known Issues in `VW-03` (§6.7 d):** Exact 2S vs. 3S cell topology and charger/protector IC part numbers (`ADR-05`) remain to be finalized prior to `PCB-02` schematic freeze; `PCB-01` pin budget (`ADR-02`) and total 4-motor current monitor (`ADR-03`) are defined in `DOC-06 / SDD`.
 
 ---
 
@@ -406,9 +406,9 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 | TIER 1: ESP32-S3 |     | TIER 2: WEB BLE APP       |    | TIER 3: HIGH-LEVEL |
 | FIRMWARE [AE-02] |     | [AE-08 Browser UI]        |    | API [AE-07/AE-09]  |
 | - FreeRTOS Tasks |<--->| - HTML5/JS Web Bluetooth  |    | - Python/C++/ROS 2 |
-| - PID & Torque   | BLE | - Mobile Joystick & Aux   |    | - Wi-Fi / ESP-NOW  |
+| - PID & Motion   | BLE | - Mobile Joystick & Aux   |    | - Wi-Fi / ESP-NOW  |
 | - IMU & V/I Loop |     | - Mode Switch & E-Stop    |    | - Fleet Coord. &   |
-| - EEPROM/SPIFFS  |     | - Live SoC/Torque/Faults  |    |   Pose Relay       |
+| - EEPROM/SPIFFS  |     | - Live SoC/I_mot/Faults   |    |   Pose Relay       |
 | - POST & Logger  |<------------------------------------>| - CSV/MCAP Export  |
 +------------------+        Wi-Fi / ESP-NOW / UART        +--------------------+
 ```
@@ -422,7 +422,7 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 | **ICD-BLE** | `AE-02` (`PCB-01`) ↔ `AE-08` (Web BLE App) | BLE GATT Service UUIDs and Characteristics for manual drive velocity/steering, 2× DC channel toggles, 2× RC servo angles, mode switching, remote E-stop + execution confirmation (`SYS-S-003`), and telemetry notifications. |
 | **ICD-API** | `AE-07` ↔ `AE-09` & Future `PCB-04` SBC | Transport-agnostic command/telemetry packet schema and control arbitration hierarchy (`E-Stop > Web BLE Manual > High-Level API / Companion SBC`) usable across Wi-Fi, BLE, ESP-NOW, and wired `PCB-04` UART/USB. |
 
-**Known Issues in `VW-04` (§6.7 d):** Exact FreeRTOS core pinning (Core 0 for Wi-Fi/BLE/ESP-NOW stack vs. Core 1 for deterministic PID/ADC/torque sampling) requires jitter benchmarking on the Revision A ESP32-S3 pilot board (`ADR-07`).
+**Known Issues in `VW-04` (§6.7 d):** Exact FreeRTOS core pinning (Core 0 for Wi-Fi/BLE/ESP-NOW stack vs. Core 1 for deterministic PID and I2C sensor polling) requires jitter benchmarking on the Revision A ESP32-S3 pilot board (`ADR-07`).
 
 ---
 
@@ -439,16 +439,16 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 
 | Interface ID | Connected Entities | Interface Type | Signals / Data / Energy Exchanged | Key Architectural Constraints |
 | :---: | ----- | :---: | ----- | ----- |
-| IIF-01 | `AE-01` ↔ `AE-02` (`PCB-01` internal) | Electrical (On-PCB) | Motor driver PWM/DIR, motor current-sense analog/ADC (torque prediction), wheel encoder A/B pulses, IMU I2C/SPI, input V/I sense ADC, 2× DC MOSFET gate pins, 2× RC servo PWM pins. | Deterministic control & current-sampling loop on ESP32; Kelvin-routed low-noise analog current shunts (`ADR-03`). |
+| IIF-01 | `AE-01` ↔ `AE-02` (`PCB-01` internal) | Electrical (On-PCB) | Motor driver PWM/DIR, wheel encoder A/B pulses, shared I2C (IMU, input `INA219`, total 4-motor `INA219`, OLED), 2× DC MOSFET gate pins, 2× RC servo PWM pins. | Deterministic PID & I2C telemetry polling loop on ESP32 (`ADR-03`). |
 | IIF-02 | `AE-03` (`PCB-02`) → `AE-01` (`PCB-01`) | Electrical (Power Bus) | **Regulated main supply voltage** from `PCB-02` DC-DC converter to `PCB-01` motor & logic rails (motor rail gated by `AE-06` E-stop). | Keyed polarized connector; prevents reverse polarity & raw unregulated battery plug-in (`ADR-04`). |
 | IIF-03 | `AE-03` (`PCB-02`) ↔ `AE-02` (`PCB-01`) | Electrical (Data) | BMS & charger telemetry over I2C/SMBus/UART: per-cell voltages, pack current, temperature, SoC, charging/balancing state, OVP/UVP/OTP/OCP fault flags. | Polled ≥ 1–10 Hz for low-battery & thermal alerts (`STR-17`, `STR-25`). |
 | IIF-04 | `AE-06` → `AE-01`, `AE-03` | Electrical (Safety) | Hardware E-stop loop + ESP32 safety-enable driving high-side motor-bus cutoff MOSFET/relay; `PCB-02` hardware protection FETs for OVP/UVP/OTP/OCP. | Motor power cut in **≤ 100 ms** (`STR-29`); logic/telemetry stays powered for diagnostics (`ADR-09`). |
 | IIF-05 | `AE-04` (`PCB-03` Nav Hat) ↔ `AE-01`/`AE-02` | Mech / Elec / Bus | Standardized **Hat Header**: regulated 3.3 V / 5 V power + SPI + I2C + UART + interrupt/sync GPIOs + mechanical standoffs. | Supports overhead projector, UWB, or OptiTrack hat with ≤ 4 h integration (`CPP-09`, `ADR-08`). |
 | IIF-06 | `AE-05` (`PCB-04` AUX / Future SBC) ↔ `AE-01`/`AE-02` | Mech / Elec / Bus | Reserved **AUX Header**: fused high-current power rail (sized for optional SBC 5 V / 3 A) + high-speed UART (≥ 1 Mbps) / USB / SPI / I2C / GPIO + access to 2× DC & 2× RC servo channels. | Enables plug-in Companion SBC or custom payload without redesigning `PCB-01` (`STR-05`, `ADR-08`). |
-| IIF-07 | `AE-02` (`PCB-01`) ↔ `AE-08` (Web BLE App) | Wireless (BLE GATT) | **Web BLE GATT Services:** Drive velocity/steering, 2× DC & 2× servo commands, mode switch, E-stop; notifications for battery SoC, input V/I, predicted torque, IMU, faults. | Works directly in Chrome/Edge/Bluefy on mobile phones & laptops; low-latency manual teleop. |
+| IIF-07 | `AE-02` (`PCB-01`) ↔ `AE-08` (Web BLE App) | Wireless (BLE GATT) | **Web BLE GATT Services:** Drive velocity/steering, 2× DC & 2× servo commands, mode switch, E-stop; notifications for battery SoC, input V/I, total 4-motor current, IMU, faults. | Works directly in Chrome/Edge/Bluefy on mobile phones & laptops; low-latency manual teleop. |
 | IIF-08 | `AE-02` ↔ `AE-07` ↔ `AE-09` (Wi-Fi / ESP-NOW) | Wireless (Wi-Fi / ESP-NOW) | **High-Level Control API:** Trajectory/velocity commands, peer-to-peer ESP-NOW state broadcast, ≥ 10 Hz telemetry uplink, external pose downlink, fleet E-stop. | Supports ≥ 10 active robots across 30 m lab (`CPP-01`, `CPP-06`, `CPP-08`); safe-stop on link timeout. |
 | IIF-09 | `AE-07` ↔ `AE-07` (Robot-to-Robot) | Wireless (ESP-NOW) | Connectionless low-latency peer-to-peer coordination packets (position, velocity, task state, cooperative load sharing) directly between ESP32 nodes. | Bypasses Wi-Fi AP congestion for decentralized multi-agent experiments (`BO2`, `SF-08`, `SF-09`). |
-| IIF-10 | `AE-02`, `AE-09` → `AE-10` (Data) | Software / Storage | Time-stamped telemetry packets (input V/I, motor current/torque, IMU, encoders, nav pose, battery health) logged to onboard flash/SD and host storage. | Guarantees research data capture even during transient RF drops (`STR-15`, `CPP-06`). |
+| IIF-10 | `AE-02`, `AE-09` → `AE-10` (Data) | Software / Storage | Time-stamped telemetry packets (input V/I, total 4-motor current, IMU, encoders, nav pose, battery health) logged to onboard flash/SD and host storage. | Guarantees research data capture even during transient RF drops (`STR-15`, `CPP-06`). |
 | IIF-11 | `AE-11` (DC Supply) → `AE-03` (`PCB-02`) | Electrical (Parallel Charge) | Parallel DC charging bus voltage into each `PCB-02` onboard current-controlled charger + manual swap of removable battery packs. | Multiple modules charge safely in parallel from one DC supply; manual swap ≤ 120 s (`CPP-05`). |
 | IIF-12 | `AE-12` → `AE-02`, `AE-08`, `AE-09` | Software (DevOps) | Version-tagged ESP32 firmware binaries (OTA/USB), Web BLE app builds, High-Level API SDK releases, and KiCad PCB revision tags. | Ensures experiment reproducibility across ≥ 10 robots (`STR-21`). |
 
@@ -456,7 +456,7 @@ Each viewpoint below conforms to **ISO/IEC/IEEE 42010:2022 Clause 8.1** and **An
 
 ```text
   [Sensors on PCB-01/02/03]           [ESP32-S3 Radio Coexistence (ADR-07)]
-   - Input V/I, Motor Current/Torque   - Manual/Setup Mode: BLE Priority (IIF-07)
+   - Input V/I, Total 4-Motor Current  - Manual/Setup Mode: BLE Priority (IIF-07)
    - IMU, Encoders, BMS, Nav Pose      - Fleet Mode: Wi-Fi / ESP-NOW Priority (IIF-08/09)
                |                                          |
                v (>= 10 Hz Synced Frame)                  v
@@ -623,7 +623,7 @@ Four candidate architectures under `ASC3` were evaluated against eight weighted 
 | `AEC-03` | **Multi-Agent Scalability (Wi-Fi / BLE / ESP-NOW) & Fleet Control** | 15% | 5 | 4 | 5 | 3 |
 | `AEC-04` | **Battery Safety (OVP/UVP/OTP/OCP), Parallel Charging & E-Stop** | 15% | 5 | 3 | 4 | 3 |
 | `AEC-05` | **Power Endurance & Swappable Battery Continuity** | 10% | 5 | 3 | 3 | 2 |
-| `AEC-06` | **Onboard Sensing (V/I, Torque, IMU) & Data Integrity** | 10% | 4 | 4 | 5 | 3 |
+| `AEC-06` | **Onboard Sensing (V/I, Total Motor Current, IMU) & Data Integrity** | 10% | 4 | 4 | 5 | 3 |
 | `AEC-07` | **In-House 2/4-Layer PCB Manufacturability & Maintainability** | 10% | 5 | 4 | 3 | 2 |
 | `AEC-08` | **Zero-Install Mobile/Web BLE Usability & Collaborator API** | 5% | 5 | 4 | 3 | 3 |
 | — | **Weighted Score (Max 5.00)** | **100%** | **4.90 (Selected)** | **3.65** | **3.60** | **2.25** *(Budget Fail)* |
@@ -674,10 +674,10 @@ Every requirement is assigned to **one primary bucket** (`151 + 25 = 176`, 100% 
 
 | Milestone ID | Milestone Name | Primary Engineering Scope & Deliverables | Mapped Entities | Key Exit Gate / Verification | Req. Count |
 | :---: | ----- | ----- | :---: | ----- | :---: |
-| MS-1 | **Base Module Electronics** | `PCB-01` hardware (ESP32-S3, IMU, motor driver + current-sense torque circuit, input V/I sense, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, `ICD-STACK` headers for `PCB-02`/`03`/`04`) + modular chassis/drivetrain. | `AE-01`, `AE-05`, `AE-06` | Bench bring-up on regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, motor current, input V/I, 2× DC & 2× servo verified; BOM within per-unit target. | **35** |
-| MS-2 | **Base Module Firmware** | ESP32 main firmware on `PCB-01`: closed-loop motor PID & motion limits, motor-current torque prediction, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, and local fault alerts. | `AE-02`, `AE-06`, `AE-10` | Closed-loop velocity/torque test; POST & fault-alert latency ≤ 500 ms; lossless onboard log verified; safe stop on comms/E-stop loss. | **47** |
+| MS-1 | **Base Module Electronics** | `PCB-01` hardware (ESP32-S3, IMU, dual `DRV8833` motor drivers, total 4-motor `INA219`, input V/I `INA219`, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, `ICD-STACK` headers for `PCB-02`/`03`/`04`) + modular chassis/drivetrain. | `AE-01`, `AE-05`, `AE-06` | Bench bring-up on raw battery/regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, total 4-motor current, input V/I, 2× DC & 2× servo verified; BOM within per-unit target. | **35** |
+| MS-2 | **Base Module Firmware** | ESP32 main firmware on `PCB-01`: closed-loop motor PID & motion limits, total 4-motor bus current monitoring, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, and local fault alerts. | `AE-02`, `AE-06`, `AE-10` | Closed-loop velocity & motor-bus current test; POST & fault-alert latency ≤ 500 ms; lossless onboard log verified; safe stop on comms/E-stop loss. | **47** |
 | MS-3 | **Power Module Electronics + Firmware** | `PCB-02` Smart Power Module hardware & BMS firmware: swappable battery pack, regulated DC-DC output rail, integrated current-controlled charger for **parallel DC bus charging**, series-cell balancer, hardware OVP/UVP/OTP/OCP protection, and BMS telemetry to `PCB-01`. | `AE-03`, `AE-06`, `AE-11` | Continuous ≥ 30 min runtime (`CPP-04`); ≤ 120 s manual battery swap (`CPP-05`); parallel charging of ≥ 2 modules from one DC supply; OVP/UVP/OTP/OCP trip tests pass. | **16** |
-| MS-4 | **Manual Software** | Tier 2 zero-install **Mobile Phone & Web App over Web BLE**: single-robot & multi-operator teleoperation (1-to-1, 1-to-N, M-to-N), 2× DC & 2× servo toggles, parameter configuration, mode switching, remote E-stop with execution confirmation, and live battery/motor/torque/fault alerts. | `AE-08` | Mobile phone & laptop browser connect via Web BLE; smooth manual drive & actuator control; remote E-stop confirmed; fault/low-battery notifications displayed. | **11** |
+| MS-4 | **Manual Software** | Tier 2 zero-install **Mobile Phone & Web App over Web BLE**: single-robot & multi-operator teleoperation (1-to-1, 1-to-N, M-to-N), 2× DC & 2× servo toggles, parameter configuration, mode switching, remote E-stop with execution confirmation, and live battery/motor-current/fault alerts. | `AE-08` | Mobile phone & laptop browser connect via Web BLE; smooth manual drive & actuator control; remote E-stop confirmed; fault/low-battery notifications displayed. | **11** |
 | MS-5 | **Research API** | Tier 3 **High-Level Control API over ESP32 Wi-Fi, BLE & ESP-NOW** + `PCB-03` Navigation Hat (Overhead Projector / UWB / OptiTrack) + Offboard Fleet Host: autonomous navigation, ≤ 10 cm waypoint accuracy, obstacle/reciprocal collision avoidance, ≥ 10-robot fleet coordination & energy/utilization tracking, time-synced data export, and collaborator SDK. | `AE-04`, `AE-07`, `AE-09`, `AE-10` | ≥ 10 robots connected & coordinated at ≥ 10 Hz across 30 m lab (`CPP-01`, `CPP-06`–`CPP-08`); Nav Hat swapped in ≤ 4 h (`CPP-09`); cooperative mission & collaborator API demo pass. | **42** |
 | — | **Engineering Subtotal (`MS-1`–`MS-5`)** | **Hardware, Firmware, Manual App & Research API Deliverables** | `AE-01`–`AE-11` | **Technical System Verification** | **151** |
 | DOC-INFO | **Documentation & Information Management** *(Cross-Cutting Track)* | Schematics, BoM, assembly/maintenance guides, ICD/API/SDK docs, LED/mounting/coupling specs, data-format & retention policies, Git version control, and release/config traceability (see §7.3). | `AE-12` | All required design docs, BoM, Git tags, and user/API guides published & synchronized with each milestone release. | **25** |
@@ -705,9 +705,9 @@ Every requirement is assigned to **one primary bucket** (`151 + 25 = 176`, 100% 
 
 | Category | Allocated `SYS-*` IDs | Engineering Focus in MS-2 |
 | ----- | ----- | ----- |
-| **Functional (13)** | `SYS-F-006`, `SYS-F-014`, `SYS-F-016`, `SYS-F-017`, `SYS-F-018`, `SYS-F-020`, `SYS-F-021`, `SYS-F-023`, `SYS-F-026`, `SYS-F-027`, `SYS-F-028`, `SYS-F-029`, `SYS-F-034` | Closed-loop motion control, robot configuration, IMU & motor-current sensing (torque prediction), operational measurement acquisition & onboard logging, POST self-diagnostics, fault diagnosis, remote mode switching, heartbeat telemetry, and E-stop firmware trip. |
-| **Performance (8)** | `SYS-P-009`, `SYS-P-016`, `SYS-P-017`, `SYS-P-018`, `SYS-P-020`, `SYS-P-021`, `SYS-P-024`, `SYS-P-029` | Motion acceleration/velocity limits, data integrity, comms-loss safe response, abnormal-condition detection, motor-current/electrical sampling accuracy, ≥ 10 Hz telemetry rate, and ≤ 500 ms fault alert generation. |
-| **Data (12)** | `SYS-D-001`, `SYS-D-002`, `SYS-D-003`, `SYS-D-005`, `SYS-D-012`, `SYS-D-013`, `SYS-D-014`, `SYS-D-015`, `SYS-D-016`, `SYS-D-017`, `SYS-D-018`, `SYS-D-019` | Structured, robot-ID-tagged acquisition & onboard non-volatile logging of input bus voltage, motor current/torque, IMU orientation, wheel encoders, and heartbeats. |
+| **Functional (13)** | `SYS-F-006`, `SYS-F-014`, `SYS-F-016`, `SYS-F-017`, `SYS-F-018`, `SYS-F-020`, `SYS-F-021`, `SYS-F-023`, `SYS-F-026`, `SYS-F-027`, `SYS-F-028`, `SYS-F-029`, `SYS-F-034` | Closed-loop motion control, robot configuration, IMU & total 4-motor bus current sensing, operational measurement acquisition & onboard logging, POST self-diagnostics, fault diagnosis, remote mode switching, heartbeat telemetry, and E-stop firmware trip. |
+| **Performance (8)** | `SYS-P-009`, `SYS-P-016`, `SYS-P-017`, `SYS-P-018`, `SYS-P-020`, `SYS-P-021`, `SYS-P-024`, `SYS-P-029` | Motion acceleration/velocity limits, data integrity, comms-loss safe response, abnormal-condition detection, total motor-bus current/electrical sampling accuracy, ≥ 10 Hz telemetry rate, and ≤ 500 ms fault alert generation. |
+| **Data (12)** | `SYS-D-001`, `SYS-D-002`, `SYS-D-003`, `SYS-D-005`, `SYS-D-012`, `SYS-D-013`, `SYS-D-014`, `SYS-D-015`, `SYS-D-016`, `SYS-D-017`, `SYS-D-018`, `SYS-D-019` | Structured, robot-ID-tagged acquisition & onboard non-volatile logging of input bus voltage, total 4-motor bus current, IMU orientation, wheel encoders, and heartbeats. |
 | **User Interface (1)** | `SYS-UI-013` | Local visual/audible critical-fault & low-battery alerts. |
 | **Interfaces (2)** | `SYS-IF-006`, `SYS-IF-015` | Remote E-stop software interface and clean HAL/driver-to-control-algorithm firmware boundaries. |
 | **Safety (8)** | `SYS-S-002`, `SYS-S-004`, `SYS-S-005`, `SYS-S-007`, `SYS-S-008`, `SYS-S-010`, `SYS-S-015`, `SYS-S-017` | E-stop override & authorized reset interlock, E-stop link-loss safe stop, startup/shutdown/recovery motion inhibit, overcurrent motor fault reporting, POST readiness gate, and indoor speed limits. |
@@ -730,7 +730,7 @@ Every requirement is assigned to **one primary bucket** (`151 + 25 = 176`, 100% 
 | Category | Allocated `SYS-*` IDs | Engineering Focus in MS-4 |
 | ----- | ----- | ----- |
 | **Functional (2)** | `SYS-F-001`, `SYS-F-002` | Wireless manual control of individual robot & attached 2× DC / 2× servo modules across 1-to-1, 1-to-N, and M-to-N operator configurations via Web BLE. |
-| **User Interface (7)** | `SYS-UI-001`, `SYS-UI-002`, `SYS-UI-003`, `SYS-UI-005`, `SYS-UI-007`, `SYS-UI-010`, `SYS-UI-015` | Mobile/web manual joystick UI, per-robot parameter config, live robot/battery/motor/torque status, warnings/faults, remote E-stop button, and manual/autonomous mode switch. |
+| **User Interface (7)** | `SYS-UI-001`, `SYS-UI-002`, `SYS-UI-003`, `SYS-UI-005`, `SYS-UI-007`, `SYS-UI-010`, `SYS-UI-015` | Mobile/web manual joystick UI, per-robot parameter config, live robot/battery/drivetrain/motor-current status, warnings/faults, remote E-stop button, and manual/autonomous mode switch. |
 | **Safety (2)** | `SYS-S-003`, `SYS-S-014` | Explicit operator confirmation when remote E-stop is accepted/executed, and real-time critical-fault & low-battery operator notifications. |
 
 #### 7.2.5 MS-5: Research API — ESP32 Radio, Navigation Hat & Fleet (`42 Requirements`)

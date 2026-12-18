@@ -434,7 +434,7 @@ Functional requirements define the capabilities and operations that the system s
 | SYS-F-023 | The system shall provide IMU measurements for research applications. |
 | SYS-F-024 | The system shall support the integration and operation of task-specific end-effectors. |
 | SYS-F-025 | The system shall support cooperative operation of physically coupled robotic platforms. |
-| SYS-F-026 | The system shall provide current measurements for each individual motor. |
+| SYS-F-026 | The system shall provide total current consumption measurements across all drive motors. |
 | SYS-F-027 | The system shall perform automated self-diagnostics upon power-up to assess the operational readiness of each robot. |
 | SYS-F-028 | The system shall allow remote switching between manual teleoperation and autonomous control modes. |
 | SYS-F-029 | Each robot shall broadcast heartbeat messages and operational-state telemetry to the designated monitoring system. |
@@ -471,7 +471,7 @@ Where numerical values or acceptance criteria have not yet been established, the
 | SYS-P-017 | The system shall detect or identify communication interruptions and execute the specified response appropriate to the affected operation. | Supports communication robustness. |
 | SYS-P-018 | The system shall detect and report abnormal operating conditions that may affect safe or reliable operation. | Supports fault management. |
 | SYS-P-019 | The robotic platform shall provide standardized mounting interfaces that allow compatible hardware modules to be installed without modifying the main chassis. | Supports hardware modularity. |
-| SYS-P-020 | The system shall acquire individual motor-current measurements at a sampling rate sufficient to capture the defined motor operating behaviour. | Supports motor analysis. |
+| SYS-P-020 | The system shall acquire total motor-bus current measurements across all drive motors at a sampling rate sufficient to capture the defined drivetrain operating behaviour. | Supports drivetrain load analysis. |
 | SYS-P-021 | The system shall acquire battery and motor electrical measurements with defined temporal resolution and measurement accuracy. | Supports energy and actuator analysis. |
 | SYS-P-022 | The system shall support simultaneous network connection, monitoring, and coordination of at least 10 active robotic platforms. | Establishes initial fleet capacity. |
 | SYS-P-023 | The system shall support wireless communication and telemetry exchange among robots and between robots and the operator monitoring system throughout the designated laboratory deployment area. | Supports operational communication coverage. |
@@ -516,9 +516,9 @@ Data requirements specify the acquisition, identification, structure, synchroniz
 | SYS-D-010 | Each recorded battery measurement shall be associated with the corresponding robot identity and timestamp. | Enables temporal analysis and comparison of battery measurements across robots. |
 | SYS-D-011 | The system shall provide access to recorded battery measurements for subsequent analysis of energy consumption and operational endurance. | Supports battery performance evaluation. |
 | SYS-D-012 | The system shall acquire and make IMU measurements and derived orientation information available to research applications. | Supports motion analysis and navigation research. |
-| SYS-D-013 | The system shall acquire and record current measurements for each individual motor. | Supports motor loading and actuator performance analysis. |
-| SYS-D-014 | Each recorded motor-current measurement shall be associated with the corresponding robot identity, motor identity, and timestamp. | Enables motor-level and temporal analysis. |
-| SYS-D-015 | The system shall provide access to recorded motor-current measurements for subsequent analysis. | Supports actuator performance evaluation. |
+| SYS-D-013 | The system shall acquire and record total current consumption measurements across all drive motors. | Supports drivetrain loading and power-consumption analysis. |
+| SYS-D-014 | Each recorded total motor-bus current measurement shall be associated with the corresponding robot identity and timestamp. | Enables robot-level drivetrain and temporal analysis. |
+| SYS-D-015 | The system shall provide access to recorded total motor-bus current measurements for subsequent analysis. | Supports drivetrain performance and energy evaluation. |
 | SYS-D-016 | The system shall acquire and provide wheel encoder counts for each instrumented wheel. | Supports odometry, motion estimation, and motion analysis. |
 | SYS-D-017 | The system shall acquire and provide electrical bus voltage measurements. | Supports electrical system performance analysis. |
 | SYS-D-018 | The system shall record onboard operational telemetry in non-volatile storage using documented, machine-readable log formats. | Preserves operational data independently of external network connectivity. |
@@ -543,7 +543,7 @@ User interface requirements specify the interaction and information presentation
 | SYS-UI-007 | The system shall provide an operator-accessible remote emergency-stop interface. | Supports emergency response. |
 | SYS-UI-008 | Each robot shall provide multi-colour LED status indicators. | Provides local status indication. |
 | SYS-UI-009 | The system shall provide documented mapping between LED indications and corresponding robot operational states. | Supports consistent interpretation. |
-| SYS-UI-010 | The system shall provide battery and individual motor status information. | Supports operational monitoring. |
+| SYS-UI-010 | The system shall provide battery, drivetrain status, and total motor-bus current information. | Supports operational monitoring. |
 | SYS-UI-011 | The system shall provide a graphical user interface for configuring fleet deployments and their associated operational parameters. | Supports fleet-level configuration. |
 | SYS-UI-012 | The system GUI shall display individual robot position, battery level, communication link quality, and current mission state. | Supports operational awareness. |
 | SYS-UI-013 | The system shall provide visual or auditory notifications for critical faults and low-battery conditions. | Supports timely operator awareness. |
@@ -608,7 +608,7 @@ Safety and reliability requirements specify the system behaviour and protective 
 | SYS-S-007 | The system shall identify and report detected hardware, software, and communication faults that may affect safe or reliable operation. | Supports fault diagnosis. |
 | SYS-S-008 | The system shall prevent unintended robot movement during startup, shutdown, and fault-recovery procedures. | Supports safe state transitions. |
 | SYS-S-009 | The system shall identify and report battery operating conditions that exceed defined electrical or temperature limits. | Supports battery protection. |
-| SYS-S-010 | The system shall identify and report motor-current conditions that exceed defined operating limits. | Supports motor protection. |
+| SYS-S-010 | The system shall identify and report total motor-bus current conditions that exceed defined operating limits. | Supports drivetrain overcurrent protection. |
 | SYS-S-011 | The system shall prevent unintended robot motion during battery replacement. | Protects personnel during maintenance. |
 | SYS-S-012 | The robotic platform shall incorporate electrical overcurrent protection, thermal protection, and physical safety guards appropriate to the hazards identified for its operating environment. | Reduces electrical, thermal, and mechanical hazards. |
 | SYS-S-013 | The robotic platform shall provide hardware emergency-stop buttons and software trip signals capable of initiating motor power disconnection. | Provides emergency-stop initiation paths. |
@@ -946,7 +946,7 @@ Per ISO/IEC/IEEE 15288:2023 Clause 6.4.3.3 d) 3) (Note 23), the following system
 4. STR-10 is decomposed into electrical, thermal, mechanical, and operational safety requirements, including human-shared speed limits (SYS-S-017) and battery risk-control measures (SYS-S-018). Detailed protective-device specifications and applicable safety criteria remain to be defined.
 5. STR-12 is decomposed into fleet capacity, robot communication, communication coverage, interruption handling, telemetry sampling, packet delivery, and communication interface requirements.
 6. STR-13 is decomposed into battery replacement performance, compatibility, safe motion prevention during replacement (SYS-S-011), and preservation of recorded operational information. SYS-D-018 addresses non-volatile operational logging, whereas SYS-D-023 separately addresses preservation of volatile storage data during battery replacement. These capabilities shall be verified separately.
-7. STR-14 supports the acquisition of electrical, motor, encoder, and IMU measurements, including robot/motor identity, timestamps, synchronization, and sampling/accuracy requirements. SYS-F-004 and derived orientation information provide additional capabilities for navigation and motion research.
+7. STR-14 supports the acquisition of electrical bus, total motor-bus current, encoder, and IMU measurements, including robot identity, timestamps, synchronization, and sampling/accuracy requirements. SYS-F-004 and derived orientation information provide additional capabilities for navigation and motion research.
 8. STR-21 is decomposed into software release identification, configuration management, fleet version identification (SYS-CM-006), and experimental configuration traceability.
 9. STR-29 distinguishes emergency-stop initiation, confirmation, remote interface, comms-loss failsafe, and motor power disconnection from separate mechanical stopping performance.
 10. STR-30 is decomposed into linear velocity, waypoint positioning accuracy, and associated motion-control capabilities.

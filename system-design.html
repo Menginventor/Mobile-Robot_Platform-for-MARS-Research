@@ -195,7 +195,7 @@
 1. <strong>Audits</strong> the proposed <code>PCB-01</code> hardware concept against <code>SAD</code>, <code>ADR</code>, and <code>SyRS</code> requirements, identifying alignments, architectural amendments, and critical electrical/safety fixes prior to KiCad schematic capture.
 2. <strong>Defines</strong> the power distribution tree, soft power switch, and <strong>≤ 100 ms hardware E-stop</strong> (decoupled from MCU reset).
 3. <strong>Resolves</strong> the <strong>ESP32-S3 GPIO pin budget</strong> (preventing pin exhaustion and Wi-Fi/ADC2 conflicts) and defines the shared I2C address map.
-4. <strong>Specifies</strong> every <code>PCB-01</code> circuit block (dual <code>DRV8833</code> 4-motor drive, quadrature encoders, <code>INA219</code> + per-motor current sensing, 6-axis IMU, 2× RC servos, 2× <code>V_bat</code> inductive-safe FET drivers, I2C OLED, NeoPixel, USB-C programming, and <code>PCB-03</code>/<code>PCB-04</code> headers).
+4. <strong>Specifies</strong> every <code>PCB-01</code> circuit block (dual <code>DRV8833</code> 4-motor drive, quadrature encoders, 2× <code>INA219</code> input &amp; total 4-motor bus current monitors, 6-axis IMU, 2× RC servos, 2× <code>V_bat</code> inductive-safe FET drivers, I2C OLED, NeoPixel, USB-C programming, and <code>PCB-03</code>/<code>PCB-04</code> headers).
 5. <strong>Validates</strong> the per-unit <code>PCB-01</code> BOM against the 100,000 THB 10-robot budget cap (<code>SC-06</code>).</p>
 <hr>
 <h2 id="2-architecture-audit-proposed-pcb-01-concept-vs-sad-adr-syrs">2. Architecture Audit: Proposed <code>PCB-01</code> Concept vs. <code>SAD</code> / <code>ADR</code> / <code>SyRS</code></h2>
@@ -228,9 +228,9 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">AUD-03</span></td>
 <td><strong>6-Axis I2C IMU + <code>INA219</code> Total 4-Motor &amp; Input Current Monitoring</strong></td>
-<td style="text-align: center;"><strong>Aligned (Updates <code>ADR-03</code>)</strong></td>
-<td>Per-motor torque current sensing is <strong>removed</strong> to simplify <code>PCB-01</code> (eliminating op-amps and external motor-current ADCs). Instead, <strong><code>INA219</code> (<code>0x40</code>)</strong> monitors total system input <code>V_bat</code> V/I (<code>SYS-D-001</code>) and a second <strong><code>INA219</code> (<code>0x41</code>)</strong> (or single <code>INA219</code> on <code>6.0V_MOT</code>) measures the <strong>total current consumption of all 4 motors</strong> (<code>ADR-03</code> updated). <code>DRV8833</code> <code>AISEN</code>/<code>BISEN</code> shunts are retained purely for hardware current-chop gearbox protection (~1.33 A/motor).</td>
-<td style="text-align: center;"><code>ADR-03</code>, <code>AC-06</code>, <code>SYS-D-001</code>, <code>SYS-D-002</code></td>
+<td style="text-align: center;"><strong>Aligned (Updates <code>ADR-03</code> &amp; <code>SyRS</code>)</strong></td>
+<td>Per-motor torque current sensing is <strong>removed</strong> to simplify <code>PCB-01</code> (eliminating op-amps and external motor-current ADCs). Instead, <strong><code>INA219</code> (<code>0x40</code>)</strong> monitors total system input <code>V_bat</code> V/I (<code>SYS-D-017</code>) and a second <strong><code>INA219</code> (<code>0x41</code>)</strong> measures the <strong>total current consumption of all 4 motors</strong> (<code>ADR-03</code>, <code>SYS-F-026</code>, <code>SYS-P-020</code>, <code>SYS-D-013</code>–<code>015</code>, <code>SYS-S-010</code>). <code>DRV8833</code> <code>AISEN</code>/<code>BISEN</code> shunts are retained purely for hardware current-chop gearbox protection (~1.33 A/motor).</td>
+<td style="text-align: center;"><code>ADR-03</code>, <code>AC-06</code>, <code>SYS-F-026</code>, <code>SYS-D-013</code>–<code>015</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AUD-04</span></td>
@@ -566,13 +566,13 @@
 <td class="wrap-col"><strong>Input Power Monitor (<code>INA219</code> #1)</strong></td>
 <td style="text-align: center;"><code>0x40</code></td>
 <td style="text-align: center;"><code>PCB-01</code></td>
-<td>System input <code>V_bat</code>, total current, and power (<code>SYS-D-001</code>).</td>
+<td>System input <code>V_bat</code>, total current, and power (<code>SYS-D-017</code>).</td>
 </tr>
 <tr>
 <td class="wrap-col"><strong>Total 4-Motor Current Monitor (<code>INA219</code> #2)</strong></td>
 <td style="text-align: center;"><code>0x41</code></td>
 <td style="text-align: center;"><code>PCB-01</code></td>
-<td>Total current consumption of all 4 DC motors on <code>6.0V_MOT</code> (<code>ADR-03</code>, <code>SYS-D-002</code>).</td>
+<td>Total current consumption of all 4 DC motors on <code>6.0V_MOT</code> (<code>ADR-03</code>, <code>SYS-F-026</code>, <code>SYS-D-013</code>–<code>015</code>).</td>
 </tr>
 <tr>
 <td class="wrap-col"><strong>I2C OLED Display (SSD1306 128×64)</strong></td>
@@ -600,7 +600,7 @@
 <ul>
 <li><strong>Motors:</strong> 4× <strong>6 V 300 RPM N20 Micro Metal Gearmotors</strong> with magnetic quadrature encoders (Hall-effect A/B outputs powered from 3.3 V so encoder outputs connect directly to ESP32-S3 GPIOs without level shifting!).</li>
 <li><strong>Drivers:</strong> 2× <strong><code>DRV8833PWPR</code></strong> (HTSSOP-16 with thermal pad stitched to GND copper pour for heat dissipation). Each IC drives 2 motors up to 1.5 A continuous / 2.0 A peak with internal overcurrent and overtemperature shutdown. Place a <strong>0.15 Ω / 1 W</strong> sense resistor on each <code>AISEN</code>/<code>BISEN</code> pin to set internal hardware current chopping (<code>I_chop = 200 mV / 0.15 Ω ≈ 1.33 A</code>) to protect N20 gearboxes from stripping.</li>
-<li><strong>Total 4-Motor Current Monitoring (<code>ADR-03</code>):</strong> Per-motor torque current sensing is <strong>removed</strong> to eliminate op-amps and external ADCs. Instead, a single <strong><code>INA219</code> (<code>0x41</code>, 0.05 Ω shunt)</strong> on the <code>6.0V_MOT</code> bus measures the <strong>aggregate current consumption and power of all 4 motors</strong> at ≥ 10 Hz (<code>SYS-D-002</code>, <code>SYS-S-008</code>), while <code>INA219</code> (<code>0x40</code>) monitors total <code>V_bat</code> system input.</li>
+<li><strong>Total 4-Motor Current Monitoring (<code>ADR-03</code>):</strong> Per-motor torque current sensing is <strong>removed</strong> to eliminate op-amps and external ADCs. Instead, a single <strong><code>INA219</code> (<code>0x41</code>, 0.05 Ω shunt)</strong> on the <code>6.0V_MOT</code> bus measures the <strong>aggregate current consumption and power of all 4 motors</strong> at ≥ 10 Hz (<code>SYS-F-026</code>, <code>SYS-P-020</code>, <code>SYS-D-013</code>–<code>015</code>, <code>SYS-S-010</code>), while <code>INA219</code> (<code>0x40</code>) monitors total <code>V_bat</code> system input (<code>SYS-D-017</code>).</li>
 </ul>
 <h3 id="52-auxiliary-actuation-2-rc-servo-2-v-bat-fet-drivers">5.2 Auxiliary Actuation (<code>2× RC Servo</code> + <code>2× V_bat FET Drivers</code>)</h3>
 <ul>

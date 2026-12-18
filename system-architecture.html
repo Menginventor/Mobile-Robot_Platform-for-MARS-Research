@@ -449,7 +449,7 @@
 <ul>
 <li><strong>ISO 42010:2022 Clause 4 Conformance Note:</strong> ISO/IEC/IEEE 42010:2022 does not permit "tailoring" for claims of conformance. Accordingly, this AD satisfies all normative requirements of Clauses 6 and 8, and transparently discloses the following <strong>resource limitations</strong> (per §6.2):
   1. <em>Laboratory Budget &amp; Tooling (<code>SC-02</code>, <code>SC-06</code>):</em> No commercial MBSE tool (e.g., Cameo/Capella) is used; models are expressed using Markdown tabular metamodels and ASCII block diagrams, supplemented by KiCad schematics during detailed design.
-  2. <em>Prototype Stage Open Hardware Parameters:</em> Exact component part numbers for motor current-sense amplifiers (<code>ADR-03</code>) and 2S vs. 3S battery/charger ICs (<code>ADR-05</code>) remain open pending bench trade studies on Revision A prototypes.
+  2. <em>Prototype Stage Open Hardware Parameters:</em> Exact component part numbers for 2S vs. 3S battery/charger ICs (<code>ADR-05</code>) remain open pending bench trade studies on Revision A prototypes.
   3. <em>Known Non-Conformances:</em> <strong>None</strong> with respect to ISO/IEC/IEEE 42010:2022 Clause 6 (AD), Clause 8.1 (Viewpoints), or Clause 8.2 (Model Kinds). One upstream document consistency discrepancy (<code>STR-13</code> / <code>SYS-D-023</code> volatile-storage wording vs. <code>ADR-06</code>) is explicitly recorded in Section 5.1 (Consistency Analysis).</li>
 </ul>
 <hr>
@@ -567,7 +567,7 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AC-06</span></td>
-<td><strong>Onboard Sensing, Torque Estimation &amp; Data Integrity:</strong> <em>How are input V/I, motor current (for torque prediction), IMU, encoders, and pose acquired, synchronized, and logged at ≥ 10 Hz with reproducible version tagging?</em></td>
+<td><strong>Onboard Sensing, Motor Current Monitoring &amp; Data Integrity:</strong> <em>How are input V/I, total 4-motor bus current consumption, IMU, encoders, and pose acquired, synchronized, and logged at ≥ 10 Hz with reproducible version tagging?</em></td>
 <td style="text-align: center;"><code>ST1</code>, <code>ST3</code>, <code>ST5</code></td>
 <td style="text-align: center;"><code>SP-01</code>, <code>SP-03</code>, <code>SP-05</code></td>
 <td style="text-align: center;"><code>ASP-01</code>, <code>ASP-04</code>, <code>ASP-05</code></td>
@@ -629,7 +629,7 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">ASP-04</span></td>
 <td><strong>Informational Aspect</strong></td>
-<td>Telemetry schemas (V/I, motor current/torque, IMU, encoders, BMS, pose), time synchronization, onboard/host storage, and configuration versioning.</td>
+<td>Telemetry schemas (V/I, total 4-motor current, IMU, encoders, BMS, pose), time synchronization, onboard/host storage, and configuration versioning.</td>
 <td style="text-align: center;"><code>AC-06</code></td>
 <td style="text-align: center;"><code>VW-04</code>, <code>VW-05</code></td>
 </tr>
@@ -904,8 +904,8 @@
 |   +------------------------------------+--------------------------------------+   |
 |                                        | [IIF-05 Hat Header]                      |
 |   +------------------------------------v--------------------------------------+   |
-|   | [AE-01/AE-02 PCB-01 Base Module] (ESP32-S3, IMU, Motor Drivers + Current/ |   |
-|   |  Torque Sense, Input V/I, 2x DC, 2x Servo) &lt;--&gt; [AE-07 Radio &amp; API]       |   |
+|   | [AE-01/AE-02 PCB-01 Base Module] (ESP32-S3, IMU, Motor Drivers + Total    |   |
+|   |  Motor Current, Input V/I, 2x DC, 2x Servo) &lt;--&gt; [AE-07 Radio &amp; API]      |   |
 |   |  &lt;--&gt; [AE-05 PCB-04 AUX / Future SBC Slot]  |  [AE-06 Safety &amp; E-Stop]    |   |
 |   +------------------------------------^--------------------------------------+   |
 |                                        | [IIF-02/03 Regulated Power + BMS I2C]    |
@@ -1027,14 +1027,14 @@
 <td><strong>Base Module Hardware &amp; Mobility (<code>PCB-01</code>)</strong></td>
 <td style="text-align: center;">Tier 1 · <code>PCB-01</code></td>
 <td style="text-align: center;"><code>SE-01</code>, <code>SE-03</code></td>
-<td>Modular chassis, motors/encoders, <strong>motor driver(s)</strong>, <strong>motor current sensing (torque prediction)</strong>, <strong>input voltage &amp; current monitor</strong>, <strong>onboard IMU</strong>, <strong>2× switched ON/OFF DC channels</strong>, <strong>2× RC servo PWM channels</strong>, and inter-module stack headers. <em>Contains no main power regulator — requires <code>PCB-02</code> (or regulated bench supply) for regulated operation.</em></td>
+<td>Modular chassis, motors/encoders, <strong>motor driver(s)</strong>, <strong>total 4-motor bus current monitor (<code>INA219</code>)</strong>, <strong>input voltage &amp; current monitor (<code>INA219</code>)</strong>, <strong>onboard IMU</strong>, <strong>2× switched ON/OFF DC channels</strong>, <strong>2× RC servo PWM channels</strong>, and inter-module stack headers.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AE-02</span></td>
 <td><strong>ESP32 MCU &amp; Main Robot Firmware (<code>PCB-01</code>)</strong></td>
 <td style="text-align: center;">Tier 1 · <code>PCB-01</code></td>
 <td style="text-align: center;"><code>SE-01</code>, <code>SE-02</code>, <code>SE-05</code></td>
-<td>Runs primary onboard firmware on <strong>ESP32-S3</strong>: closed-loop motor velocity/position control, <strong>real-time torque estimation from motor current</strong>, IMU fusion, input V/I reporting, 2× DC + 2× servo actuation, mode state machine, setup-phase configuration &amp; calibration persistence in <strong>EEPROM / SPIFFS</strong>, and module bus management.</td>
+<td>Runs primary onboard firmware on <strong>ESP32-S3</strong>: closed-loop motor velocity/position control, <strong>total 4-motor bus current &amp; input V/I reporting</strong>, IMU fusion, 2× DC + 2× servo actuation, mode state machine, setup-phase configuration &amp; calibration persistence in <strong>EEPROM / SPIFFS</strong>, and module bus management.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AE-03</span></td>
@@ -1069,14 +1069,14 @@
 <td><strong>ESP32 Radio &amp; High-Level Control API</strong></td>
 <td style="text-align: center;">Tier 3 · Onboard/SDK</td>
 <td style="text-align: center;"><code>SE-02</code>, <code>SE-04</code></td>
-<td>Unified high-level control API built over the <strong>ESP32 radio stack (Wi-Fi, Bluetooth/BLE, ESP-NOW)</strong>: exposes velocity/waypoint/servo/DC-channel commands, torque/V/I/IMU/battery telemetry, and low-latency <strong>ESP-NOW</strong> peer-to-peer multi-agent messaging.</td>
+<td>Unified high-level control API built over the <strong>ESP32 radio stack (Wi-Fi, Bluetooth/BLE, ESP-NOW)</strong>: exposes velocity/waypoint/servo/DC-channel commands, total motor-bus current/V/I/IMU/battery telemetry, and low-latency <strong>ESP-NOW</strong> peer-to-peer multi-agent messaging.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AE-08</span></td>
 <td><strong>Mobile Phone &amp; Web App (<code>Web BLE</code>)</strong></td>
 <td style="text-align: center;">Tier 2 · Browser App</td>
 <td style="text-align: center;"><code>SE-08</code></td>
-<td>Zero-install responsive <strong>Web App</strong> (phone &amp; desktop browser) communicating directly with <code>PCB-01</code> over <strong>Web BLE</strong> for basic manual joystick control, 2× DC channel &amp; 2× servo toggles, mode switching, remote E-stop, and live battery/V/I/torque/IMU readout.</td>
+<td>Zero-install responsive <strong>Web App</strong> (phone &amp; desktop browser) communicating directly with <code>PCB-01</code> over <strong>Web BLE</strong> for basic manual joystick control, 2× DC channel &amp; 2× servo toggles, mode switching, remote E-stop, and live battery/V/I/motor-current/IMU readout.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AE-09</span></td>
@@ -1090,7 +1090,7 @@
 <td><strong>Research Data Acquisition &amp; Logging</strong></td>
 <td style="text-align: center;">Tier 1 + Tier 3</td>
 <td style="text-align: center;"><code>SE-07</code></td>
-<td>Synchronized acquisition and logging of input V/I, motor current &amp; predicted torque, wheel encoders, IMU, battery BMS state, and navigation pose at ≥ 10 Hz (<code>CPP-06</code>) to onboard non-volatile storage (flash/microSD) and/or host CSV/MCAP logs (<code>STR-15</code>).</td>
+<td>Synchronized acquisition and logging of input V/I, total 4-motor bus current, wheel encoders, IMU, battery BMS state, and navigation pose at ≥ 10 Hz (<code>CPP-06</code>) to onboard non-volatile storage (flash/microSD) and/or host CSV/MCAP logs (<code>STR-15</code>).</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AE-11</span></td>
@@ -1243,7 +1243,7 @@
    +-----------------------------------v-----------------------------------+
    | PCB-01: BASE MODULE [AE-01 / AE-02 / AE-06]                           |
    |   * ESP32-S3 MCU (Wi-Fi, BLE 5.0, ESP-NOW, USB-C JTAG/CDC)            |
-   |   * Motor Drivers + Current-Sense Amps (Torque Prediction) + Encoders |
+   |   * Motor Drivers + Total 4-Motor Bus Current (INA219) + Encoders       |
    |   * Onboard 6/9-DOF IMU | Input Voltage &amp; Current Monitor             |
    |   * 2x Switched DC ON/OFF Channels | 2x RC Servo PWM Channels         |
    |   * Hardware E-Stop Motor-Bus Cutoff (&lt;=100 ms) | Multi-Color LEDs    |
@@ -1330,7 +1330,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Known Issues in <code>VW-03</code> (§6.7 d):</strong> (1) Exact <code>PCB-01</code> GPIO pin assignment for <code>ESP32-S3</code> (<code>ADR-02</code>) and motor current-sense amplifier selection (<code>ADR-03</code>) remain open prior to schematic freeze. (2) Exact 2S vs. 3S cell topology and output rail voltage (<code>ADR-05</code>) must be locked before <code>ICD-STACK</code> connector current ratings are finalized.</p>
+<p><strong>Known Issues in <code>VW-03</code> (§6.7 d):</strong> Exact 2S vs. 3S cell topology and charger/protector IC part numbers (<code>ADR-05</code>) remain to be finalized prior to <code>PCB-02</code> schematic freeze; <code>PCB-01</code> pin budget (<code>ADR-02</code>) and total 4-motor current monitor (<code>ADR-03</code>) are defined in <code>DOC-06 / SDD</code>.</p>
 <hr>
 <h3 id="44-view-vw-04-embedded-firmware-web-ble-api-view-v10">4.4 View VW-04: Embedded Firmware, Web BLE &amp; API View (<code>v1.0</code>)</h3>
 <div class="table-wrap"><table>
@@ -1371,9 +1371,9 @@
 | TIER 1: ESP32-S3 |     | TIER 2: WEB BLE APP       |    | TIER 3: HIGH-LEVEL |
 | FIRMWARE [AE-02] |     | [AE-08 Browser UI]        |    | API [AE-07/AE-09]  |
 | - FreeRTOS Tasks |&lt;---&gt;| - HTML5/JS Web Bluetooth  |    | - Python/C++/ROS 2 |
-| - PID &amp; Torque   | BLE | - Mobile Joystick &amp; Aux   |    | - Wi-Fi / ESP-NOW  |
+| - PID &amp; Motion   | BLE | - Mobile Joystick &amp; Aux   |    | - Wi-Fi / ESP-NOW  |
 | - IMU &amp; V/I Loop |     | - Mode Switch &amp; E-Stop    |    | - Fleet Coord. &amp;   |
-| - EEPROM/SPIFFS  |     | - Live SoC/Torque/Faults  |    |   Pose Relay       |
+| - EEPROM/SPIFFS  |     | - Live SoC/I_mot/Faults   |    |   Pose Relay       |
 | - POST &amp; Logger  |&lt;------------------------------------&gt;| - CSV/MCAP Export  |
 +------------------+        Wi-Fi / ESP-NOW / UART        +--------------------+
 </code></pre>
@@ -1409,7 +1409,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Known Issues in <code>VW-04</code> (§6.7 d):</strong> Exact FreeRTOS core pinning (Core 0 for Wi-Fi/BLE/ESP-NOW stack vs. Core 1 for deterministic PID/ADC/torque sampling) requires jitter benchmarking on the Revision A ESP32-S3 pilot board (<code>ADR-07</code>).</p>
+<p><strong>Known Issues in <code>VW-04</code> (§6.7 d):</strong> Exact FreeRTOS core pinning (Core 0 for Wi-Fi/BLE/ESP-NOW stack vs. Core 1 for deterministic PID and I2C sensor polling) requires jitter benchmarking on the Revision A ESP32-S3 pilot board (<code>ADR-07</code>).</p>
 <hr>
 <h3 id="45-view-vw-05-communication-data-interface-view-v10">4.5 View VW-05: Communication, Data &amp; Interface View (<code>v1.0</code>)</h3>
 <div class="table-wrap"><table>
@@ -1454,8 +1454,8 @@
 <td style="text-align: center;"><span class="id-badge">IIF-01</span></td>
 <td><code>AE-01</code> ↔ <code>AE-02</code> (<code>PCB-01</code> internal)</td>
 <td style="text-align: center;">Electrical (On-PCB)</td>
-<td>Motor driver PWM/DIR, motor current-sense analog/ADC (torque prediction), wheel encoder A/B pulses, IMU I2C/SPI, input V/I sense ADC, 2× DC MOSFET gate pins, 2× RC servo PWM pins.</td>
-<td>Deterministic control &amp; current-sampling loop on ESP32; Kelvin-routed low-noise analog current shunts (<code>ADR-03</code>).</td>
+<td>Motor driver PWM/DIR, wheel encoder A/B pulses, shared I2C (IMU, input <code>INA219</code>, total 4-motor <code>INA219</code>, OLED), 2× DC MOSFET gate pins, 2× RC servo PWM pins.</td>
+<td>Deterministic PID &amp; I2C telemetry polling loop on ESP32 (<code>ADR-03</code>).</td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">IIF-02</span></td>
@@ -1496,7 +1496,7 @@
 <td style="text-align: center;"><span class="id-badge">IIF-07</span></td>
 <td><code>AE-02</code> (<code>PCB-01</code>) ↔ <code>AE-08</code> (Web BLE App)</td>
 <td style="text-align: center;">Wireless (BLE GATT)</td>
-<td><strong>Web BLE GATT Services:</strong> Drive velocity/steering, 2× DC &amp; 2× servo commands, mode switch, E-stop; notifications for battery SoC, input V/I, predicted torque, IMU, faults.</td>
+<td><strong>Web BLE GATT Services:</strong> Drive velocity/steering, 2× DC &amp; 2× servo commands, mode switch, E-stop; notifications for battery SoC, input V/I, total 4-motor current, IMU, faults.</td>
 <td>Works directly in Chrome/Edge/Bluefy on mobile phones &amp; laptops; low-latency manual teleop.</td>
 </tr>
 <tr>
@@ -1517,7 +1517,7 @@
 <td style="text-align: center;"><span class="id-badge">IIF-10</span></td>
 <td><code>AE-02</code>, <code>AE-09</code> → <code>AE-10</code> (Data)</td>
 <td style="text-align: center;">Software / Storage</td>
-<td>Time-stamped telemetry packets (input V/I, motor current/torque, IMU, encoders, nav pose, battery health) logged to onboard flash/SD and host storage.</td>
+<td>Time-stamped telemetry packets (input V/I, total 4-motor current, IMU, encoders, nav pose, battery health) logged to onboard flash/SD and host storage.</td>
 <td>Guarantees research data capture even during transient RF drops (<code>STR-15</code>, <code>CPP-06</code>).</td>
 </tr>
 <tr>
@@ -1538,7 +1538,7 @@
 </table></div>
 <h4 id="view-component-vcmp-10-v10-model-kind-mk-01-radio-coexistence-10-hz-research-data-pipeline">View Component <code>VCMP-10</code> (<code>v1.0</code>, Model Kind: <code>MK-01</code>) — Radio Coexistence &amp; ≥ 10 Hz Research Data Pipeline</h4>
 <pre><code class="language-text">  [Sensors on PCB-01/02/03]           [ESP32-S3 Radio Coexistence (ADR-07)]
-   - Input V/I, Motor Current/Torque   - Manual/Setup Mode: BLE Priority (IIF-07)
+   - Input V/I, Total 4-Motor Current  - Manual/Setup Mode: BLE Priority (IIF-07)
    - IMU, Encoders, BMS, Nav Pose      - Fleet Mode: Wi-Fi / ESP-NOW Priority (IIF-08/09)
                |                                          |
                v (&gt;= 10 Hz Synced Frame)                  v
@@ -1947,7 +1947,7 @@
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">AEC-06</span></td>
-<td><strong>Onboard Sensing (V/I, Torque, IMU) &amp; Data Integrity</strong></td>
+<td><strong>Onboard Sensing (V/I, Total Motor Current, IMU) &amp; Data Integrity</strong></td>
 <td style="text-align: center;">10%</td>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">4</td>
@@ -2161,17 +2161,17 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-1</span></td>
 <td><strong>Base Module Electronics</strong></td>
-<td><code>PCB-01</code> hardware (ESP32-S3, IMU, motor driver + current-sense torque circuit, input V/I sense, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, <code>ICD-STACK</code> headers for <code>PCB-02</code>/<code>03</code>/<code>04</code>) + modular chassis/drivetrain.</td>
+<td><code>PCB-01</code> hardware (ESP32-S3, IMU, dual <code>DRV8833</code> motor drivers, total 4-motor <code>INA219</code>, input V/I <code>INA219</code>, 2× DC on/off, 2× RC servo, ≤ 100 ms hardware E-stop cutoff, multi-colour LEDs, <code>ICD-STACK</code> headers for <code>PCB-02</code>/<code>03</code>/<code>04</code>) + modular chassis/drivetrain.</td>
 <td style="text-align: center;"><code>AE-01</code>, <code>AE-05</code>, <code>AE-06</code></td>
-<td>Bench bring-up on regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, motor current, input V/I, 2× DC &amp; 2× servo verified; BOM within per-unit target.</td>
+<td>Bench bring-up on raw battery/regulated supply; E-stop cutoff ≤ 100 ms on scope; IMU, encoders, total 4-motor current, input V/I, 2× DC &amp; 2× servo verified; BOM within per-unit target.</td>
 <td style="text-align: center;"><strong>35</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-2</span></td>
 <td><strong>Base Module Firmware</strong></td>
-<td>ESP32 main firmware on <code>PCB-01</code>: closed-loop motor PID &amp; motion limits, motor-current torque prediction, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, and local fault alerts.</td>
+<td>ESP32 main firmware on <code>PCB-01</code>: closed-loop motor PID &amp; motion limits, total 4-motor bus current monitoring, ≥ 10 Hz IMU/encoder/V/I acquisition, onboard non-volatile telemetry logging, POST self-diagnostics, E-stop/watchdog safety state machine, and local fault alerts.</td>
 <td style="text-align: center;"><code>AE-02</code>, <code>AE-06</code>, <code>AE-10</code></td>
-<td>Closed-loop velocity/torque test; POST &amp; fault-alert latency ≤ 500 ms; lossless onboard log verified; safe stop on comms/E-stop loss.</td>
+<td>Closed-loop velocity &amp; motor-bus current test; POST &amp; fault-alert latency ≤ 500 ms; lossless onboard log verified; safe stop on comms/E-stop loss.</td>
 <td style="text-align: center;"><strong>47</strong></td>
 </tr>
 <tr>
@@ -2185,7 +2185,7 @@
 <tr>
 <td style="text-align: center;"><span class="id-badge">MS-4</span></td>
 <td><strong>Manual Software</strong></td>
-<td>Tier 2 zero-install <strong>Mobile Phone &amp; Web App over Web BLE</strong>: single-robot &amp; multi-operator teleoperation (1-to-1, 1-to-N, M-to-N), 2× DC &amp; 2× servo toggles, parameter configuration, mode switching, remote E-stop with execution confirmation, and live battery/motor/torque/fault alerts.</td>
+<td>Tier 2 zero-install <strong>Mobile Phone &amp; Web App over Web BLE</strong>: single-robot &amp; multi-operator teleoperation (1-to-1, 1-to-N, M-to-N), 2× DC &amp; 2× servo toggles, parameter configuration, mode switching, remote E-stop with execution confirmation, and live battery/motor-current/fault alerts.</td>
 <td style="text-align: center;"><code>AE-08</code></td>
 <td>Mobile phone &amp; laptop browser connect via Web BLE; smooth manual drive &amp; actuator control; remote E-stop confirmed; fault/low-battery notifications displayed.</td>
 <td style="text-align: center;"><strong>11</strong></td>
@@ -2298,17 +2298,17 @@
 <tr>
 <td><strong>Functional (13)</strong></td>
 <td><code>SYS-F-006</code>, <code>SYS-F-014</code>, <code>SYS-F-016</code>, <code>SYS-F-017</code>, <code>SYS-F-018</code>, <code>SYS-F-020</code>, <code>SYS-F-021</code>, <code>SYS-F-023</code>, <code>SYS-F-026</code>, <code>SYS-F-027</code>, <code>SYS-F-028</code>, <code>SYS-F-029</code>, <code>SYS-F-034</code></td>
-<td>Closed-loop motion control, robot configuration, IMU &amp; motor-current sensing (torque prediction), operational measurement acquisition &amp; onboard logging, POST self-diagnostics, fault diagnosis, remote mode switching, heartbeat telemetry, and E-stop firmware trip.</td>
+<td>Closed-loop motion control, robot configuration, IMU &amp; total 4-motor bus current sensing, operational measurement acquisition &amp; onboard logging, POST self-diagnostics, fault diagnosis, remote mode switching, heartbeat telemetry, and E-stop firmware trip.</td>
 </tr>
 <tr>
 <td><strong>Performance (8)</strong></td>
 <td><code>SYS-P-009</code>, <code>SYS-P-016</code>, <code>SYS-P-017</code>, <code>SYS-P-018</code>, <code>SYS-P-020</code>, <code>SYS-P-021</code>, <code>SYS-P-024</code>, <code>SYS-P-029</code></td>
-<td>Motion acceleration/velocity limits, data integrity, comms-loss safe response, abnormal-condition detection, motor-current/electrical sampling accuracy, ≥ 10 Hz telemetry rate, and ≤ 500 ms fault alert generation.</td>
+<td>Motion acceleration/velocity limits, data integrity, comms-loss safe response, abnormal-condition detection, total motor-bus current/electrical sampling accuracy, ≥ 10 Hz telemetry rate, and ≤ 500 ms fault alert generation.</td>
 </tr>
 <tr>
 <td><strong>Data (12)</strong></td>
 <td><code>SYS-D-001</code>, <code>SYS-D-002</code>, <code>SYS-D-003</code>, <code>SYS-D-005</code>, <code>SYS-D-012</code>, <code>SYS-D-013</code>, <code>SYS-D-014</code>, <code>SYS-D-015</code>, <code>SYS-D-016</code>, <code>SYS-D-017</code>, <code>SYS-D-018</code>, <code>SYS-D-019</code></td>
-<td>Structured, robot-ID-tagged acquisition &amp; onboard non-volatile logging of input bus voltage, motor current/torque, IMU orientation, wheel encoders, and heartbeats.</td>
+<td>Structured, robot-ID-tagged acquisition &amp; onboard non-volatile logging of input bus voltage, total 4-motor bus current, IMU orientation, wheel encoders, and heartbeats.</td>
 </tr>
 <tr>
 <td><strong>User Interface (1)</strong></td>
@@ -2397,7 +2397,7 @@
 <tr>
 <td><strong>User Interface (7)</strong></td>
 <td><code>SYS-UI-001</code>, <code>SYS-UI-002</code>, <code>SYS-UI-003</code>, <code>SYS-UI-005</code>, <code>SYS-UI-007</code>, <code>SYS-UI-010</code>, <code>SYS-UI-015</code></td>
-<td>Mobile/web manual joystick UI, per-robot parameter config, live robot/battery/motor/torque status, warnings/faults, remote E-stop button, and manual/autonomous mode switch.</td>
+<td>Mobile/web manual joystick UI, per-robot parameter config, live robot/battery/drivetrain/motor-current status, warnings/faults, remote E-stop button, and manual/autonomous mode switch.</td>
 </tr>
 <tr>
 <td><strong>Safety (2)</strong></td>

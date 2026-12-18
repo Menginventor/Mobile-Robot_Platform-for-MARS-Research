@@ -423,7 +423,7 @@ The following are capabilities to consider identifying from the scenarios. Cost-
 | STR-11 | The robotic platform shall provide documented Application Programming Interfaces (APIs) and software SDKs for external collaborator integration. | DSN-10 | P2 |
 | STR-12 | The robotic platform shall support wireless network communication among robotic units and between robotic units and the operator monitoring system throughout the designated laboratory deployment area during mission execution, with a minimum telemetry sampling frequency of 10 Hz per robot under defined operating conditions. | DSN-24 | P1 |
 | STR-13 | The robotic platform shall support manual swap-out of depleted battery packs with charged replacements within 2 minutes without powering down onboard volatile storage. | DSN-12 | P1 |
-| STR-14 | The robotic platform shall provide access to electrical bus voltage, motor current draw, wheel encoder counts, IMU motion data, and system health status values. | DSN-11 | P1 |
+| STR-14 | The robotic platform shall provide access to electrical bus voltage, total motor current draw (across all drive motors), wheel encoder counts, IMU motion data, and system health status values. | DSN-11 | P1 |
 | STR-15 | The robotic platform shall record onboard operational telemetry to non-volatile log files formatted for offline analysis. | DSN-11 | P1 |
 | STR-16 | The robotic platform shall broadcast heartbeats and state telemetry to enable central monitoring of individual and fleet operational status. | DSN-08, DSN-17 | P1 |
 | STR-17 | The robotic platform shall monitor battery state-of-charge during mission execution and signal low-energy warnings when threshold limits are reached. | DSN-12, DSN-19 | P1 |

@@ -63,7 +63,7 @@ A technical or programmatic choice shall be recorded as an ADR when it satisfies
 ```text
   [ADR-01: ARCH-1 3+1 PCB ESP32 Stack]
      |-- enables -----> [ADR-02: ESP32-S3 MCU]
-     |                     |-- constrains --> [ADR-03: Motor Current Sense ADC]
+     |                     |-- constrains --> [ADR-03: Total 4-Motor INA219]
      |                     |-- triggers ----> [ADR-07: 2.4 GHz Radio Coexistence]
      |                     +-- constrains --> [ADR-08: PCB-03/04 Stack Bus Pinout]
      |-- forces ------> [ADR-04: PCB-01 Unregulated-Input Protection]
@@ -96,7 +96,7 @@ A technical or programmatic choice shall be recorded as an ADR when it satisfies
 * **Alternatives Considered & Rejection Rationale:**
   1. *`ARCH-2` — Monolithic Single-PCB ESP32 Robot (Score 3.65/5.00):* **Rejected.** Although slightly cheaper (~52k–65k THB total), combining power regulation, battery charging, MCU, motor drivers, and localization sensors onto one board violates `ASC3` modularity: any change to battery chemistry or localization sensor requires respinning the entire PCB, failing `CPP-09` (≤ 4 h sensor integration) and `CPP-10` (≤ 15 min module swap).
   2. *`ARCH-3` — Hybrid Linux SBC + RT-MCU Stack (Score 3.60/5.00):* **Rejected for baseline.** Dual compute (e.g., Raspberry Pi + STM32) pushes 10-robot cost to ~92k–115k THB (at risk of breaching `SC-06`), increases idle power draw (~8–15 W), complicates battery swaps with OS shutdown/boot delays, and removes zero-install Web BLE simplicity. Onboard SBC capability is instead preserved as an optional plug-in via `PCB-04` AUX (`ADR-08`).
-  3. *`ARCH-4` — Commercial Robot Base + Custom Hat (Score 2.25/5.00):* **Rejected.** Costs ~120k–270k THB (violates `SC-06`), introduces vendor lock-in, and denies full hardware/BoM ownership (`STR-03`) and custom motor-current torque sensing (`STR-14`).
+  3. *`ARCH-4` — Commercial Robot Base + Custom Hat (Score 2.25/5.00):* **Rejected.** Costs ~120k–270k THB (violates `SC-06`), introduces vendor lock-in, and denies full hardware/BoM ownership (`STR-03`) and custom power/motor-bus current monitoring (`STR-14`).
 * **Rationale:** `ARCH-1` scored **4.90/5.00** in the weighted trade study (`SAD §6.1`), delivering 22%–40% budget contingency (~60k–78k THB estimated total), strict hardware isolation of safety-critical battery circuits onto `PCB-02`, and modular localization hats via `PCB-03`.
 * **Consequences:** Requires upfront interface discipline (`ICD-STACK`, `ICD-PWR`, `ICD-BLE`, `ICD-API`) and introduces inter-board connectors (`AR-05`) and single-radio 2.4 GHz coexistence management (`AR-01`).
 * **Source Citations:** `BA Rev 2.3 §3.4.4 (ASC3)`; `SyRS Rev 2.3 (SC-06, CPP-01–10)`; `SAD Rev 1.0 §6.1`.
@@ -115,10 +115,10 @@ A technical or programmatic choice shall be recorded as an ADR when it satisfies
 | **Relationships** | `enabled by` `ADR-01`; `constrains` `ADR-03`, `ADR-08`; `triggers` `ADR-07` |
 
 * **Statement of Decision:** Select the **ESP32-S3** (dual-core Xtensa LX7 @ 240 MHz, native USB-C OTG/JTAG/CDC, integrated Wi-Fi 802.11 b/g/n, BLE 5.0, ESP-NOW, up to 45 GPIOs, dual ADCs, MCPWM/PCNT hardware peripherals) as the primary onboard microcontroller on `PCB-01`.
-* **Constraints & Assumptions:** Must fit within ~150–250 THB module unit cost, support simultaneous quadrature encoder counting, motor PWM, 2× RC servo PWM, 2× DC channel switching, IMU SPI/I2C, BMS I2C, motor-current + input V/I ADC sampling, and `PCB-03`/`PCB-04` expansion buses.
+* **Constraints & Assumptions:** Must fit within ~150–250 THB module unit cost, support simultaneous quadrature encoder counting, motor PWM, 2× RC servo PWM, 2× DC channel switching, shared I2C (IMU, `INA219` input & 4-motor bus monitors, OLED, BMS), 2× `ADC1` analog inputs, and `PCB-03`/`PCB-04` expansion buses.
 * **Alternatives Considered & Rejection Rationale:**
   1. *Classic ESP32 (WROOM-32):* **Rejected.** Lacks native USB-C JTAG/CDC (requires external USB-UART bridge IC), has fewer usable GPIOs after strapping/flash pins, and only supports BLE 4.2.
-  2. *ESP32-C6 (RISC-V):* **Rejected.** Single-core architecture increases real-time jitter risk when running closed-loop PID + ADC torque sampling concurrently with Wi-Fi/BLE/ESP-NOW stacks; fewer GPIOs for `PCB-03`/`PCB-04` buses.
+  2. *ESP32-C6 (RISC-V):* **Rejected.** Single-core architecture increases real-time jitter risk when running closed-loop PID + telemetry polling concurrently with Wi-Fi/BLE/ESP-NOW stacks; fewer GPIOs for `PCB-03`/`PCB-04` buses.
   3. *STM32 + Separate Wi-Fi/BLE Module:* **Rejected.** Increases BOM cost, PCB area, and dual-firmware maintenance complexity without clear benefit for this phase.
 * **Rationale:** Dual-core FreeRTOS partitioning allows Core 0 to service Wi-Fi/BLE/ESP-NOW while Core 1 runs deterministic motor PID, encoder PCNT, and ADC sampling. Native USB-C JTAG accelerates student debugging (`DSN-18`, `STR-24`).
 * **Consequences:** All 2.4 GHz protocols share a single RF front-end (`ADR-07`). Pin-multiplexing map must be verified before `PCB-01` schematic freeze so strapping pins do not conflict with `ICD-STACK`.
@@ -138,13 +138,13 @@ A technical or programmatic choice shall be recorded as an ADR when it satisfies
 | **Relationships** | `constrained by` `ADR-02`; `is compatible with` `ADR-09` |
 
 * **Statement of Decision:** Remove per-motor torque current sensing from `PCB-01` and instead monitor the **aggregate current consumption of all 4 DC motors** on the `6.0V_MOT` rail using a single **`INA219` I2C power monitor (`0x41`)**, alongside `INA219` (`0x40`) for total `V_bat` input monitoring. Retain `DRV8833` `AISEN`/`BISEN` shunts purely for internal hardware current chopping (~1.33 A/motor gearbox protection).
-* **Constraints & Assumptions:** Minimizes `PCB-01` BOM cost, PCB routing area, and ESP32-S3 GPIO/ADC load while still providing ≥ 10 Hz motor-bus current telemetry (`SYS-D-002`) and overcurrent fault detection (`SYS-S-008`).
+* **Constraints & Assumptions:** Minimizes `PCB-01` BOM cost, PCB routing area, and ESP32-S3 GPIO/ADC load while still providing ≥ 10 Hz total motor-bus current telemetry (`SYS-F-026`, `SYS-P-020`, `SYS-D-013`–`015`) and overcurrent fault detection (`SYS-S-010`).
 * **Alternatives Considered & Rejection Rationale:**
   1. *Per-motor shunt + quad op-amp + 4-channel ADC (for per-wheel torque estimation):* **Rejected.** Adds analog conditioning components, Kelvin-routing noise sensitivity (`AR-04`), and PCB area not justified for the current research phase.
   2. *External Hall-effect current sensors (e.g., ACS712):* **Rejected.** Bulky PCB footprint and poor low-current resolution.
 * **Rationale:** A single `INA219` on the shared `6.0V_MOT` bus delivers clean digital 12-bit I2C current/voltage/power readings with zero analog noise conditioning or extra ESP32 GPIOs.
 * **Consequences:** Individual wheel torque cannot be inferred independently during simultaneous 4-motor motion; aggregate drivetrain load and stall events remain fully observable. Saves ~55 THB/unit and eliminates `AR-04` analog noise risk.
-* **Source Citations:** `SDD Rev 0.1 (§5.1, AUD-03)`; `SyRS Rev 2.3 (CR-01, SYS-P-020, SYS-D-002, SYS-S-008)`.
+* **Source Citations:** `SDD Rev 0.1 (§5.1, AUD-03)`; `SyRS Rev 2.3 (CR-01, SYS-F-026, SYS-P-020, SYS-D-013–015, SYS-S-010)`.
 
 ---
 
